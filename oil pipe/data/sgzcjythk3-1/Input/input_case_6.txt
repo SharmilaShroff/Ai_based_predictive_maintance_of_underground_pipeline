@@ -1,0 +1,59 @@
+Pipeline Name
+   'Case_Study_6'
+Fluid Temperature, deg C; Internal Pressure (Guaged), Pa;
+      93        	3447378.645
+External Diameter,mm;  Pipe Thickness,mm;  Pipe Roughness,mm;
+         436.5752	     10.3124        	       0.045720091
+Plastic Coating Thickness,mm;    Concrete Thickness, mm;
+        0.4064                              0.0
+K_Metal,W/m/K; K_Coating,W/m/K; K_Concrete, W/m/K; K_H2O, W/m/K;
+  45           0.3             2.7               0.597
+Oil Rate,m**3; Condensate Rate,m**3; Gas Flow Rate [@STP], m**3/Day; Water Flow Rate, m**3/Day;
+  4899.8            0           174006.7                   7054.8
+Production Interval,Hours; Segment Length, m (>1.m);
+           24                      6.0
+GOR, API Gravity of Oil/Condensate, Surface Tension,N/m;
+  199.39           21.03                 0.016
+Ambient Temperature, deg C;  Seawater Velocity, m/s (>0 Offshore; =0 Underground; <0 Air)
+        21                           0.0
+Methonal Volume,m**3; Dry gas water content, lb/mmSCF;
+  0.0                      0.0          
+Particle Density, kg/m3; Particle Radius, m;
+         2270                    12.95E-6
+Gas Mole Fraction:
+  He,       N2,       CO2,       H2S,       CH4,      C2H6,      C3
+  0         0.071      0.204       0.0       0.370    0.103     0.135
+  IC4,      C4,       IC5,       C5,        C6,       C7,        METHANOL,   O2
+  0.028       0.043         0.012         0.009         0.005       0.02         0           0
+Distance,m      Elevation,m
+0	195
+12	195
+24	190
+36	185
+48	185
+60	185
+72	190
+84	195
+96	200
+108	200
+120	195
+132	190
+144	185
+156	180
+168	180
+180	180
+192	180
+204	185
+216	190
+228	195
+240	200
+252	205
+264	210
+276	220
+288	220
+300	220
+312	225
+324	225
+336	225
+348	225
+ -1	0

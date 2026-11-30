@@ -1,0 +1,9 @@
+Target Output,Metric 1,Metric 2,Metric 3
+Leakage Detection (Binary),Recall: 100.0%,Precision: 100.0%,ROC-AUC: 1.0000
+Affected Section (5 Spans),Accuracy: 100.0%,Macro F1: 1.0000,Weighted F1: 1.0000
+Severity Level (5 Levels),Accuracy: 84.3%,Macro F1: 0.7722,Weighted F1: 0.8328
+Inspection Priority (4 Levels),Accuracy: 83.7%,Macro F1: 0.7766,Weighted F1: 0.8357
+Fault Type (5 Diagnoses),Accuracy: 99.5%,Macro F1: 0.9936,Weighted F1: 0.9948
+Wall Loss % (Regression),MAE: 12.18%,RMSE: 16.99%,R2: 0.704
+Leak Location (km),MAE: 0.293 km,RMSE: 0.638 km,Pinpoint: within segment
+API 581 Risk Score (0-100),MAE: 6.91,RMSE: 10.58,R2: 0.790

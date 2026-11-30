@@ -1,0 +1,94 @@
+{
+  "model_version": "0.1.0",
+  "run_timestamp": "2026-11-05T17:30:20+00:00",
+  "best": {
+    "fault": "rf",
+    "leak": "rf",
+    "severity": "xgb",
+    "inspection_priority": "rf",
+    "section": "xgb",
+    "joint": "rf"
+  },
+  "thresholds": {
+    "leakage": {
+      "threshold": 0.9521924192162216,
+      "val_recall": 0.9583333333333334,
+      "n_val_positive": 48,
+      "target_reached": true
+    },
+    "blockage": {
+      "threshold": 0.8770692680104543,
+      "val_recall": 0.9655172413793104,
+      "n_val_positive": 29,
+      "target_reached": true
+    },
+    "damage": {
+      "threshold": 0.740373644398229,
+      "val_recall": 1.0,
+      "n_val_positive": 19,
+      "target_reached": true
+    }
+  },
+  "classes": {
+    "fault": [
+      "atmospheric_corrosion",
+      "blockage",
+      "damage",
+      "leakage",
+      "normal"
+    ],
+    "leak": [
+      "0",
+      "1"
+    ],
+    "severity": [
+      "Critical",
+      "High",
+      "Low",
+      "Medium",
+      "None (Normal)"
+    ],
+    "inspection_priority": [
+      "High",
+      "Immediate",
+      "Low",
+      "Medium"
+    ],
+    "section": [
+      "SECTION_1 (SPAN 1 / AB)",
+      "SECTION_2 (SPAN 2 / BC)",
+      "SECTION_3 (SPAN 3 / CD)",
+      "SECTION_4 (DE)",
+      "SECTION_5 (EF)"
+    ],
+    "joint": [
+      "atmospheric_corrosion|SECTION_1 (SPAN 1 / AB)",
+      "atmospheric_corrosion|SECTION_2 (SPAN 2 / BC)",
+      "atmospheric_corrosion|SECTION_3 (SPAN 3 / CD)",
+      "atmospheric_corrosion|SECTION_4 (DE)",
+      "atmospheric_corrosion|SECTION_5 (EF)",
+      "blockage|SECTION_1 (SPAN 1 / AB)",
+      "blockage|SECTION_2 (SPAN 2 / BC)",
+      "blockage|SECTION_3 (SPAN 3 / CD)",
+      "blockage|SECTION_4 (DE)",
+      "blockage|SECTION_5 (EF)",
+      "damage|SECTION_1 (SPAN 1 / AB)",
+      "damage|SECTION_2 (SPAN 2 / BC)",
+      "damage|SECTION_3 (SPAN 3 / CD)",
+      "damage|SECTION_4 (DE)",
+      "damage|SECTION_5 (EF)",
+      "leakage|SECTION_1 (SPAN 1 / AB)",
+      "leakage|SECTION_2 (SPAN 2 / BC)",
+      "leakage|SECTION_3 (SPAN 3 / CD)",
+      "leakage|SECTION_4 (DE)",
+      "leakage|SECTION_5 (EF)",
+      "normal|SECTION_1 (SPAN 1 / AB)",
+      "normal|SECTION_2 (SPAN 2 / BC)",
+      "normal|SECTION_3 (SPAN 3 / CD)",
+      "normal|SECTION_4 (DE)",
+      "normal|SECTION_5 (EF)"
+    ]
+  },
+  "windowed": false,
+  "task_models": {}
+}

@@ -1,0 +1,308 @@
+ 
+Natural Gas Distribution Incident data file fields from 1970 to mid-1984                            
+                                                                                                    
+****************************************************************************************************
+The following table describes the fields in the accompanying TXT files. The table shows the field 
+name used by PHMSA Pipeline Safety, the data type, and description of the field's meaning and the 
+field's location on Distribution Incident Report Form RSPA F 7100.1 (1-70).                         
+****************************************************************************************************
+                                                                                                    
+FIELD NAME                              TYPE      DESCRIPTION                                       
+                                                                                                    
+----------------------------------------------------------------------------------------------------
+IYEAR                                   Integer   Incident Year                                     
+----------------------------------------------------------------------------------------------------
+REPORT_ID                               Integer   Tracking number assigned by OPS.                  
+----------------------------------------------------------------------------------------------------
+CAUSE_IDENTIFIER                        Text      Specific cause of incident.                       
+----------------------------------------------------------------------------------------------------
+OPERATOR_CODE                           Integer   Operator's five-digit code assigned by OPS.       
+----------------------------------------------------------------------------------------------------
+OPERATOR_NAME                           Text      Operator's name.                                  
+----------------------------------------------------------------------------------------------------
+INCIDENT_ADDRESS                        Text      Street address where incident occurred.           
+----------------------------------------------------------------------------------------------------
+INCIDENT_CITY                           Text      City where incident occurred.                     
+----------------------------------------------------------------------------------------------------
+INCIDENT_COUNTY                         Text      County where incident occurred.                   
+----------------------------------------------------------------------------------------------------
+INCIDENT_STATE                          Text      State where incident occurred.                    
+----------------------------------------------------------------------------------------------------
+ZIP_CODE                                Text      Zip code where incident occurred.                 
+----------------------------------------------------------------------------------------------------
+INCIDENT_DATE                           Date      Date the incident occurred (YYYYMMDD)             
+----------------------------------------------------------------------------------------------------
+DETECTION_TIME                          Integer   Time the incident took place                      
+----------------------------------------------------------------------------------------------------
+STOPPAGE_HOURS                          Integer   Number of hours that elapsed till area was made 
+                                                  safe                                              
+----------------------------------------------------------------------------------------------------
+STOPPAGE_MINUTES                        Integer   Number of minutes that elapsed till area was made 
+                                                  safe                                              
+----------------------------------------------------------------------------------------------------
+ESTIMATE_INCIDENT_PRESSURE              Real      Estimated pressure at time of incident.           
+----------------------------------------------------------------------------------------------------
+MAX_ALLOWABLE_PRESSURE                  Real      Maximum allowable operating pressure.             
+----------------------------------------------------------------------------------------------------
+LEAK_PART                               Text      Part of operation that failed.                    
+----------------------------------------------------------------------------------------------------
+LEAK_PART_OTHER                         Text      Part of operation that failed not specified on 
+                                                  form.                                             
+----------------------------------------------------------------------------------------------------
+FAIL_PART                               Integer   Part of system that failed                        
+----------------------------------------------------------------------------------------------------
+FAIL_PART_OTHER                         Text      Part of system that failed not specified on form. 
+----------------------------------------------------------------------------------------------------
+YEAR_PART_INSTALLED                     Integer   Year the part of system was installed.            
+----------------------------------------------------------------------------------------------------
+ORIGIN_LEAK                             Text      Where leak originated.                            
+----------------------------------------------------------------------------------------------------
+ORIGIN_LEAK_OTHER                       Text      Where leak originated not specified on form.      
+----------------------------------------------------------------------------------------------------
+NOMINAL_DIAMETER                        Real      Nominal pipe diameter in inches.                  
+----------------------------------------------------------------------------------------------------
+THICKNESS                               Real      Pipe wall thickness in inches.                    
+----------------------------------------------------------------------------------------------------
+SPECIFICATION                           Text      Pipe specifications.                              
+----------------------------------------------------------------------------------------------------
+GRADE                                   Text      Pipe grade.                                       
+----------------------------------------------------------------------------------------------------
+TYPE_REPAIR_PIPE                        Text      Type of repair done.                              
+----------------------------------------------------------------------------------------------------
+TYPE_REPAIR_PIPE_OTHER                  Text      Type of repair done not specified on form.        
+----------------------------------------------------------------------------------------------------
+LENGTH_REPLACED_PIPE                    Real      Replaced pipe length                              
+----------------------------------------------------------------------------------------------------
+REPAIR_COMPONENT                        Text      Component was replaced or reconditioned.          
+----------------------------------------------------------------------------------------------------
+REPAIR_COMPONENT_OTHER                  Text      Component was handled in a way not specified on 
+                                                  form.                                             
+----------------------------------------------------------------------------------------------------
+EMPLOYEE_FATALITIES                     Integer   Number of operator employee fatalities.           
+----------------------------------------------------------------------------------------------------
+EMPLOYEE_INJURIES                       Integer   Number of operator employee injuries.             
+----------------------------------------------------------------------------------------------------
+NON_EMPLOYEE_FATALITIES                 Integer   Number of operator non- employee fatalities.      
+----------------------------------------------------------------------------------------------------
+NON_EMPLOYEE_INJURIES                   Integer   Number of operator non- employee injuries.        
+----------------------------------------------------------------------------------------------------
+RUPTURE_OCCURED                         Text      Did a rupture occur?                              
+----------------------------------------------------------------------------------------------------
+GAS_IGNITED                             Text      Did gas ignite?                                   
+----------------------------------------------------------------------------------------------------
+EXPLOSION_OCCURED                       Text      Did an explosion occur?                           
+----------------------------------------------------------------------------------------------------
+SECONDARY_EXPLOSIONS_FIRE               Text      Did incident induce any secondary fires or 
+                                                  explosions?                                       
+----------------------------------------------------------------------------------------------------
+OPERATORS_PROPERTY_DAMAGE               Integer   Operators Property damage                         
+----------------------------------------------------------------------------------------------------
+ADJACENT_STRUCTURE                      Text      Predominant above-ground structure adjacent to 
+                                                  leak.                                             
+----------------------------------------------------------------------------------------------------
+ADJACENT_STRUCTURE_OTHER                Text      Adjacent structure not specified on form.         
+----------------------------------------------------------------------------------------------------
+DISTANCE_STRUCTURE                      Integer   Distance to nearest structure.                    
+----------------------------------------------------------------------------------------------------
+CONTRIBUTING_FACILITIES                 Text      Did an underground facility contribute to the 
+                                                  incident?                                         
+----------------------------------------------------------------------------------------------------
+EFFECT_OTHER_FACILITIES                 Text      What was the underground facility's affect?       
+----------------------------------------------------------------------------------------------------
+UTILITIES_IMPERILED                     Integer   Any utilities imperiled?                          
+----------------------------------------------------------------------------------------------------
+DISTANCE_OTHER_GAS_CONTRI               Integer   Distance of other gas facility contributing.      
+----------------------------------------------------------------------------------------------------
+DISTANCE_OTHER_GAS_IMPRD                Integer   Distance of other gas facility impaired.          
+----------------------------------------------------------------------------------------------------
+DISTANCE_TELEPHONE_CONTRI               Integer   Distance of telephone facility contributing.      
+----------------------------------------------------------------------------------------------------
+DISTANCE_TELEPHONE_IMPAIRED             Integer   Distance of telephone facility impaired.          
+----------------------------------------------------------------------------------------------------
+DISTANCE_ELECTRIC_CONTR                 Integer   Distance of electric facility contributing.       
+----------------------------------------------------------------------------------------------------
+DISTANCE_ELECTRIC_IMPAIRDD              Integer   Distance of electric facility impaired.           
+----------------------------------------------------------------------------------------------------
+DISTANCE_SEWER_STORM_CONT               Integer   Distance of storm sewer facility contributing.    
+----------------------------------------------------------------------------------------------------
+DISTANCE_SEWER_STORM_IMPA               Integer   Distance of storm sewer facility impaired.        
+----------------------------------------------------------------------------------------------------
+DISTANCE_SEWER_OTHER_CONT               Integer   Distance of other sewer facility contributing.    
+----------------------------------------------------------------------------------------------------
+DISTANCE_SEWER_OTHER_IMPA               Integer   Distance of other sewer facility impaired.        
+----------------------------------------------------------------------------------------------------
+DISTANCE_WATER_CONTR                    Integer   Distance of water facility contributing.          
+----------------------------------------------------------------------------------------------------
+DISTANCE_WATER_IMPAIRED                 Integer   Distance of water facility impaired.              
+----------------------------------------------------------------------------------------------------
+DISTANCE_OTHER_CONTR                    Integer   Distance of other facility contributing.          
+----------------------------------------------------------------------------------------------------
+OTHER_CONTR                             Text      Other facility contributing.                      
+----------------------------------------------------------------------------------------------------
+DISTANCE_OTHER_IMPAIRED                 Integer   Distance of other facility impaired.              
+----------------------------------------------------------------------------------------------------
+OTHER_IMPAIRED                          Text      Other facility impaired.                          
+----------------------------------------------------------------------------------------------------
+LOCATION_LEAK                           Text      Location of leak or failure.                      
+----------------------------------------------------------------------------------------------------
+LOCATION_LEAK_OTHER                     Text      Location of leak or failure not specified on form.
+----------------------------------------------------------------------------------------------------
+COVER_DEPTH                             Integer   Depth of cover (inches) if  pipe was below ground.
+----------------------------------------------------------------------------------------------------
+SOIL_INFORMATION                        Text      Soil information at pipe depth( soil or rock)     
+----------------------------------------------------------------------------------------------------
+SOIL_TEMPERATURE                        Text      Estimated Soil temperature at point of soil leak( 
+                                                  Ferrante).                                        
+----------------------------------------------------------------------------------------------------
+METHOD_OF_LEAK_DETECT                   Integer   How was leak detected?                            
+----------------------------------------------------------------------------------------------------
+REPORTED_BY                             Text      Who reported the leak.                            
+----------------------------------------------------------------------------------------------------
+REPORTED_BY_OTHER                       Text      Reported by person not specified on form.         
+----------------------------------------------------------------------------------------------------
+MATERIAL_LEAKED_D                       Text      Material of system that leaked.                   
+----------------------------------------------------------------------------------------------------
+MATERIAL_LEAKED_D_OTHER                 Text      Material of system that leaked not specified on 
+                                                  form.                                             
+----------------------------------------------------------------------------------------------------
+ADJOIN_MATERIAL_SAME                    Text      Was the material adjoining the failed part the 
+                                                  same as the part?                                 
+----------------------------------------------------------------------------------------------------
+ADJOIN_MATERIAL_WHAT                    Text      If not, what was the material?                    
+----------------------------------------------------------------------------------------------------
+METALLURGICAL_ANALYSIS_PLANNED          Text      Metallurgical analysis planned.                   
+----------------------------------------------------------------------------------------------------
+AREA_TIME_INCIDENT_D                    Text      Type of area at time of incident.                 
+----------------------------------------------------------------------------------------------------
+AREA_TIME_INCIDENT_D_OTHER              Text      Type of area at time of incident not specified on 
+                                                  form.                                             
+----------------------------------------------------------------------------------------------------
+RECORD_VALID                            Integer   Record valid                                      
+----------------------------------------------------------------------------------------------------
+DATE_RECORD_ENTERED                     Date      Date record inserted into database.               
+----------------------------------------------------------------------------------------------------
+DATE_RECORD_CHANGED                     Date      Date of most recent change to record.             
+----------------------------------------------------------------------------------------------------
+LOCATION_CORROSION                      Text      Internal or External.                             
+----------------------------------------------------------------------------------------------------
+DESCRIPTION_CORROSION                   Text      Pitting or general.                               
+----------------------------------------------------------------------------------------------------
+CAUSE_CORROSION                         Text      Cause of corrosion.                               
+----------------------------------------------------------------------------------------------------
+CAUSE_CORROSION_OTHER                   Text      Corrosion cause not specified on form.            
+----------------------------------------------------------------------------------------------------
+COATING                                 Text      Type of coating.                                  
+----------------------------------------------------------------------------------------------------
+YEAR_COATED                             Integer   Year coating applied.                             
+----------------------------------------------------------------------------------------------------
+METHOD_APPLICATION                      Text      Method of coating application                     
+----------------------------------------------------------------------------------------------------
+COATING_MATERIAL                        Text      Material used of coating                          
+----------------------------------------------------------------------------------------------------
+COATING_MATERIAL_OTHER                  Text      Coating material not specified on form.           
+----------------------------------------------------------------------------------------------------
+CAUSE_COAT_FAIL                         Text      Cause of coating failure.                         
+----------------------------------------------------------------------------------------------------
+CAUSE_COAT_FAIL_OTHER                   Text      Cause of coating failure not specified on form.   
+----------------------------------------------------------------------------------------------------
+CATHODIC_PROTECTION                     Text      Was cathodic protection applied?                  
+----------------------------------------------------------------------------------------------------
+YEAR_CATH_PROT_STARTED                  Integer   year when cathodic protection started             
+----------------------------------------------------------------------------------------------------
+TYPE_CATHODIC_PROTECTION                Text      type of cathodic protection.                      
+----------------------------------------------------------------------------------------------------
+TYPE_CATHODIC_PROTECTION_OTHER          Text      Type of cathodic protection not specified on form.
+----------------------------------------------------------------------------------------------------
+PH_SOIL                                 Real      PH level                                          
+----------------------------------------------------------------------------------------------------
+SOIL_RESISTIVITY                        Integer   Last soil resistivity measurement in the area of 
+                                                  leak(ohm-cm)                                      
+----------------------------------------------------------------------------------------------------
+SOIL_TEST_YEAR                          Integer   The year soil test is conducted.                  
+----------------------------------------------------------------------------------------------------
+DISTANCE_FROM_LEAK                      Integer   Distance test was from leak                       
+----------------------------------------------------------------------------------------------------
+PIPE_SOIL_POTENTIAL_1                   Real      Pipe-to-soil potential measure on one side of 
+                                                  leak.                                             
+----------------------------------------------------------------------------------------------------
+PIPE_SOIL_POTENTIAL_2                   Real      Pipe-to-soil potential measure on the other side 
+                                                  of leak.                                          
+----------------------------------------------------------------------------------------------------
+DISTANCE_LEAK_MEASURE_1                 Integer   Distance of measure on one side of leak.          
+----------------------------------------------------------------------------------------------------
+DISTANCE_LEAK_MEASURE_2                 Integer   Distance of measure on the other side of leak.    
+----------------------------------------------------------------------------------------------------
+POTENTIAL_YEAR                          Integer   Year potential was last measured.                 
+----------------------------------------------------------------------------------------------------
+CAUSE_LEAK                              Text      Primary outside force cause.                      
+----------------------------------------------------------------------------------------------------
+CAUSE_LEAK_OTHER                        Text      Outside force cause not specified on form.        
+----------------------------------------------------------------------------------------------------
+PRIOR_NOTIFICATION                      Integer   Was prior notification given?                     
+----------------------------------------------------------------------------------------------------
+NOTIFICATION_DATE                       Date      Date of notification.                             
+----------------------------------------------------------------------------------------------------
+NOTIFICATION_HOUR                       Integer   Time of notification.                             
+----------------------------------------------------------------------------------------------------
+PIPELINE_MARKED                         Text      Was pipeline marked?                              
+----------------------------------------------------------------------------------------------------
+TYPE_MARKING                            Text      If pipe is marked, then type of marking           
+----------------------------------------------------------------------------------------------------
+TYPE_MARKING_OTHER                      Text      Type of marking not specified on form.            
+----------------------------------------------------------------------------------------------------
+STATUTE_REQUIRE_MARKING                 Text      Does a statute require outside party to determine 
+                                                  location?                                         
+----------------------------------------------------------------------------------------------------
+DAMAGE_BY_EARTH_MOVEMENT                Text      Damage by natural earth movement                  
+----------------------------------------------------------------------------------------------------
+DAMAGE_BY_EARTH_MOVEMENT_OTHER          Text      Damage by natural earth movement not specified on 
+                                                  form.                                             
+----------------------------------------------------------------------------------------------------
+EARTH_MOVEMENT_CAUSED_BY_OTHER          Text      Earth movement caused by action of others?        
+----------------------------------------------------------------------------------------------------
+EARTH_M_CAUSED_BY_OTHERS_DESC           Text      Description of earth movement caused by action of 
+                                                  others.                                           
+----------------------------------------------------------------------------------------------------
+CAUSE_LEAK_CONSTRUCTION                 Text      Construction defect or material failure.          
+----------------------------------------------------------------------------------------------------
+STEEL_CLASS                             Text      Type of steel pipe class.                         
+----------------------------------------------------------------------------------------------------
+PLASTIC                                 Text      Type of plastic pipe class                        
+----------------------------------------------------------------------------------------------------
+PLASTIC_REINFORCED                      Text      Was plastic reinforced?                           
+----------------------------------------------------------------------------------------------------
+CAST_IRON                               Text      Type of Iron pipe class                           
+----------------------------------------------------------------------------------------------------
+OTHER_MATERIAL                          Text      description if pipe class is other than steel, 
+                                                  plastic or iron                                   
+----------------------------------------------------------------------------------------------------
+INITIAL_TEST                            Text      Was strength test done at time of installation.   
+----------------------------------------------------------------------------------------------------
+TEST_MEDIUM_INITIAL                     Integer   Which medium used for the strength test           
+----------------------------------------------------------------------------------------------------
+TEST_MEDIUM_INITIAL_OTHER               Text      Test medium not specified on form.                
+----------------------------------------------------------------------------------------------------
+INITIAL_TEST_YEAR                       Integer   The initial strength test execution year.         
+----------------------------------------------------------------------------------------------------
+MINIMUM_TEST_PRESSURE_INI               Integer   Minimum pressure at the time of strength test     
+----------------------------------------------------------------------------------------------------
+TIME_HELD_PRESSURE_INITIAL              Integer   Number of hours test pressure held for initial 
+                                                  strength test                                     
+----------------------------------------------------------------------------------------------------
+PRESSURE_LEAK_INITIAL                   Integer   Estimated test pressure at point of leak.         
+----------------------------------------------------------------------------------------------------
+SUBSEQUENT_TEST                         Text      Was strength test done at any time subsequently.  
+----------------------------------------------------------------------------------------------------
+TEST_MEDIUM_SUBSEQUENT                  Integer   Which medium used for the subsequent test         
+----------------------------------------------------------------------------------------------------
+TEST_MEDIUM_SUBSEQUENT_OT               Text      Test medium not specified on form.                
+----------------------------------------------------------------------------------------------------
+SUBSEQUENT_TEST_YEAR                    Integer   The subsequent test execution year.               
+----------------------------------------------------------------------------------------------------
+MINIUM_TEST_PRESSURE_SUBS               Integer   Minimum pressure at the time of subsequent test   
+----------------------------------------------------------------------------------------------------
+TIME_HELD_PRESSURE_SUBSEQ               Integer   Number of hours test pressure held for subsequent 
+                                                  test.                                             
+----------------------------------------------------------------------------------------------------
+PRESSURE_LEAK_SUBSEQUENT                Integer   Estimated test pressure at point of leak.         
+----------------------------------------------------------------------------------------------------

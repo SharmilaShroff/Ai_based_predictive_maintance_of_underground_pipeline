@@ -1,0 +1,97 @@
+# ---------------------------------------------------------------------------
+# All behaviour is configured here. Paths are relative to the project root.
+# ---------------------------------------------------------------------------
+project:
+  data_dir: data
+  models_dir: models
+  reports_dir: reports
+  model_version: "1.0.0"
+  seed: 42
+  normal_label: normal            # label meaning "no fault"
+
+# Map canonical names -> YOUR column names (case-insensitive). Example:
+#   mapping: {pressure_in: "P_inlet (bar)", label: "Fault Class"}
+columns:
+  mapping: {}
+  per_file: {}                    # {"file.csv": {pressure_in: "P1"}}
+
+labels:
+  aliases: {}                     # {"leak": "leakage", "corrosion": "atmospheric_corrosion"}
+  min_class_samples: 30           # classes below this are flagged in the data summary
+
+# Standard units: pressure=bar, flow=m3/h, temperature=C, lengths(mm).
+# Supported: pressure bar|psi|kpa|mpa|pa ; flow m3/h|l/s|l/min|m3/s|gpm|bbl/h ;
+#            temperature c|f|k ; length mm|cm|m|in
+units:
+  per_column: {}                  # {pressure_in: psi}  applies to every file
+  per_file: {}                    # {"old_scada.csv": {pressure_in: psi, temperature: f}}
+  predict_input: {}               # units of data sent to predict.py (default: standard units)
+
+cleaning:
+  remove_duplicates: true
+  max_missing_col_fraction: 0.8   # columns missing more than this in TRAIN are dropped (logged)
+  outliers:
+    method: iqr                   # iqr | zscore (robust, MAD based)
+    iqr_k: 3.0
+    zscore_threshold: 5.0
+    action: clip                  # clip | flag   (rows are NEVER dropped)
+  drift:
+    check: true
+    correct: false                # set true to remove linear drift from flagged sensors
+    threshold_std: 1.0            # |median(last 20%) - median(first 20%)| / robust_std
+    min_rows: 200
+
+windowing:
+  enabled: auto                   # auto (use if timestamp exists) | true | false
+  window_size: 30
+  stride: 10
+  label_strategy: majority        # last | majority | any_fault
+  purity_threshold: 0.8           # min share of rows agreeing with the window label
+  impure_action: drop             # drop | flag
+  max_gap_seconds: 3600           # never window across a larger gap (null = no check)
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  block_rows: null                # time-series: rows per split block (null = 10 x window_size)
+
+imbalance:
+  class_weight: true
+  smote: true                     # applied to TRAIN only
+  floor_ratio: 0.5                # minority classes are lifted to this share of the majority
+  max_multiplier: 20
+
+features:
+  fft_columns: [vibration, acoustic]
+  fft_bands: 3
+  static_columns: [pipe_age, pipe_material, diameter, wall_thickness, coating_condition]
+
+tuning:                           # Optuna trials per model (0 = use defaults); tuned on VALIDATION only
+  n_trials: {random_forest: 8, xgboost: 8, deep: 4}
+
+deep:
+  epochs: 40
+  patience: 6
+  batch_size: 64
+  max_hidden: 64
+
+learning_curve:
+  enabled: true
+  fractions: [0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
+  repeats: 3
+  plateau_gain: 0.01              # macro-F1 gain (60% -> 100%) below this = "plateau"
+  tasks: [fault_type]
+
+thresholds:
+  target_recall: 0.95
+  classes: [leakage, blockage, damage]
+  grid: [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+
+predict:
+  confidence_threshold: 0.5       # below this -> "uncertain"
+
+evaluation:
+  target_score: 0.90
+  suspicious_score: 0.99
+  shap_max_rows: 200

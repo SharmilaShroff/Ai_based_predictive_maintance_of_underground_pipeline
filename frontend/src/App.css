@@ -1,0 +1,21 @@
+/* App-level layout */
+.app-header {
+  text-align: center;
+  padding: 2.5rem 1rem 1rem;
+  position: relative;
+  z-index: 1;
+}
+.app-header h1 {
+  font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #0891B2, #D97706, #DB2777);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+.app-header p {
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+  font-size: 1.05rem;
+}

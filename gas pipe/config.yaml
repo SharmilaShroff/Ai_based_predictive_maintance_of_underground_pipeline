@@ -1,0 +1,110 @@
+# ---------------- paths (relative to project root) ----------------
+paths:
+  data_dir: data
+  models_dir: models
+  reports_dir: reports
+
+seed: 42
+model_version: "0.1.0"
+
+# ---------------- column mapping: standard_name: "your column name" ----------------
+# Only list columns whose names differ. Exact (case/space-insensitive) matches are auto-mapped.
+columns:
+  # pressure_in: "P_inlet_bar"
+  # label: "fault"
+
+labels:
+  normal_label: normal
+  fault_labels: [atmospheric_corrosion, blockage, leakage, damage]
+  aliases: {}            # e.g. {leak: leakage, corrosion: atmospheric_corrosion}
+
+# ---------------- units ----------------
+# Allowed: pressure: bar,kpa,mpa,pa,psi,atm,kgf/cm2 | flow: m3/h,scmh,nm3/h,m3/s,m3/d,scfh,scfm,mmscfd,l/min
+# temperature: c,f,k | density: kg/m3,lb/ft3,g/cm3 | velocity: m/s,ft/s,km/h
+# length: mm,cm,m,in | rainfall: mm,in
+units:
+  flow_basis: "actual"       # REQUIRED: "standard" or "actual" (a warning is logged if null)
+  default:
+    pressure_in: bar
+    pressure_out: bar
+    pressure_diff: bar
+    pressure_sensor_1: bar
+    pressure_sensor_2: bar
+    flow_in: m3/h
+    flow_out: m3/h
+    temperature: c
+    ambient_temperature: c
+    water_dew_point: c
+    gas_density: kg/m3
+    gas_velocity: m/s
+    diameter: mm
+    wall_thickness: mm
+    wall_thickness_loss: mm
+    rainfall: mm
+  per_file: {}           # e.g. {run1.csv: {pressure_in: kpa}}
+
+# ---------------- cleaning ----------------
+cleaning:
+  remove_duplicates: true
+  outlier_method: iqr          # iqr | robust_z
+  outlier_k: 3.0               # IQR multiplier, or z threshold
+  outlier_action: clip         # clip | flag   (never drops rows; bounds fitted on TRAIN only)
+  drift_check: true
+  drift_threshold: 1.0         # |total linear drift| / std of normal data
+  drift_correction: false      # set true to remove linear drift (fitted on normal rows)
+  max_missing_frac_drop_column: 0.9   # feature columns missing more than this in TRAIN are dropped (logged)
+
+# ---------------- windowing (used only when timestamp exists) ----------------
+windowing:
+  enabled: auto                # auto | true | false
+  window_size: 20
+  stride: 5
+  label_strategy: majority     # last | majority | any_fault
+  purity_threshold: 0.8        # windows with label purity below this are flagged/dropped
+  drop_impure: true
+  max_gap_seconds: 3600        # never build a window across a larger gap
+
+# ---------------- split ----------------
+split:
+  method: auto                 # auto | run_blocks | chronological | group | stratified
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  block_size: 200              # rows per block for run_blocks (should be >> window_size)
+  group_column: null           # for method: group (e.g. run_id)
+  min_class_samples: 30        # warn below this many samples per class
+
+imbalance:
+  use_smote: true
+  smote_max_multiplier: 10
+
+tasks: [fault, leak, severity, inspection_priority, section, joint]   # which targets to train/compare
+
+tuning:
+  n_trials: 4                  # RF / XGBoost Optuna trials (validation macro-F1)
+  n_trials_deep: 1
+  timeout_seconds: null
+
+deep:
+  epochs: 40
+  epochs_tune: 12
+  batch_size: 64
+  patience: 6
+
+thresholds:
+  target_recall: 0.95
+  alarm_classes: [leakage, blockage, damage]
+  grid: [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+
+learning_curve:
+  enabled: false
+  fractions: [0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
+  repeats: 3
+
+predict:
+  confidence_threshold: 0.5    # below this -> "uncertain" (alarm thresholds still override)
+  model: best                  # best | rf | xgb | deep
+
+shap:
+  enabled: true
+  max_samples: 200

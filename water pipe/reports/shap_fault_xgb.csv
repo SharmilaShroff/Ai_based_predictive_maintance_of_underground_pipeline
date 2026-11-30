@@ -1,0 +1,20 @@
+,mean_abs_shap
+vibration,2.4365835
+pressure_out,0.7082007
+diameter,0.65098655
+dp,0.474603
+hour_cos,0.37310576
+temperature,0.3042039
+flow_out,0.2603816
+velocity_ms,0.24488956
+flow_in,0.20203547
+headloss_per_flow2,0.15814045
+wall_thickness,0.1105207
+pressure_in,0.085790895
+hour_sin,0.07862418
+pipe_material=ductile iron,0.067119576
+pipe_age,0.015208691
+pipe_material=pvc,0.0145337805
+night_flag,0.011491065
+pipe_material=carbon steel,0.00031675078
+pipe_material=hdpe,0.0001935502

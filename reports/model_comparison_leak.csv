@@ -1,0 +1,6 @@
+Model,Accuracy,Recall (Safety Priority),Precision,F1-Score,ROC-AUC,Calibrated Threshold
+Logistic Regression,0.9974,1.0,0.9636,0.9815,1.0,0.28
+Support Vector Machine,0.9987,1.0,0.9815,0.9907,1.0,0.05
+Random Forest,1.0,1.0,1.0,1.0,1.0,0.12
+XGBoost,1.0,1.0,1.0,1.0,1.0,0.05
+Deep Neural Net,0.9987,1.0,0.9815,0.9907,1.0,0.05

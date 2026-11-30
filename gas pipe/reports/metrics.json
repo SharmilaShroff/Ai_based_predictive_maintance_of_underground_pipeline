@@ -1,0 +1,4226 @@
+{
+  "fault": {
+    "rf": {
+      "best_params": {
+        "n_estimators": 200,
+        "max_depth": 29,
+        "min_samples_leaf": 8,
+        "max_features": "sqrt"
+      },
+      "val_macro_f1": 1.0,
+      "test": {
+        "accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "atmospheric_corrosion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 328
+          },
+          "blockage": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 29
+          },
+          "damage": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          },
+          "leakage": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 49
+          },
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 327
+          }
+        },
+        "confusion_matrix": [
+          [
+            328,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            29,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            49,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            327
+          ]
+        ],
+        "classes": [
+          "atmospheric_corrosion",
+          "blockage",
+          "damage",
+          "leakage",
+          "normal"
+        ],
+        "roc_auc_ovr": {
+          "atmospheric_corrosion": 1.0,
+          "blockage": 1.0,
+          "damage": 1.0,
+          "leakage": 1.0,
+          "normal": 1.0
+        },
+        "pr_auc": {
+          "atmospheric_corrosion": 1.0,
+          "blockage": 0.9999999999999999,
+          "damage": 1.0,
+          "leakage": 1.0,
+          "normal": 1.0
+        },
+        "macro_roc_auc": 1.0,
+        "macro_pr_auc": 1.0,
+        "warning": "SUSPICIOUSLY PERFECT (>=99%). Check for leakage: duplicated/overlapping rows across splits, label-derived columns, source/section shortcuts, or trivially separable classes."
+      }
+    },
+    "xgb": {
+      "best_params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "learning_rate": 0.1618509290001068,
+        "subsample": 0.8394633936788146,
+        "colsample_bytree": 0.5780093202212182,
+        "min_child_weight": 2
+      },
+      "val_macro_f1": 1.0,
+      "test": {
+        "accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "atmospheric_corrosion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 328
+          },
+          "blockage": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 29
+          },
+          "damage": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          },
+          "leakage": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 49
+          },
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 327
+          }
+        },
+        "confusion_matrix": [
+          [
+            328,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            29,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            49,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            327
+          ]
+        ],
+        "classes": [
+          "atmospheric_corrosion",
+          "blockage",
+          "damage",
+          "leakage",
+          "normal"
+        ],
+        "roc_auc_ovr": {
+          "atmospheric_corrosion": 1.0,
+          "blockage": 1.0,
+          "damage": 1.0,
+          "leakage": 1.0,
+          "normal": 1.0
+        },
+        "pr_auc": {
+          "atmospheric_corrosion": 1.0,
+          "blockage": 0.9999999999999998,
+          "damage": 1.0000000000000002,
+          "leakage": 1.0,
+          "normal": 1.0
+        },
+        "macro_roc_auc": 1.0,
+        "macro_pr_auc": 1.0,
+        "warning": "SUSPICIOUSLY PERFECT (>=99%). Check for leakage: duplicated/overlapping rows across splits, label-derived columns, source/section shortcuts, or trivially separable classes."
+      }
+    },
+    "deep": {
+      "best_params": {
+        "hidden": 64,
+        "lr": 0.003968793330444372,
+        "dropout": 0.06240745617697461
+      },
+      "val_macro_f1": 1.0,
+      "test": {
+        "accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "atmospheric_corrosion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 328
+          },
+          "blockage": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 29
+          },
+          "damage": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          },
+          "leakage": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 49
+          },
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 327
+          }
+        },
+        "confusion_matrix": [
+          [
+            328,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            29,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            49,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            327
+          ]
+        ],
+        "classes": [
+          "atmospheric_corrosion",
+          "blockage",
+          "damage",
+          "leakage",
+          "normal"
+        ],
+        "roc_auc_ovr": {
+          "atmospheric_corrosion": 1.0,
+          "blockage": 1.0,
+          "damage": 1.0,
+          "leakage": 1.0,
+          "normal": 1.0
+        },
+        "pr_auc": {
+          "atmospheric_corrosion": 1.0,
+          "blockage": 0.9999999999999998,
+          "damage": 1.0000000000000002,
+          "leakage": 1.0000000000000002,
+          "normal": 1.0
+        },
+        "macro_roc_auc": 1.0,
+        "macro_pr_auc": 1.0,
+        "warning": "SUSPICIOUSLY PERFECT (>=99%). Check for leakage: duplicated/overlapping rows across splits, label-derived columns, source/section shortcuts, or trivially separable classes."
+      }
+    }
+  },
+  "leak": {
+    "rf": {
+      "best_params": {
+        "n_estimators": 200,
+        "max_depth": 29,
+        "min_samples_leaf": 8,
+        "max_features": "sqrt"
+      },
+      "val_macro_f1": 1.0,
+      "test": {
+        "accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 702
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 49
+          }
+        },
+        "confusion_matrix": [
+          [
+            702,
+            0
+          ],
+          [
+            0,
+            49
+          ]
+        ],
+        "classes": [
+          "0",
+          "1"
+        ],
+        "roc_auc_ovr": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "pr_auc": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "macro_roc_auc": 1.0,
+        "macro_pr_auc": 1.0,
+        "warning": "SUSPICIOUSLY PERFECT (>=99%). Check for leakage: duplicated/overlapping rows across splits, label-derived columns, source/section shortcuts, or trivially separable classes."
+      }
+    },
+    "xgb": {
+      "best_params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "learning_rate": 0.1618509290001068,
+        "subsample": 0.8394633936788146,
+        "colsample_bytree": 0.5780093202212182,
+        "min_child_weight": 2
+      },
+      "val_macro_f1": 1.0,
+      "test": {
+        "accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 702
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 49
+          }
+        },
+        "confusion_matrix": [
+          [
+            702,
+            0
+          ],
+          [
+            0,
+            49
+          ]
+        ],
+        "classes": [
+          "0",
+          "1"
+        ],
+        "roc_auc_ovr": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "pr_auc": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "macro_roc_auc": 1.0,
+        "macro_pr_auc": 1.0,
+        "warning": "SUSPICIOUSLY PERFECT (>=99%). Check for leakage: duplicated/overlapping rows across splits, label-derived columns, source/section shortcuts, or trivially separable classes."
+      }
+    },
+    "deep": {
+      "best_params": {
+        "hidden": 64,
+        "lr": 0.003968793330444372,
+        "dropout": 0.06240745617697461
+      },
+      "val_macro_f1": 1.0,
+      "test": {
+        "accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 702
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 49
+          }
+        },
+        "confusion_matrix": [
+          [
+            702,
+            0
+          ],
+          [
+            0,
+            49
+          ]
+        ],
+        "classes": [
+          "0",
+          "1"
+        ],
+        "roc_auc_ovr": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "pr_auc": {
+          "0": 1.0,
+          "1": 1.0000000000000002
+        },
+        "macro_roc_auc": 1.0,
+        "macro_pr_auc": 1.0,
+        "warning": "SUSPICIOUSLY PERFECT (>=99%). Check for leakage: duplicated/overlapping rows across splits, label-derived columns, source/section shortcuts, or trivially separable classes."
+      }
+    }
+  },
+  "severity": {
+    "rf": {
+      "best_params": {
+        "n_estimators": 200,
+        "max_depth": 29,
+        "min_samples_leaf": 8,
+        "max_features": "sqrt"
+      },
+      "val_macro_f1": 0.951135903043923,
+      "test": {
+        "accuracy": 0.9760319573901465,
+        "macro_precision": 0.9565647831750645,
+        "macro_recall": 0.9732386867790594,
+        "macro_f1": 0.9640217391304347,
+        "weighted_f1": 0.9760428124819082,
+        "per_class": {
+          "Critical": {
+            "precision": 0.8775510204081632,
+            "recall": 1.0,
+            "f1": 0.9347826086956522,
+            "support": 43
+          },
+          "High": {
+            "precision": 0.9574468085106383,
+            "recall": 0.9183673469387755,
+            "f1": 0.9375,
+            "support": 147
+          },
+          "Low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 119
+          },
+          "Medium": {
+            "precision": 0.9478260869565217,
+            "recall": 0.9478260869565217,
+            "f1": 0.9478260869565217,
+            "support": 115
+          },
+          "None (Normal)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 327
+          }
+        },
+        "confusion_matrix": [
+          [
+            43,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            135,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            119,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            109,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            327
+          ]
+        ],
+        "classes": [
+          "Critical",
+          "High",
+          "Low",
+          "Medium",
+          "None (Normal)"
+        ],
+        "roc_auc_ovr": {
+          "Critical": 0.9983247930626724,
+          "High": 0.9972969320178403,
+          "Low": 1.0,
+          "Medium": 0.9989472245009571,
+          "None (Normal)": 1.0
+        },
+        "pr_auc": {
+          "Critical": 0.9698544750261034,
+          "High": 0.9899982724222097,
+          "Low": 0.9999999999999999,
+          "Medium": 0.9942620744018038,
+          "None (Normal)": 1.0
+        },
+        "macro_roc_auc": 0.9989137899162941,
+        "macro_pr_auc": 0.9908229643700235
+      }
+    },
+    "xgb": {
+      "best_params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "learning_rate": 0.1618509290001068,
+        "subsample": 0.8394633936788146,
+        "colsample_bytree": 0.5780093202212182,
+        "min_child_weight": 2
+      },
+      "val_macro_f1": 0.9607413023040555,
+      "test": {
+        "accuracy": 0.9786950732356857,
+        "macro_precision": 0.9663092463092463,
+        "macro_recall": 0.9730477428585186,
+        "macro_f1": 0.9695297805642633,
+        "weighted_f1": 0.9786775417520631,
+        "per_class": {
+          "Critical": {
+            "precision": 0.9333333333333333,
+            "recall": 0.9767441860465116,
+            "f1": 0.9545454545454546,
+            "support": 43
+          },
+          "High": {
+            "precision": 0.958041958041958,
+            "recall": 0.9319727891156463,
+            "f1": 0.9448275862068966,
+            "support": 147
+          },
+          "Low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 119
+          },
+          "Medium": {
+            "precision": 0.9401709401709402,
+            "recall": 0.9565217391304348,
+            "f1": 0.9482758620689655,
+            "support": 115
+          },
+          "None (Normal)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 327
+          }
+        },
+        "confusion_matrix": [
+          [
+            42,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            137,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            119,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            110,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            327
+          ]
+        ],
+        "classes": [
+          "Critical",
+          "High",
+          "Low",
+          "Medium",
+          "None (Normal)"
+        ],
+        "roc_auc_ovr": {
+          "Critical": 0.9998357640257522,
+          "High": 0.9985583637428481,
+          "Low": 1.0,
+          "Medium": 0.9990839485917418,
+          "None (Normal)": 1.0
+        },
+        "pr_auc": {
+          "Critical": 0.9973887737426198,
+          "High": 0.9943836267000683,
+          "Low": 0.9999999999999999,
+          "Medium": 0.9950222227243478,
+          "None (Normal)": 1.0
+        },
+        "macro_roc_auc": 0.9994956152720684,
+        "macro_pr_auc": 0.9973589246334071
+      }
+    },
+    "deep": {
+      "best_params": {
+        "hidden": 64,
+        "lr": 0.003968793330444372,
+        "dropout": 0.06240745617697461
+      },
+      "val_macro_f1": 0.9539303925473017,
+      "test": {
+        "accuracy": 0.9707057256990679,
+        "macro_precision": 0.9479071363598777,
+        "macro_recall": 0.9681668471137955,
+        "macro_f1": 0.9568301107888013,
+        "weighted_f1": 0.9707290472255492,
+        "per_class": {
+          "Critical": {
+            "precision": 0.86,
+            "recall": 1.0,
+            "f1": 0.9247311827956989,
+            "support": 43
+          },
+          "High": {
+            "precision": 0.9568345323741008,
+            "recall": 0.9047619047619048,
+            "f1": 0.9300699300699301,
+            "support": 147
+          },
+          "Low": {
+            "precision": 0.9916666666666667,
+            "recall": 1.0,
+            "f1": 0.99581589958159,
+            "support": 119
+          },
+          "Medium": {
+            "precision": 0.9310344827586207,
+            "recall": 0.9391304347826087,
+            "f1": 0.935064935064935,
+            "support": 115
+          },
+          "None (Normal)": {
+            "precision": 1.0,
+            "recall": 0.9969418960244648,
+            "f1": 0.998468606431853,
+            "support": 327
+          }
+        },
+        "confusion_matrix": [
+          [
+            43,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            133,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            119,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            0,
+            108,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            326
+          ]
+        ],
+        "classes": [
+          "Critical",
+          "High",
+          "Low",
+          "Medium",
+          "None (Normal)"
+        ],
+        "roc_auc_ovr": {
+          "Critical": 0.998653265011168,
+          "High": 0.9968351579042214,
+          "Low": 1.0,
+          "Medium": 0.9982909488651901,
+          "None (Normal)": 1.0
+        },
+        "pr_auc": {
+          "Critical": 0.9756410959188122,
+          "High": 0.9881805646930764,
+          "Low": 0.9999999999999998,
+          "Medium": 0.9908664905992394,
+          "None (Normal)": 1.0
+        },
+        "macro_roc_auc": 0.9987558743561159,
+        "macro_pr_auc": 0.9909376302422256
+      }
+    }
+  },
+  "inspection_priority": {
+    "rf": {
+      "best_params": {
+        "n_estimators": 100,
+        "max_depth": 27,
+        "min_samples_leaf": 7,
+        "max_features": 0.5
+      },
+      "val_macro_f1": 0.9819001211860411,
+      "test": {
+        "accuracy": 0.9893475366178429,
+        "macro_precision": 0.9866789819376026,
+        "macro_recall": 0.9877329704766618,
+        "macro_f1": 0.9871246400658166,
+        "weighted_f1": 0.9893593678194603,
+        "per_class": {
+          "High": {
+            "precision": 0.9586206896551724,
+            "recall": 0.9858156028368794,
+            "f1": 0.972027972027972,
+            "support": 141
+          },
+          "Immediate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 49
+          },
+          "Low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 389
+          },
+          "Medium": {
+            "precision": 0.9880952380952381,
+            "recall": 0.9651162790697675,
+            "f1": 0.9764705882352941,
+            "support": 172
+          }
+        },
+        "confusion_matrix": [
+          [
+            139,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            49,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            389,
+            0
+          ],
+          [
+            6,
+            0,
+            0,
+            166
+          ]
+        ],
+        "classes": [
+          "High",
+          "Immediate",
+          "Low",
+          "Medium"
+        ],
+        "roc_auc_ovr": {
+          "High": 0.9993489129171027,
+          "Immediate": 1.0,
+          "Low": 1.0000000000000002,
+          "Medium": 0.999447724625457
+        },
+        "pr_auc": {
+          "High": 0.9972959359235991,
+          "Immediate": 1.0,
+          "Low": 1.0,
+          "Medium": 0.9981609108989135
+        },
+        "macro_roc_auc": 0.99969915938564,
+        "macro_pr_auc": 0.9988642117056282
+      }
+    },
+    "xgb": {
+      "best_params": {
+        "n_estimators": 250,
+        "max_depth": 4,
+        "learning_rate": 0.12273661723331354,
+        "subsample": 0.6557975442608167,
+        "colsample_bytree": 0.6460723242676091,
+        "min_child_weight": 4
+      },
+      "val_macro_f1": 0.9814101586333129,
+      "test": {
+        "accuracy": 0.9800266311584553,
+        "macro_precision": 0.9754992603550297,
+        "macro_recall": 0.9762803067788224,
+        "macro_f1": 0.9758450378144775,
+        "weighted_f1": 0.9800438947586272,
+        "per_class": {
+          "High": {
+            "precision": 0.9375,
+            "recall": 0.9574468085106383,
+            "f1": 0.9473684210526315,
+            "support": 141
+          },
+          "Immediate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 49
+          },
+          "Low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 389
+          },
+          "Medium": {
+            "precision": 0.9644970414201184,
+            "recall": 0.9476744186046512,
+            "f1": 0.9560117302052786,
+            "support": 172
+          }
+        },
+        "confusion_matrix": [
+          [
+            135,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            49,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            389,
+            0
+          ],
+          [
+            9,
+            0,
+            0,
+            163
+          ]
+        ],
+        "classes": [
+          "High",
+          "Immediate",
+          "Low",
+          "Medium"
+        ],
+        "roc_auc_ovr": {
+          "High": 0.9990931287059645,
+          "Immediate": 1.0,
+          "Low": 1.0,
+          "Medium": 0.9991766076234084
+        },
+        "pr_auc": {
+          "High": 0.996252480562082,
+          "Immediate": 1.0,
+          "Low": 1.0,
+          "Medium": 0.9972769791374184
+        },
+        "macro_roc_auc": 0.9995674340823432,
+        "macro_pr_auc": 0.9983823649248751
+      }
+    },
+    "deep": {
+      "best_params": {
+        "hidden": 64,
+        "lr": 0.003968793330444372,
+        "dropout": 0.06240745617697461
+      },
+      "val_macro_f1": 0.9783531247621222,
+      "test": {
+        "accuracy": 0.9813581890812251,
+        "macro_precision": 0.9769691008933694,
+        "macro_recall": 0.9783729176975094,
+        "macro_f1": 0.9774921926364234,
+        "weighted_f1": 0.981386914751403,
+        "per_class": {
+          "High": {
+            "precision": 0.9319727891156463,
+            "recall": 0.9716312056737588,
+            "f1": 0.9513888888888888,
+            "support": 141
+          },
+          "Immediate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 49
+          },
+          "Low": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 389
+          },
+          "Medium": {
+            "precision": 0.9759036144578314,
+            "recall": 0.9418604651162791,
+            "f1": 0.9585798816568047,
+            "support": 172
+          }
+        },
+        "confusion_matrix": [
+          [
+            137,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            49,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            389,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            162
+          ]
+        ],
+        "classes": [
+          "High",
+          "Immediate",
+          "Low",
+          "Medium"
+        ],
+        "roc_auc_ovr": {
+          "High": 0.9989652366003953,
+          "Immediate": 1.0,
+          "Low": 1.0,
+          "Medium": 0.9990862352893923
+        },
+        "pr_auc": {
+          "High": 0.9956725560436043,
+          "Immediate": 1.0000000000000002,
+          "Low": 1.0,
+          "Medium": 0.9970093324844803
+        },
+        "macro_roc_auc": 0.999512867972447,
+        "macro_pr_auc": 0.9981704721320211
+      }
+    }
+  },
+  "section": {
+    "rf": {
+      "best_params": {
+        "n_estimators": 250,
+        "max_depth": 11,
+        "min_samples_leaf": 7,
+        "max_features": 0.5
+      },
+      "val_macro_f1": 0.9294245464327251,
+      "test": {
+        "accuracy": 0.9267643142476698,
+        "macro_precision": 0.9258104254834378,
+        "macro_recall": 0.9269198579491448,
+        "macro_f1": 0.9254836414665206,
+        "weighted_f1": 0.9264773450852318,
+        "per_class": {
+          "SECTION_1 (SPAN 1 / AB)": {
+            "precision": 0.8794326241134752,
+            "recall": 0.96875,
+            "f1": 0.9219330855018587,
+            "support": 128
+          },
+          "SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.9333333333333333,
+            "recall": 0.8513513513513513,
+            "f1": 0.8904593639575972,
+            "support": 148
+          },
+          "SECTION_3 (SPAN 3 / CD)": {
+            "precision": 0.9533333333333334,
+            "recall": 0.9225806451612903,
+            "f1": 0.9377049180327869,
+            "support": 155
+          },
+          "SECTION_4 (DE)": {
+            "precision": 0.9155844155844156,
+            "recall": 0.9276315789473685,
+            "f1": 0.9215686274509803,
+            "support": 152
+          },
+          "SECTION_5 (EF)": {
+            "precision": 0.9473684210526315,
+            "recall": 0.9642857142857143,
+            "f1": 0.9557522123893806,
+            "support": 168
+          }
+        },
+        "confusion_matrix": [
+          [
+            124,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            126,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            143,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            141,
+            9
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            162
+          ]
+        ],
+        "classes": [
+          "SECTION_1 (SPAN 1 / AB)",
+          "SECTION_2 (SPAN 2 / BC)",
+          "SECTION_3 (SPAN 3 / CD)",
+          "SECTION_4 (DE)",
+          "SECTION_5 (EF)"
+        ],
+        "roc_auc_ovr": {
+          "SECTION_1 (SPAN 1 / AB)": 0.9974041934189406,
+          "SECTION_2 (SPAN 2 / BC)": 0.9916520998610551,
+          "SECTION_3 (SPAN 3 / CD)": 0.992833946741719,
+          "SECTION_4 (DE)": 0.9932892540198576,
+          "SECTION_5 (EF)": 0.9985195621988076
+        },
+        "pr_auc": {
+          "SECTION_1 (SPAN 1 / AB)": 0.9874976426999252,
+          "SECTION_2 (SPAN 2 / BC)": 0.9698401925877166,
+          "SECTION_3 (SPAN 3 / CD)": 0.9764954056090306,
+          "SECTION_4 (DE)": 0.9708560779760586,
+          "SECTION_5 (EF)": 0.9951066509103109
+        },
+        "macro_roc_auc": 0.9947398112480759,
+        "macro_pr_auc": 0.9799591939566084
+      }
+    },
+    "xgb": {
+      "best_params": {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "learning_rate": 0.1618509290001068,
+        "subsample": 0.8394633936788146,
+        "colsample_bytree": 0.5780093202212182,
+        "min_child_weight": 2
+      },
+      "val_macro_f1": 0.9320976531616356,
+      "test": {
+        "accuracy": 0.929427430093209,
+        "macro_precision": 0.9285401120052825,
+        "macro_recall": 0.9296186446117474,
+        "macro_f1": 0.9283936175656246,
+        "weighted_f1": 0.9290341431262704,
+        "per_class": {
+          "SECTION_1 (SPAN 1 / AB)": {
+            "precision": 0.8992805755395683,
+            "recall": 0.9765625,
+            "f1": 0.9363295880149812,
+            "support": 128
+          },
+          "SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.9411764705882353,
+            "recall": 0.8648648648648649,
+            "f1": 0.9014084507042254,
+            "support": 148
+          },
+          "SECTION_3 (SPAN 3 / CD)": {
+            "precision": 0.9225806451612903,
+            "recall": 0.9225806451612903,
+            "f1": 0.9225806451612903,
+            "support": 155
+          },
+          "SECTION_4 (DE)": {
+            "precision": 0.9261744966442953,
+            "recall": 0.9078947368421053,
+            "f1": 0.9169435215946844,
+            "support": 152
+          },
+          "SECTION_5 (EF)": {
+            "precision": 0.9534883720930233,
+            "recall": 0.9761904761904762,
+            "f1": 0.9647058823529412,
+            "support": 168
+          }
+        },
+        "confusion_matrix": [
+          [
+            125,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            128,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            143,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            138,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            164
+          ]
+        ],
+        "classes": [
+          "SECTION_1 (SPAN 1 / AB)",
+          "SECTION_2 (SPAN 2 / BC)",
+          "SECTION_3 (SPAN 3 / CD)",
+          "SECTION_4 (DE)",
+          "SECTION_5 (EF)"
+        ],
+        "roc_auc_ovr": {
+          "SECTION_1 (SPAN 1 / AB)": 0.9971784711075441,
+          "SECTION_2 (SPAN 2 / BC)": 0.9886939177983953,
+          "SECTION_3 (SPAN 3 / CD)": 0.9904416540376705,
+          "SECTION_4 (DE)": 0.9937066162903084,
+          "SECTION_5 (EF)": 0.9987441803479539
+        },
+        "pr_auc": {
+          "SECTION_1 (SPAN 1 / AB)": 0.9860086669170036,
+          "SECTION_2 (SPAN 2 / BC)": 0.967887957684341,
+          "SECTION_3 (SPAN 3 / CD)": 0.9709433829656309,
+          "SECTION_4 (DE)": 0.9723472335847914,
+          "SECTION_5 (EF)": 0.9958682503279849
+        },
+        "macro_roc_auc": 0.9937529679163746,
+        "macro_pr_auc": 0.9786110982959503
+      }
+    },
+    "deep": {
+      "best_params": {
+        "hidden": 64,
+        "lr": 0.003968793330444372,
+        "dropout": 0.06240745617697461
+      },
+      "val_macro_f1": 0.9139420140028122,
+      "test": {
+        "accuracy": 0.9014647137150466,
+        "macro_precision": 0.9019263174140153,
+        "macro_recall": 0.9016728654133154,
+        "macro_f1": 0.9014205473293634,
+        "weighted_f1": 0.9017514394360231,
+        "per_class": {
+          "SECTION_1 (SPAN 1 / AB)": {
+            "precision": 0.9076923076923077,
+            "recall": 0.921875,
+            "f1": 0.9147286821705426,
+            "support": 128
+          },
+          "SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.891156462585034,
+            "recall": 0.8851351351351351,
+            "f1": 0.888135593220339,
+            "support": 148
+          },
+          "SECTION_3 (SPAN 3 / CD)": {
+            "precision": 0.9251700680272109,
+            "recall": 0.8774193548387097,
+            "f1": 0.9006622516556292,
+            "support": 155
+          },
+          "SECTION_4 (DE)": {
+            "precision": 0.8404907975460123,
+            "recall": 0.9013157894736842,
+            "f1": 0.8698412698412699,
+            "support": 152
+          },
+          "SECTION_5 (EF)": {
+            "precision": 0.9451219512195121,
+            "recall": 0.9226190476190477,
+            "f1": 0.9337349397590361,
+            "support": 168
+          }
+        },
+        "confusion_matrix": [
+          [
+            118,
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            131,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            136,
+            13,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            137,
+            9
+          ],
+          [
+            0,
+            0,
+            0,
+            13,
+            155
+          ]
+        ],
+        "classes": [
+          "SECTION_1 (SPAN 1 / AB)",
+          "SECTION_2 (SPAN 2 / BC)",
+          "SECTION_3 (SPAN 3 / CD)",
+          "SECTION_4 (DE)",
+          "SECTION_5 (EF)"
+        ],
+        "roc_auc_ovr": {
+          "SECTION_1 (SPAN 1 / AB)": 0.9950591894060995,
+          "SECTION_2 (SPAN 2 / BC)": 0.9881224508090178,
+          "SECTION_3 (SPAN 3 / CD)": 0.9910370210002165,
+          "SECTION_4 (DE)": 0.9878086284157808,
+          "SECTION_5 (EF)": 0.9969778649023932
+        },
+        "pr_auc": {
+          "SECTION_1 (SPAN 1 / AB)": 0.975838287664295,
+          "SECTION_2 (SPAN 2 / BC)": 0.9532150057011896,
+          "SECTION_3 (SPAN 3 / CD)": 0.9657457338742574,
+          "SECTION_4 (DE)": 0.9556093540777179,
+          "SECTION_5 (EF)": 0.9894769291623746
+        },
+        "macro_roc_auc": 0.9918010309067016,
+        "macro_pr_auc": 0.9679770620959669
+      }
+    }
+  },
+  "joint": {
+    "rf": {
+      "best_params": {
+        "n_estimators": 350,
+        "max_depth": 9,
+        "min_samples_leaf": 2,
+        "max_features": 0.5
+      },
+      "val_macro_f1": 0.9044792607816451,
+      "test": {
+        "accuracy": 0.9254327563249002,
+        "macro_precision": 0.9044979073876875,
+        "macro_recall": 0.8926548196640524,
+        "macro_f1": 0.8856678006987663,
+        "weighted_f1": 0.9250279803362639,
+        "per_class": {
+          "atmospheric_corrosion|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 0.8421052631578947,
+            "recall": 0.96,
+            "f1": 0.897196261682243,
+            "support": 50
+          },
+          "atmospheric_corrosion|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.9344262295081968,
+            "recall": 0.8507462686567164,
+            "f1": 0.890625,
+            "support": 67
+          },
+          "atmospheric_corrosion|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 0.9620253164556962,
+            "recall": 0.95,
+            "f1": 0.9559748427672956,
+            "support": 80
+          },
+          "atmospheric_corrosion|SECTION_4 (DE)": {
+            "precision": 0.8823529411764706,
+            "recall": 0.9183673469387755,
+            "f1": 0.9,
+            "support": 49
+          },
+          "atmospheric_corrosion|SECTION_5 (EF)": {
+            "precision": 0.975,
+            "recall": 0.9512195121951219,
+            "f1": 0.9629629629629629,
+            "support": 82
+          },
+          "blockage|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 1.0,
+            "recall": 0.5714285714285714,
+            "f1": 0.7272727272727273,
+            "support": 7
+          },
+          "blockage|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.5714285714285714,
+            "recall": 1.0,
+            "f1": 0.7272727272727273,
+            "support": 4
+          },
+          "blockage|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "blockage|SECTION_4 (DE)": {
+            "precision": 0.9166666666666666,
+            "recall": 0.9166666666666666,
+            "f1": 0.9166666666666666,
+            "support": 12
+          },
+          "blockage|SECTION_5 (EF)": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "support": 3
+          },
+          "damage|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888,
+            "support": 4
+          },
+          "damage|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1": 0.5714285714285714,
+            "support": 3
+          },
+          "damage|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "support": 3
+          },
+          "damage|SECTION_4 (DE)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "damage|SECTION_5 (EF)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "leakage|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "leakage|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "leakage|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          },
+          "leakage|SECTION_4 (DE)": {
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1": 0.9411764705882353,
+            "support": 9
+          },
+          "leakage|SECTION_5 (EF)": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "support": 10
+          },
+          "normal|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 0.90625,
+            "recall": 0.9830508474576272,
+            "f1": 0.943089430894309,
+            "support": 59
+          },
+          "normal|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.9482758620689655,
+            "recall": 0.859375,
+            "f1": 0.9016393442622951,
+            "support": 64
+          },
+          "normal|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 0.9272727272727272,
+            "recall": 0.8947368421052632,
+            "f1": 0.9107142857142857,
+            "support": 57
+          },
+          "normal|SECTION_4 (DE)": {
+            "precision": 0.9156626506024096,
+            "recall": 0.95,
+            "f1": 0.9325153374233128,
+            "support": 80
+          },
+          "normal|SECTION_5 (EF)": {
+            "precision": 0.9552238805970149,
+            "recall": 0.9552238805970149,
+            "f1": 0.9552238805970149,
+            "support": 67
+          }
+        },
+        "confusion_matrix": [
+          [
+            48,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            57,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            76,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            45,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            78,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            58,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            55,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            51,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            76,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            64
+          ]
+        ],
+        "classes": [
+          "atmospheric_corrosion|SECTION_1 (SPAN 1 / AB)",
+          "atmospheric_corrosion|SECTION_2 (SPAN 2 / BC)",
+          "atmospheric_corrosion|SECTION_3 (SPAN 3 / CD)",
+          "atmospheric_corrosion|SECTION_4 (DE)",
+          "atmospheric_corrosion|SECTION_5 (EF)",
+          "blockage|SECTION_1 (SPAN 1 / AB)",
+          "blockage|SECTION_2 (SPAN 2 / BC)",
+          "blockage|SECTION_3 (SPAN 3 / CD)",
+          "blockage|SECTION_4 (DE)",
+          "blockage|SECTION_5 (EF)",
+          "damage|SECTION_1 (SPAN 1 / AB)",
+          "damage|SECTION_2 (SPAN 2 / BC)",
+          "damage|SECTION_3 (SPAN 3 / CD)",
+          "damage|SECTION_4 (DE)",
+          "damage|SECTION_5 (EF)",
+          "leakage|SECTION_1 (SPAN 1 / AB)",
+          "leakage|SECTION_2 (SPAN 2 / BC)",
+          "leakage|SECTION_3 (SPAN 3 / CD)",
+          "leakage|SECTION_4 (DE)",
+          "leakage|SECTION_5 (EF)",
+          "normal|SECTION_1 (SPAN 1 / AB)",
+          "normal|SECTION_2 (SPAN 2 / BC)",
+          "normal|SECTION_3 (SPAN 3 / CD)",
+          "normal|SECTION_4 (DE)",
+          "normal|SECTION_5 (EF)"
+        ],
+        "roc_auc_ovr": {
+          "atmospheric_corrosion|SECTION_1 (SPAN 1 / AB)": 0.9992011412268188,
+          "atmospheric_corrosion|SECTION_2 (SPAN 2 / BC)": 0.9979270315091211,
+          "atmospheric_corrosion|SECTION_3 (SPAN 3 / CD)": 0.9982488822652757,
+          "atmospheric_corrosion|SECTION_4 (DE)": 0.996685853828711,
+          "atmospheric_corrosion|SECTION_5 (EF)": 0.9995989645995115,
+          "blockage|SECTION_1 (SPAN 1 / AB)": 1.0,
+          "blockage|SECTION_2 (SPAN 2 / BC)": 0.999665327978581,
+          "blockage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "blockage|SECTION_4 (DE)": 0.9995489400090212,
+          "blockage|SECTION_5 (EF)": 0.9991087344028521,
+          "damage|SECTION_1 (SPAN 1 / AB)": 0.9996653279785811,
+          "damage|SECTION_2 (SPAN 2 / BC)": 0.9986631016042782,
+          "damage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "damage|SECTION_4 (DE)": 1.0,
+          "damage|SECTION_5 (EF)": 1.0,
+          "leakage|SECTION_1 (SPAN 1 / AB)": 1.0,
+          "leakage|SECTION_2 (SPAN 2 / BC)": 1.0,
+          "leakage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "leakage|SECTION_4 (DE)": 0.9997005091344715,
+          "leakage|SECTION_5 (EF)": 0.9998650472334683,
+          "normal|SECTION_1 (SPAN 1 / AB)": 0.9991672381698834,
+          "normal|SECTION_2 (SPAN 2 / BC)": 0.9975664119359534,
+          "normal|SECTION_3 (SPAN 3 / CD)": 0.9963850548561606,
+          "normal|SECTION_4 (DE)": 0.997354694485842,
+          "normal|SECTION_5 (EF)": 0.9994981234179978
+        },
+        "pr_auc": {
+          "atmospheric_corrosion|SECTION_1 (SPAN 1 / AB)": 0.9902014373147379,
+          "atmospheric_corrosion|SECTION_2 (SPAN 2 / BC)": 0.9791709460349373,
+          "atmospheric_corrosion|SECTION_3 (SPAN 3 / CD)": 0.9887209619594417,
+          "atmospheric_corrosion|SECTION_4 (DE)": 0.9319050835277047,
+          "atmospheric_corrosion|SECTION_5 (EF)": 0.9967466956945639,
+          "blockage|SECTION_1 (SPAN 1 / AB)": 0.9999999999999998,
+          "blockage|SECTION_2 (SPAN 2 / BC)": 0.95,
+          "blockage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "blockage|SECTION_4 (DE)": 0.973575036075036,
+          "blockage|SECTION_5 (EF)": 0.8666666666666667,
+          "damage|SECTION_1 (SPAN 1 / AB)": 0.95,
+          "damage|SECTION_2 (SPAN 2 / BC)": 0.8333333333333333,
+          "damage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "damage|SECTION_4 (DE)": 1.0,
+          "damage|SECTION_5 (EF)": 1.0,
+          "leakage|SECTION_1 (SPAN 1 / AB)": 1.0,
+          "leakage|SECTION_2 (SPAN 2 / BC)": 0.9999999999999999,
+          "leakage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "leakage|SECTION_4 (DE)": 0.9797979797979798,
+          "leakage|SECTION_5 (EF)": 0.990909090909091,
+          "normal|SECTION_1 (SPAN 1 / AB)": 0.9892096031686094,
+          "normal|SECTION_2 (SPAN 2 / BC)": 0.9774141688888125,
+          "normal|SECTION_3 (SPAN 3 / CD)": 0.9642643719786468,
+          "normal|SECTION_4 (DE)": 0.9762094938383126,
+          "normal|SECTION_5 (EF)": 0.9953753787453711
+        },
+        "macro_roc_auc": 0.9991140153854612,
+        "macro_pr_auc": 0.9733400099173298
+      },
+      "derived": {
+        "fault_accuracy": 1.0,
+        "fault_macro_f1": 1.0,
+        "section_accuracy": 0.9254327563249002,
+        "section_macro_f1": 0.9242377685358638
+      }
+    },
+    "xgb": {
+      "best_params": {
+        "n_estimators": 250,
+        "max_depth": 4,
+        "learning_rate": 0.12273661723331354,
+        "subsample": 0.6557975442608167,
+        "colsample_bytree": 0.6460723242676091,
+        "min_child_weight": 4
+      },
+      "val_macro_f1": 0.8977744331204894,
+      "test": {
+        "accuracy": 0.9320905459387483,
+        "macro_precision": 0.9260793475859249,
+        "macro_recall": 0.9295659852270404,
+        "macro_f1": 0.922714060728629,
+        "weighted_f1": 0.9320092496805579,
+        "per_class": {
+          "atmospheric_corrosion|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 0.8703703703703703,
+            "recall": 0.94,
+            "f1": 0.9038461538461539,
+            "support": 50
+          },
+          "atmospheric_corrosion|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.8939393939393939,
+            "recall": 0.8805970149253731,
+            "f1": 0.8872180451127819,
+            "support": 67
+          },
+          "atmospheric_corrosion|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 0.948051948051948,
+            "recall": 0.9125,
+            "f1": 0.9299363057324841,
+            "support": 80
+          },
+          "atmospheric_corrosion|SECTION_4 (DE)": {
+            "precision": 0.88,
+            "recall": 0.8979591836734694,
+            "f1": 0.8888888888888888,
+            "support": 49
+          },
+          "atmospheric_corrosion|SECTION_5 (EF)": {
+            "precision": 0.9753086419753086,
+            "recall": 0.9634146341463414,
+            "f1": 0.9693251533742331,
+            "support": 82
+          },
+          "blockage|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 1.0,
+            "recall": 0.7142857142857143,
+            "f1": 0.8333333333333334,
+            "support": 7
+          },
+          "blockage|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 4
+          },
+          "blockage|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "blockage|SECTION_4 (DE)": {
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1": 0.9565217391304348,
+            "support": 12
+          },
+          "blockage|SECTION_5 (EF)": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "support": 3
+          },
+          "damage|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888,
+            "support": 4
+          },
+          "damage|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "support": 3
+          },
+          "damage|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 3
+          },
+          "damage|SECTION_4 (DE)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "damage|SECTION_5 (EF)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "leakage|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8
+          },
+          "leakage|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "leakage|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          },
+          "leakage|SECTION_4 (DE)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 9
+          },
+          "leakage|SECTION_5 (EF)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "normal|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 0.9206349206349206,
+            "recall": 0.9830508474576272,
+            "f1": 0.9508196721311475,
+            "support": 59
+          },
+          "normal|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.9491525423728814,
+            "recall": 0.875,
+            "f1": 0.9105691056910569,
+            "support": 64
+          },
+          "normal|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 0.9433962264150944,
+            "recall": 0.8771929824561403,
+            "f1": 0.9090909090909091,
+            "support": 57
+          },
+          "normal|SECTION_4 (DE)": {
+            "precision": 0.9176470588235294,
+            "recall": 0.975,
+            "f1": 0.9454545454545454,
+            "support": 80
+          },
+          "normal|SECTION_5 (EF)": {
+            "precision": 0.9701492537313433,
+            "recall": 0.9701492537313433,
+            "f1": 0.9701492537313433,
+            "support": 67
+          }
+        },
+        "confusion_matrix": [
+          [
+            47,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            59,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            73,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            44,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            79,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            58,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            56,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            50,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            78,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            65
+          ]
+        ],
+        "classes": [
+          "atmospheric_corrosion|SECTION_1 (SPAN 1 / AB)",
+          "atmospheric_corrosion|SECTION_2 (SPAN 2 / BC)",
+          "atmospheric_corrosion|SECTION_3 (SPAN 3 / CD)",
+          "atmospheric_corrosion|SECTION_4 (DE)",
+          "atmospheric_corrosion|SECTION_5 (EF)",
+          "blockage|SECTION_1 (SPAN 1 / AB)",
+          "blockage|SECTION_2 (SPAN 2 / BC)",
+          "blockage|SECTION_3 (SPAN 3 / CD)",
+          "blockage|SECTION_4 (DE)",
+          "blockage|SECTION_5 (EF)",
+          "damage|SECTION_1 (SPAN 1 / AB)",
+          "damage|SECTION_2 (SPAN 2 / BC)",
+          "damage|SECTION_3 (SPAN 3 / CD)",
+          "damage|SECTION_4 (DE)",
+          "damage|SECTION_5 (EF)",
+          "leakage|SECTION_1 (SPAN 1 / AB)",
+          "leakage|SECTION_2 (SPAN 2 / BC)",
+          "leakage|SECTION_3 (SPAN 3 / CD)",
+          "leakage|SECTION_4 (DE)",
+          "leakage|SECTION_5 (EF)",
+          "normal|SECTION_1 (SPAN 1 / AB)",
+          "normal|SECTION_2 (SPAN 2 / BC)",
+          "normal|SECTION_3 (SPAN 3 / CD)",
+          "normal|SECTION_4 (DE)",
+          "normal|SECTION_5 (EF)"
+        ],
+        "roc_auc_ovr": {
+          "atmospheric_corrosion|SECTION_1 (SPAN 1 / AB)": 0.9984308131241084,
+          "atmospheric_corrosion|SECTION_2 (SPAN 2 / BC)": 0.9968141747403334,
+          "atmospheric_corrosion|SECTION_3 (SPAN 3 / CD)": 0.9912444113263785,
+          "atmospheric_corrosion|SECTION_4 (DE)": 0.9971509971509972,
+          "atmospheric_corrosion|SECTION_5 (EF)": 0.9998359400634366,
+          "blockage|SECTION_1 (SPAN 1 / AB)": 1.0,
+          "blockage|SECTION_2 (SPAN 2 / BC)": 1.0,
+          "blockage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "blockage|SECTION_4 (DE)": 1.0,
+          "blockage|SECTION_5 (EF)": 0.999554367201426,
+          "damage|SECTION_1 (SPAN 1 / AB)": 0.998995983935743,
+          "damage|SECTION_2 (SPAN 2 / BC)": 0.9977718360071302,
+          "damage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "damage|SECTION_4 (DE)": 1.0,
+          "damage|SECTION_5 (EF)": 1.0,
+          "leakage|SECTION_1 (SPAN 1 / AB)": 1.0,
+          "leakage|SECTION_2 (SPAN 2 / BC)": 1.0,
+          "leakage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "leakage|SECTION_4 (DE)": 1.0,
+          "leakage|SECTION_5 (EF)": 1.0,
+          "normal|SECTION_1 (SPAN 1 / AB)": 0.9988733222298423,
+          "normal|SECTION_2 (SPAN 2 / BC)": 0.9893104075691412,
+          "normal|SECTION_3 (SPAN 3 / CD)": 0.9957783507760756,
+          "normal|SECTION_4 (DE)": 0.9979508196721312,
+          "normal|SECTION_5 (EF)": 0.9996072270227809
+        },
+        "pr_auc": {
+          "atmospheric_corrosion|SECTION_1 (SPAN 1 / AB)": 0.9799643134173299,
+          "atmospheric_corrosion|SECTION_2 (SPAN 2 / BC)": 0.9694595507230741,
+          "atmospheric_corrosion|SECTION_3 (SPAN 3 / CD)": 0.979607851192075,
+          "atmospheric_corrosion|SECTION_4 (DE)": 0.9263527024519164,
+          "atmospheric_corrosion|SECTION_5 (EF)": 0.9987078305632632,
+          "blockage|SECTION_1 (SPAN 1 / AB)": 0.9999999999999998,
+          "blockage|SECTION_2 (SPAN 2 / BC)": 1.0,
+          "blockage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "blockage|SECTION_4 (DE)": 1.0,
+          "blockage|SECTION_5 (EF)": 0.9166666666666665,
+          "damage|SECTION_1 (SPAN 1 / AB)": 0.8041666666666667,
+          "damage|SECTION_2 (SPAN 2 / BC)": 0.7916666666666666,
+          "damage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "damage|SECTION_4 (DE)": 1.0,
+          "damage|SECTION_5 (EF)": 1.0,
+          "leakage|SECTION_1 (SPAN 1 / AB)": 1.0,
+          "leakage|SECTION_2 (SPAN 2 / BC)": 0.9999999999999999,
+          "leakage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "leakage|SECTION_4 (DE)": 1.0000000000000002,
+          "leakage|SECTION_5 (EF)": 0.9999999999999999,
+          "normal|SECTION_1 (SPAN 1 / AB)": 0.9846693681863596,
+          "normal|SECTION_2 (SPAN 2 / BC)": 0.9662150362610142,
+          "normal|SECTION_3 (SPAN 3 / CD)": 0.950397622660097,
+          "normal|SECTION_4 (DE)": 0.9814063808695426,
+          "normal|SECTION_5 (EF)": 0.9962591226548483
+        },
+        "macro_roc_auc": 0.998452746032781,
+        "macro_pr_auc": 0.9698215911591808
+      },
+      "derived": {
+        "fault_accuracy": 1.0,
+        "fault_macro_f1": 1.0,
+        "section_accuracy": 0.9320905459387483,
+        "section_macro_f1": 0.9308892352070689
+      }
+    },
+    "deep": {
+      "best_params": {
+        "hidden": 64,
+        "lr": 0.003968793330444372,
+        "dropout": 0.06240745617697461
+      },
+      "val_macro_f1": 0.8556034118376722,
+      "test": {
+        "accuracy": 0.8948069241011984,
+        "macro_precision": 0.8623600801417399,
+        "macro_recall": 0.8749385389243696,
+        "macro_f1": 0.8597494492278944,
+        "weighted_f1": 0.8939740906293855,
+        "per_class": {
+          "atmospheric_corrosion|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 0.7538461538461538,
+            "recall": 0.98,
+            "f1": 0.8521739130434782,
+            "support": 50
+          },
+          "atmospheric_corrosion|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.8909090909090909,
+            "recall": 0.7313432835820896,
+            "f1": 0.8032786885245902,
+            "support": 67
+          },
+          "atmospheric_corrosion|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 0.958904109589041,
+            "recall": 0.875,
+            "f1": 0.9150326797385621,
+            "support": 80
+          },
+          "atmospheric_corrosion|SECTION_4 (DE)": {
+            "precision": 0.875,
+            "recall": 0.8571428571428571,
+            "f1": 0.865979381443299,
+            "support": 49
+          },
+          "atmospheric_corrosion|SECTION_5 (EF)": {
+            "precision": 0.9310344827586207,
+            "recall": 0.9878048780487805,
+            "f1": 0.9585798816568047,
+            "support": 82
+          },
+          "blockage|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7
+          },
+          "blockage|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888,
+            "support": 4
+          },
+          "blockage|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "support": 3
+          },
+          "blockage|SECTION_4 (DE)": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 12
+          },
+          "blockage|SECTION_5 (EF)": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 3
+          },
+          "damage|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
+          },
+          "damage|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "support": 3
+          },
+          "damage|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "damage|SECTION_4 (DE)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "damage|SECTION_5 (EF)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "leakage|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1": 0.9411764705882353,
+            "support": 8
+          },
+          "leakage|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8,
+            "support": 10
+          },
+          "leakage|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 0.9,
+            "recall": 0.75,
+            "f1": 0.8181818181818182,
+            "support": 12
+          },
+          "leakage|SECTION_4 (DE)": {
+            "precision": 0.8333333333333334,
+            "recall": 0.5555555555555556,
+            "f1": 0.6666666666666666,
+            "support": 9
+          },
+          "leakage|SECTION_5 (EF)": {
+            "precision": 0.7142857142857143,
+            "recall": 1.0,
+            "f1": 0.8333333333333334,
+            "support": 10
+          },
+          "normal|SECTION_1 (SPAN 1 / AB)": {
+            "precision": 0.9354838709677419,
+            "recall": 0.9830508474576272,
+            "f1": 0.9586776859504132,
+            "support": 59
+          },
+          "normal|SECTION_2 (SPAN 2 / BC)": {
+            "precision": 0.9508196721311475,
+            "recall": 0.90625,
+            "f1": 0.928,
+            "support": 64
+          },
+          "normal|SECTION_3 (SPAN 3 / CD)": {
+            "precision": 0.92,
+            "recall": 0.8070175438596491,
+            "f1": 0.8598130841121495,
+            "support": 57
+          },
+          "normal|SECTION_4 (DE)": {
+            "precision": 0.8539325842696629,
+            "recall": 0.95,
+            "f1": 0.8994082840236687,
+            "support": 80
+          },
+          "normal|SECTION_5 (EF)": {
+            "precision": 0.9692307692307692,
+            "recall": 0.9402985074626866,
+            "f1": 0.9545454545454546,
+            "support": 67
+          }
+        },
+        "confusion_matrix": [
+          [
+            49,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            49,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            70,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            42,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            81,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            8,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            8,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            9,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            58,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            58,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            46,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            76,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            63
+          ]
+        ],
+        "classes": [
+          "atmospheric_corrosion|SECTION_1 (SPAN 1 / AB)",
+          "atmospheric_corrosion|SECTION_2 (SPAN 2 / BC)",
+          "atmospheric_corrosion|SECTION_3 (SPAN 3 / CD)",
+          "atmospheric_corrosion|SECTION_4 (DE)",
+          "atmospheric_corrosion|SECTION_5 (EF)",
+          "blockage|SECTION_1 (SPAN 1 / AB)",
+          "blockage|SECTION_2 (SPAN 2 / BC)",
+          "blockage|SECTION_3 (SPAN 3 / CD)",
+          "blockage|SECTION_4 (DE)",
+          "blockage|SECTION_5 (EF)",
+          "damage|SECTION_1 (SPAN 1 / AB)",
+          "damage|SECTION_2 (SPAN 2 / BC)",
+          "damage|SECTION_3 (SPAN 3 / CD)",
+          "damage|SECTION_4 (DE)",
+          "damage|SECTION_5 (EF)",
+          "leakage|SECTION_1 (SPAN 1 / AB)",
+          "leakage|SECTION_2 (SPAN 2 / BC)",
+          "leakage|SECTION_3 (SPAN 3 / CD)",
+          "leakage|SECTION_4 (DE)",
+          "leakage|SECTION_5 (EF)",
+          "normal|SECTION_1 (SPAN 1 / AB)",
+          "normal|SECTION_2 (SPAN 2 / BC)",
+          "normal|SECTION_3 (SPAN 3 / CD)",
+          "normal|SECTION_4 (DE)",
+          "normal|SECTION_5 (EF)"
+        ],
+        "roc_auc_ovr": {
+          "atmospheric_corrosion|SECTION_1 (SPAN 1 / AB)": 0.9974037089871612,
+          "atmospheric_corrosion|SECTION_2 (SPAN 2 / BC)": 0.9939338395740596,
+          "atmospheric_corrosion|SECTION_3 (SPAN 3 / CD)": 0.9979135618479882,
+          "atmospheric_corrosion|SECTION_4 (DE)": 0.9953776382347811,
+          "atmospheric_corrosion|SECTION_5 (EF)": 0.9993619891355865,
+          "blockage|SECTION_1 (SPAN 1 / AB)": 1.0,
+          "blockage|SECTION_2 (SPAN 2 / BC)": 0.999665327978581,
+          "blockage|SECTION_3 (SPAN 3 / CD)": 0.9986631016042781,
+          "blockage|SECTION_4 (DE)": 1.0,
+          "blockage|SECTION_5 (EF)": 1.0,
+          "damage|SECTION_1 (SPAN 1 / AB)": 0.999665327978581,
+          "damage|SECTION_2 (SPAN 2 / BC)": 0.999554367201426,
+          "damage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "damage|SECTION_4 (DE)": 1.0,
+          "damage|SECTION_5 (EF)": 1.0,
+          "leakage|SECTION_1 (SPAN 1 / AB)": 0.9998317631224765,
+          "leakage|SECTION_2 (SPAN 2 / BC)": 0.9986504723346828,
+          "leakage|SECTION_3 (SPAN 3 / CD)": 0.9996617050067659,
+          "leakage|SECTION_4 (DE)": 0.9979035639412999,
+          "leakage|SECTION_5 (EF)": 0.999055330634278,
+          "normal|SECTION_1 (SPAN 1 / AB)": 0.9991917311648868,
+          "normal|SECTION_2 (SPAN 2 / BC)": 0.9960425764192139,
+          "normal|SECTION_3 (SPAN 3 / CD)": 0.9958541887860862,
+          "normal|SECTION_4 (DE)": 0.995230998509687,
+          "normal|SECTION_5 (EF)": 0.9984725495330367
+        },
+        "pr_auc": {
+          "atmospheric_corrosion|SECTION_1 (SPAN 1 / AB)": 0.9701333492841553,
+          "atmospheric_corrosion|SECTION_2 (SPAN 2 / BC)": 0.9328931543808833,
+          "atmospheric_corrosion|SECTION_3 (SPAN 3 / CD)": 0.9842358068315684,
+          "atmospheric_corrosion|SECTION_4 (DE)": 0.9093677843380096,
+          "atmospheric_corrosion|SECTION_5 (EF)": 0.994701315599551,
+          "blockage|SECTION_1 (SPAN 1 / AB)": 0.9999999999999998,
+          "blockage|SECTION_2 (SPAN 2 / BC)": 0.95,
+          "blockage|SECTION_3 (SPAN 3 / CD)": 0.6388888888888888,
+          "blockage|SECTION_4 (DE)": 1.0,
+          "blockage|SECTION_5 (EF)": 1.0,
+          "damage|SECTION_1 (SPAN 1 / AB)": 0.95,
+          "damage|SECTION_2 (SPAN 2 / BC)": 0.9166666666666665,
+          "damage|SECTION_3 (SPAN 3 / CD)": 1.0,
+          "damage|SECTION_4 (DE)": 1.0,
+          "damage|SECTION_5 (EF)": 1.0,
+          "leakage|SECTION_1 (SPAN 1 / AB)": 0.9861111111111112,
+          "leakage|SECTION_2 (SPAN 2 / BC)": 0.9097008547008546,
+          "leakage|SECTION_3 (SPAN 3 / CD)": 0.9790695415695417,
+          "leakage|SECTION_4 (DE)": 0.8621693121693124,
+          "leakage|SECTION_5 (EF)": 0.9464285714285715,
+          "normal|SECTION_1 (SPAN 1 / AB)": 0.9897908081538729,
+          "normal|SECTION_2 (SPAN 2 / BC)": 0.9631583753597139,
+          "normal|SECTION_3 (SPAN 3 / CD)": 0.926877081000995,
+          "normal|SECTION_4 (DE)": 0.9610357486018043,
+          "normal|SECTION_5 (EF)": 0.986673645366854
+        },
+        "macro_roc_auc": 0.9984573496797943,
+        "macro_pr_auc": 0.9503160806180942
+      },
+      "derived": {
+        "fault_accuracy": 1.0,
+        "fault_macro_f1": 1.0,
+        "section_accuracy": 0.8948069241011984,
+        "section_macro_f1": 0.8931856716578386
+      }
+    }
+  }
+}

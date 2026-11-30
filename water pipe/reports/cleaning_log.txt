@@ -1,0 +1,95 @@
+1. [INFO] rows_before_cleaning
+   columns: -
+   rows/values affected: 20895
+   20895 rows
+
+2. [CHANGE] remove_exact_duplicates
+   columns: -
+   rows/values affected: 0
+   0 exact duplicate rows removed (of 20895)
+
+3. [CHANGE] outliers_flag
+   columns: pressure_in
+   rows/values affected: 3361
+   robust_z threshold=5.0; values flagged only (kept unchanged)
+
+4. [CHANGE] outliers_flag
+   columns: pressure_out
+   rows/values affected: 2296
+   robust_z threshold=5.0; values flagged only (kept unchanged)
+
+5. [CHANGE] outliers_flag
+   columns: flow_in
+   rows/values affected: 74
+   robust_z threshold=5.0; values flagged only (kept unchanged)
+
+6. [CHANGE] outliers_flag
+   columns: flow_out
+   rows/values affected: 148
+   robust_z threshold=5.0; values flagged only (kept unchanged)
+
+7. [CHANGE] outliers_flag
+   columns: temperature
+   rows/values affected: 379
+   robust_z threshold=5.0; values flagged only (kept unchanged)
+
+8. [WARNING] sensor_drift_detected
+   columns: pressure_in
+   rows/values affected: 10247
+   ('water_pipeline_condition_dataset', 'DMA_A'): linear shift -2.1 over the period = 2.08 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+
+9. [WARNING] sensor_drift_detected
+   columns: pressure_out
+   rows/values affected: 10247
+   ('water_pipeline_condition_dataset', 'DMA_A'): linear shift 0.627 over the period = 1.21 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+
+10. [WARNING] sensor_drift_detected
+   columns: pressure_in
+   rows/values affected: 4372
+   ('water_pipeline_condition_dataset', 'DMA_B'): linear shift -2.19 over the period = 2.20 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+
+11. [WARNING] sensor_drift_detected
+   columns: pressure_out
+   rows/values affected: 4372
+   ('water_pipeline_condition_dataset', 'DMA_B'): linear shift 0.569 over the period = 1.09 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+
+12. [WARNING] sensor_drift_detected
+   columns: flow_in
+   rows/values affected: 4372
+   ('water_pipeline_condition_dataset', 'DMA_B'): linear shift 216 over the period = 1.08 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+
+13. [WARNING] sensor_drift_detected
+   columns: flow_out
+   rows/values affected: 4372
+   ('water_pipeline_condition_dataset', 'DMA_B'): linear shift 216 over the period = 1.08 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+
+14. [WARNING] sensor_drift_detected
+   columns: pressure_in
+   rows/values affected: 4881
+   ('water_pipeline_condition_dataset', 'DMA_C'): linear shift -2.15 over the period = 2.07 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+
+15. [WARNING] sensor_drift_detected
+   columns: pressure_out
+   rows/values affected: 4881
+   ('water_pipeline_condition_dataset', 'DMA_C'): linear shift 0.513 over the period = 1.07 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+
+16. [WARNING] sensor_drift_detected
+   columns: flow_in
+   rows/values affected: 4881
+   ('water_pipeline_condition_dataset', 'DMA_C'): linear shift 235 over the period = 1.18 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+
+17. [WARNING] sensor_drift_detected
+   columns: flow_out
+   rows/values affected: 4881
+   ('water_pipeline_condition_dataset', 'DMA_C'): linear shift 235 over the period = 1.18 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+
+18. [INFO] missing_value_report
+   columns: -
+   rows/values affected: 0
+   missing %: . Imputation is fitted on the TRAIN split only.
+
+19. [INFO] rows_after_cleaning
+   columns: -
+   rows/values affected: 20895
+   20895 rows (no rows are ever dropped except duplicates)
+

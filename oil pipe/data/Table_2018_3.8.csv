@@ -1,0 +1,30 @@
+Category,Type of Pipeline / Owner,Length (in Kms.) as on 31st March - 2012,Length (in Kms.) as on 31st March - 2013,Length (in Kms.) as on 31st March - 2014,Length (in Kms.) as on 31st March - 2015,Length (in Kms.) as on 31st March - 2016,Length (in Kms.) as on 31st March - 2017,Length (in Kms.) as on 31st March - 2018
+Crude Pipelines (Onshore),ONGC,835,820,820,743,703,703,783
+Crude Pipelines (Onshore),OIL,1193,1193,1193,1193,1193,1193,1193
+Crude Pipelines (Onshore),IOCL,4342,4448,4448,4448,4867,5217,5301
+Crude Pipelines (Onshore),BORL (JV with BPCL),937,937,937,937,937,937,937
+Crude Pipelines (Onshore),HMEL ( JV with HPCL),1017,1017,1017,1017,1017,1017,1017
+Crude Pipelines (Onshore),CAIRN,NA,NA,660,660,660,688,688
+Subtotal - Crude Pipelines (Onshore),Subtotal - Crude Pipelines (Onshore),8323,8414,9074,8997,9377,9754,9918
+Crude Pipelines (Offshore),ONGC,488,488,488,488,488,488,488
+Subtotal - Crude Pipelines (Offshore),Subtotal - Crude Pipelines (Offshore),488,488,488,488,488,488,488
+Total Crude Oil Pipelines,Total Crude Oil Pipelines,8811,8902,9562,9485,9865,10242,10406
+Gas Pipelines (Onshore),ONGC,939,1016,1016,1016,1016,NA,NA
+Gas Pipelines (Onshore),IOCL,132,134,134,140,140,140,140
+Gas Pipelines (Onshore),GAIL,9454,10702,10909,10984,11077,11077,11410
+Gas Pipelines (Onshore),GSPL,NA,2163,2174,2192,2540,2612,2618
+Gas Pipelines (Onshore),RIL,1480,1480,1480,1480,1480,1480,1784
+Gas Pipelines (Onshore),"AGC,DNPL",NA,NA,811,811,811,812,812
+Subtotal - Gas Pipelines (Onshore),Subtotal - Gas Pipelines (Onshore),12005,15495,16524,16624,17064,16121,16765
+Gas Pipelines (Onshore),ONGC,24,24,24,24,24,24,24
+Gas Pipelines (Onshore),Subtotal,24,24,24,24,24,24,24
+Gas Pipelines (Onshore),Total Gas Pipeline,12029,15519,16548,16648,17088,16145,16789
+Product Pipelines (Onshore),IOCL,6401,6633,6633,6633,6739,7491,7950
+Product Pipelines (Onshore),BPCL,1648,1648,1697,1936,1936,1948,1948
+Product Pipelines (Onshore),HPCL,2164,2407,2407,2514,2977,3371,3371
+Product Pipelines (Onshore),OIL,654,654,654,654,654.3,654.3,654.3
+Product Pipelines (Onshore),PCCK,293,293,293,293,293,293,293
+Product Pipelines (Onshore),PHMB,364,364,364,364,364,364,364
+Product Pipelines (Onshore),GAIL,2038,2038,2032,2032,2032,2032,2032
+Total Product Pipeline - Product Pipelines (Onshore),Total Product Pipeline - Product Pipelines (Onshore),13562,14037,14080,14426,14995,16153,16612
+Grand Total,Grand Total,34402,38458,40190,40559,41947,42541,43807

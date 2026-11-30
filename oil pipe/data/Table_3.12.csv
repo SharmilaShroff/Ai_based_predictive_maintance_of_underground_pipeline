@@ -1,0 +1,35 @@
+Sl. No.,Type of Pipeline / Owner/Name of Pipeline,Entity - Col. (2),Authorised Length (KM) - Col. (3),Capacity (MMSCMD) - Col. (4),Throughput (MMSCMD) - 2021-22 - Col. (5),Throughput (MMSCMD) - 2022-23 - Col. (6),Capacity Utilisation (%) - Col. (7) = Col. (6/4)%
+1,Integrated HVJ Network,GAIL,6725,107,72.58,72.52,67.8
+2,Dahej-Uran (DUPL) & Dabhol-Panvel (DPPL),GAIL,943,19.9,16.84,16.33,82.1
+3,KG Basin Network,GAIL,917,15.99,3.8,3.83,24
+4,Gujarat Regional Network,GAIL,615,8.31,3.14,3.09,37.2
+5,Agartala Regional Network,GAIL,65,2,1.03,0.99,49.5
+6,Mumbai Regional Network,GAIL,125,7.04,4.46,4.4,62.5
+7,Cauvery Basin Network,GAIL,272,4.33,2.01,1.85,42.7
+8,Kochi-Koottanad-Bangalore-Mangalore,GAIL,642,12,3.87,3.29,27.4
+9,Chainsa-Jhajjar-Hissar,GAIL,442,35,1.36,1.74,5
+10,Dadri-Bawana-Nangal,GAIL,909,31,6.95,7.51,24.2
+11,Dabhol-Bangalore,GAIL,1148,16,1.69,1.86,11.6
+12,Jagdishpur-Haldia-Bokaro Dhamra including Barauni-Guwahati,GAIL,2383,7.44,1.61,5.2,69.9
+13,Dedicated Pipelines,GAIL,226,4.06,3.45,2.86,70.4
+A. Total Gail,A. Total Gail,A. Total Gail,15413,270.1,111,107.3,39.7
+15,Dadri Panipat Pipeline,IOCL,141,9.5,5.34,4.25,44.8
+16,Ennore Tuticorin Bangalore Pipeline,IOCL,285,34,2.83,3.15,9.3
+17,Dahej Koyali Pipeline,IOCL,106,5.23,0,1.02,19.6
+B. Total IOCL,B. Total IOCL,B. Total IOCL,532,48.7,8.2,8.4,17.3
+18,Gujarat Gas Grid,GSPL,2265,43,25.35,27,62.8
+19,Duliajan to Numaligarh,DNPL,194,1.2,0.78,0.85,70.5
+20,Assam Regional Network,AGCL,105,2.43,1.12,1.5,61.8
+21,East-West Pipeline,PIL,1459,85,20.56,23.68,27.9
+22,Shahdol-Phulpur Pipeline,RGPL,312,3.5,0.71,0.65,18.6
+23,20 Uran Trombay Gas Line,ONGC,24,6,2.71,2.81,46.8
+24,Hazira-Ankleshwar (HAPi),GGL,73,4.2,0.98,0.74,17.6
+25,Mehsana-Bhatinda,GIGL,1940,45.94,3.4,3.23,7
+26,Bhatinda-Gurdaspur,GIGL,392,33.93,0.04,0.04,0.1
+27,Mallavaram-Bhopal-Bhilwara-Vijaipur,GITL,1811,78.25,1.6,1.28,1.6
+28,Kakinada-vizag-Srikakulam,APGDC,275,90,NA,NA,NA
+29,North-East Natural Gas Pipeline Grid,IGGL,1656,4.75,NA,NA,NA
+30,Others Authorised Pipelines,IGGL,7141,NA,NA,NA,NA
+C. Total Authorized Gas Pipeline,C. Total Authorized Gas Pipeline,C. Total Authorized Gas Pipeline,33592,NA,NA,NA,NA
+D. Total Operational Gas Pipelines,D. Total Operational Gas Pipelines,D. Total Operational Gas Pipelines,23173,NA,NA,NA,NA
+E. Total Under construction Gas Pipelines,E. Total Under construction Gas Pipelines,E. Total Under construction Gas Pipelines,12206,NA,NA,NA,NA

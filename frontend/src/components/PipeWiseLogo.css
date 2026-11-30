@@ -1,0 +1,39 @@
+.pw-logo-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  user-select: none;
+}
+
+.pw-logo-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.pw-ai-badge {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  background: linear-gradient(135deg, #0284C7, #4F46E5);
+  color: #FFFFFF;
+  font-size: 0.58rem;
+  font-weight: 900;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  box-shadow: 0 1px 4px rgba(2, 132, 199, 0.35);
+  z-index: 2;
+}
+
+.pw-pipe-svg {
+  filter: drop-shadow(0 2px 5px rgba(2, 132, 199, 0.25));
+  transition: transform 0.2s ease;
+}
+
+.pw-logo-container:hover .pw-pipe-svg {
+  transform: scale(1.05);
+}

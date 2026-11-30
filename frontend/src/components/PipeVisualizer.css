@@ -1,0 +1,232 @@
+/* ═════════════════════════════════════════════════════════════════════════
+   PIPE VISUALISER COMPONENT STYLES
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.pipe-visualizer-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  border-radius: var(--radius-card);
+  padding: 1.4rem 1.8rem 1.2rem;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  position: relative;
+}
+
+.pv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pv-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.pv-live-pill {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0F172A;
+  background: #F1F5F9;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid #E2E8F0;
+  letter-spacing: 0.02em;
+}
+
+.pv-subtext {
+  font-size: 0.82rem;
+  color: #64748B;
+}
+
+/* ── Requirement 4: Flexible Non-Overlapping Labels Row ── */
+.pv-section-labels-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.3rem 0.5rem;
+  margin: 0.2rem 0 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pv-sec-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pv-sec-badge-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.pv-badge-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+}
+
+.pv-badge-text {
+  line-height: 1;
+}
+
+.pv-canvas-wrap {
+  width: 100%;
+  overflow-x: auto;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.pv-svg {
+  width: 100%;
+  height: auto;
+  min-width: 680px;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.04));
+}
+
+/* ── Requirement 5: Smooth Flowing Fluid Animations (Matching Dashboard) ── */
+@keyframes water-flow {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-432px); }
+}
+
+.pv-fluid-wave-normal {
+  animation: water-flow 4.5s linear infinite;
+}
+
+.pv-fluid-wave-reduced {
+  animation: water-flow 7.5s linear infinite;
+}
+
+@keyframes bubble-rise {
+  0%   { transform: translateY(0); opacity: 0.75; }
+  50%  { opacity: 0.95; }
+  100% { transform: translateY(-18px); opacity: 0; }
+}
+
+.pv-bubble {
+  animation: bubble-rise 2.4s ease-in infinite;
+}
+.pb2 { animation-delay: 0.8s; }
+.pb3 { animation-delay: 1.6s; }
+
+/* Leaking dripping spray animation */
+@keyframes leak-drip {
+  0% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(12px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.leak-drop {
+  animation: leak-drip 1.2s ease-in infinite;
+}
+.ld2 { animation-delay: 0.35s; }
+.ld3 { animation-delay: 0.7s; }
+
+/* ── Tooltip ── */
+.pv-tooltip-card {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  background: #0F172A;
+  color: #FFFFFF;
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.78rem;
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  border: 1px solid #334155;
+  min-width: 170px;
+}
+
+.pv-tt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid #1E293B;
+  padding-bottom: 0.3rem;
+}
+
+.pv-tt-sec {
+  font-weight: 800;
+  color: #F8FAFC;
+}
+
+.pv-tt-status-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+.pv-tt-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pv-tt-row {
+  display: flex;
+  justify-content: space-between;
+  color: #94A3B8;
+  font-size: 0.72rem;
+}
+
+.pv-tt-row strong {
+  color: #F1F5F9;
+}
+
+/* ── Legend ── */
+.pv-legend {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 0.6rem;
+  border-top: 1px solid #E2E8F0;
+  font-size: 0.76rem;
+  color: #475569;
+}
+
+.pv-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pv-legend-chip {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.chip-normal { background: #10B981; }
+.chip-leakage { background: #EF4444; }
+.chip-blockage { background: #F59E0B; }
+.chip-corrosion { background: #B45309; }

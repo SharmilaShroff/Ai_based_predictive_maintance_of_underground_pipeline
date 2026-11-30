@@ -1,0 +1,214 @@
+{
+  "shape": [
+    5000,
+    52
+  ],
+  "files": {
+    "gas_pipeline_condition_dataset.csv": {
+      "rows": 5000,
+      "found": [
+        "section",
+        "label",
+        "leak",
+        "severity",
+        "inspection_priority",
+        "source_file",
+        "area",
+        "sensor_id",
+        "latitude",
+        "longitude",
+        "gas_release_volume_mscf",
+        "estimated_damage_cost_usd",
+        "ignite_fire_hazard",
+        "pressure_in",
+        "pressure_out",
+        "flow_in",
+        "flow_out",
+        "temperature",
+        "vibration",
+        "acoustic",
+        "methane",
+        "co2",
+        "h2s",
+        "moisture_content",
+        "water_dew_point",
+        "gas_density",
+        "gas_velocity",
+        "humidity",
+        "ambient_temperature",
+        "rainfall",
+        "salinity_or_chloride",
+        "wall_thickness_loss",
+        "soil_resistivity",
+        "pipe_age",
+        "diameter",
+        "wall_thickness",
+        "wall_loss_pct",
+        "pressure_sensor_1",
+        "pressure_sensor_2",
+        "accel_magnitude_g",
+        "accel_x_g",
+        "accel_y_g",
+        "accel_z_g",
+        "burial_depth_m",
+        "capacity_utilization_pct",
+        "compressor_status",
+        "coating_condition",
+        "pipe_material"
+      ],
+      "missing": [
+        "timestamp"
+      ]
+    }
+  },
+  "columns_found": [
+    "pressure_in",
+    "pressure_out",
+    "flow_in",
+    "flow_out",
+    "temperature",
+    "vibration",
+    "acoustic",
+    "methane",
+    "co2",
+    "h2s",
+    "moisture_content",
+    "water_dew_point",
+    "gas_density",
+    "gas_velocity",
+    "humidity",
+    "ambient_temperature",
+    "rainfall",
+    "salinity_or_chloride",
+    "wall_thickness_loss",
+    "soil_resistivity",
+    "pipe_age",
+    "diameter",
+    "wall_thickness",
+    "wall_loss_pct",
+    "pressure_sensor_1",
+    "pressure_sensor_2",
+    "accel_magnitude_g",
+    "accel_x_g",
+    "accel_y_g",
+    "accel_z_g",
+    "burial_depth_m",
+    "capacity_utilization_pct",
+    "compressor_status",
+    "coating_condition",
+    "pipe_material"
+  ],
+  "columns_missing": [],
+  "class_counts_label": {
+    "atmospheric_corrosion": 2186,
+    "normal": 2176,
+    "leakage": 323,
+    "blockage": 192,
+    "damage": 123
+  },
+  "class_counts_section": {
+    "SECTION_4 (DE)": 1026,
+    "SECTION_5 (EF)": 1020,
+    "SECTION_1 (SPAN 1 / AB)": 1005,
+    "SECTION_2 (SPAN 2 / BC)": 984,
+    "SECTION_3 (SPAN 3 / CD)": 965
+  },
+  "label_by_section": {
+    "atmospheric_corrosion": {
+      "SECTION_1 (SPAN 1 / AB)": 433,
+      "SECTION_2 (SPAN 2 / BC)": 424,
+      "SECTION_3 (SPAN 3 / CD)": 446,
+      "SECTION_4 (DE)": 424,
+      "SECTION_5 (EF)": 459
+    },
+    "blockage": {
+      "SECTION_1 (SPAN 1 / AB)": 39,
+      "SECTION_2 (SPAN 2 / BC)": 41,
+      "SECTION_3 (SPAN 3 / CD)": 31,
+      "SECTION_4 (DE)": 41,
+      "SECTION_5 (EF)": 40
+    },
+    "damage": {
+      "SECTION_1 (SPAN 1 / AB)": 22,
+      "SECTION_2 (SPAN 2 / BC)": 28,
+      "SECTION_3 (SPAN 3 / CD)": 21,
+      "SECTION_4 (DE)": 29,
+      "SECTION_5 (EF)": 23
+    },
+    "leakage": {
+      "SECTION_1 (SPAN 1 / AB)": 67,
+      "SECTION_2 (SPAN 2 / BC)": 56,
+      "SECTION_3 (SPAN 3 / CD)": 63,
+      "SECTION_4 (DE)": 73,
+      "SECTION_5 (EF)": 64
+    },
+    "normal": {
+      "SECTION_1 (SPAN 1 / AB)": 444,
+      "SECTION_2 (SPAN 2 / BC)": 435,
+      "SECTION_3 (SPAN 3 / CD)": 404,
+      "SECTION_4 (DE)": 459,
+      "SECTION_5 (EF)": 434
+    }
+  },
+  "label_by_source": {
+    "atmospheric_corrosion": {
+      "gas_pipeline_condition_dataset": 2186
+    },
+    "blockage": {
+      "gas_pipeline_condition_dataset": 192
+    },
+    "damage": {
+      "gas_pipeline_condition_dataset": 123
+    },
+    "leakage": {
+      "gas_pipeline_condition_dataset": 323
+    },
+    "normal": {
+      "gas_pipeline_condition_dataset": 2176
+    }
+  },
+  "classes_too_few_samples": [],
+  "missing_pct": {
+    "pressure_in": 0.0,
+    "pressure_out": 0.0,
+    "flow_in": 0.0,
+    "flow_out": 0.0,
+    "temperature": 0.0,
+    "vibration": 0.0,
+    "acoustic": 0.0,
+    "methane": 0.0,
+    "co2": 0.0,
+    "h2s": 0.0,
+    "moisture_content": 0.0,
+    "water_dew_point": 0.0,
+    "gas_density": 0.0,
+    "gas_velocity": 0.0,
+    "humidity": 0.0,
+    "ambient_temperature": 0.0,
+    "rainfall": 0.0,
+    "salinity_or_chloride": 0.0,
+    "wall_thickness_loss": 0.0,
+    "soil_resistivity": 0.0,
+    "pipe_age": 0.0,
+    "diameter": 0.0,
+    "wall_thickness": 0.0,
+    "wall_loss_pct": 0.0,
+    "pressure_sensor_1": 0.0,
+    "pressure_sensor_2": 0.0,
+    "accel_magnitude_g": 0.0,
+    "accel_x_g": 0.0,
+    "accel_y_g": 0.0,
+    "accel_z_g": 0.0,
+    "burial_depth_m": 0.0,
+    "capacity_utilization_pct": 0.0,
+    "compressor_status": 0.0,
+    "coating_condition": 0.0,
+    "pipe_material": 0.0
+  },
+  "duplicate_rows": 0,
+  "time_series": false,
+  "source_probe": {
+    "note": "single source"
+  },
+  "warnings": []
+}

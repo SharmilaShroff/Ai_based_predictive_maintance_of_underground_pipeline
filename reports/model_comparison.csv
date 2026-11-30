@@ -1,0 +1,19 @@
+Metric / Task,Random Forest,XGBoost,Deep Neural Net
+Leak Detection: Accuracy,1.0,1.0,0.9961
+Leak Detection: Recall (Safety),1.0,1.0,1.0
+Leak Detection: Precision,1.0,1.0,0.9464
+Leak Detection: F1-Score,1.0,1.0,0.9725
+Leak Detection: ROC-AUC,1.0,1.0,1.0
+Corrosion Severity: Macro F1,0.4528,0.355,0.4577
+Corrosion Severity: Accuracy,0.4337,0.3423,0.4659
+Corrosion Severity: ROC-AUC,0.6966,0.6689,0.6413
+Blockage Detection: F1-Score,1.0,1.0,1.0
+Blockage Detection: Recall,1.0,1.0,1.0
+Damage Detection: F1-Score,1.0,1.0,0.9565
+Damage Detection: Recall,1.0,1.0,1.0
+Wall Loss %: MAE,22.7718,25.1165,31.995
+Wall Loss %: RMSE,30.6099,32.4569,41.9439
+Leak Location: MAE (km),0.2395,0.2049,4.6941
+Leak Location: RMSE (km),1.6831,0.7656,7.7458
+Risk Score: MAE,3.8261,3.9343,4.723
+Risk Score: RMSE,5.0734,4.8306,5.7368

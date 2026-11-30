@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0ecc98a5d40988781852e451cbe25731 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_0ecc98a5d40988781852e451cbe25731" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0ecc98a5d40988781852e451cbe25731 = L.map(
+                "map_0ecc98a5d40988781852e451cbe25731",
+                {
+                    center: [25.15906863112106, 55.23705330816622],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_61c9391d594013a2b6c3e10c412e6479 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_61c9391d594013a2b6c3e10c412e6479.addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+            var poly_line_637a47abd043758a1b503926862fd8e7 = L.polyline(
+                [[25.209236194694736, 55.2706133402956], [25.200556423085143, 55.26643333110719], [25.204588090028874, 55.26738068646543], [25.20729126163756, 55.27016354237134], [25.19429816822361, 55.27215048167602], [25.089163818965453, 55.17230059457402], [25.08471383384376, 55.164741308282295], [25.08805595046748, 55.16462484200389], [25.09665766850128, 55.17115139679802], [25.09763093257922, 55.16732889906488], [25.14889660923455, 55.23098515307544], [25.141774400035523, 55.22257911542176], [25.152773998099565, 55.23414165500358], [25.152093685782148, 55.22530859008944], [25.153120101593355, 55.22802329150185], [25.19503566242127, 55.27769508099266], [25.190312297683622, 55.283555654834295], [25.18797838916625, 55.28409688379495], [25.201690947737628, 55.28087641523369], [25.185504188640127, 55.28691590073809]],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2c3e50", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+            poly_line_637a47abd043758a1b503926862fd8e7.bindTooltip(
+                `<div>
+                     Crude Oil Transmission Pipeline Route
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_caf8812869fb77c7d4e3c8daa165cc9a = L.circleMarker(
+                [25.209236194694736, 55.2706133402956],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_58800c22a70abeda6bb1635f24622b9b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2eca2890467dee5583f0f2e75bc4c385 = $(`<div id="html_2eca2890467dee5583f0f2e75bc4c385" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #27ae60; padding-bottom: 4px;">                 Zone_1_Block_1_Pipe_3 (Section_1 (Span 1 / AB))             </h4>             <b>Status:</b><br/><span style='color:#27ae60;'>✔️ Healthy Operating Baseline</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#27ae60;">7.0 / 100 (Low Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>Low</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 3.03 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>72.61519252535516 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>0.274 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>300.0mm | API 5L X42</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>24.6%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_58800c22a70abeda6bb1635f24622b9b.setContent(html_2eca2890467dee5583f0f2e75bc4c385);
+            
+        
+
+        circle_marker_caf8812869fb77c7d4e3c8daa165cc9a.bindPopup(popup_58800c22a70abeda6bb1635f24622b9b)
+        ;
+
+        
+    
+    
+            circle_marker_caf8812869fb77c7d4e3c8daa165cc9a.bindTooltip(
+                `<div>
+                     Zone_1_Block_1_Pipe_3: Low Risk (Priority: Low)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a1be032e7b953a7d8aeb2ec7d9e93120 = L.circleMarker(
+                [25.200556423085143, 55.26643333110719],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_416a8102478007a80e6bc907e243f53e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_11e5cb9a20b71991c208a9f02d181117 = $(`<div id="html_11e5cb9a20b71991c208a9f02d181117" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #c0392b; padding-bottom: 4px;">                 Zone_1_Block_3_Pipe_5 (Section_1 (Span 1 / AB))             </h4>             <b>Status:</b><br/><span style='color:#27ae60;'>✔️ Healthy Operating Baseline</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#c0392b;">54.4 / 100 (High Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>Medium</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 19.39 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>69.67826024025204 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>0.415 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>300.0mm | API 5L X52</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>65.7%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_416a8102478007a80e6bc907e243f53e.setContent(html_11e5cb9a20b71991c208a9f02d181117);
+            
+        
+
+        circle_marker_a1be032e7b953a7d8aeb2ec7d9e93120.bindPopup(popup_416a8102478007a80e6bc907e243f53e)
+        ;
+
+        
+    
+    
+            circle_marker_a1be032e7b953a7d8aeb2ec7d9e93120.bindTooltip(
+                `<div>
+                     Zone_1_Block_3_Pipe_5: High Risk (Priority: Medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05a7f3d6ef436787b97a3871b8a4942d = L.circleMarker(
+                [25.204588090028874, 55.26738068646543],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_f9c37d4a6b6e7a34c9d2ca9881380336 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_12975d393969ec850447884f653e46e3 = $(`<div id="html_12975d393969ec850447884f653e46e3" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #27ae60; padding-bottom: 4px;">                 Zone_1_Block_5_Pipe_1 (Section_1 (Span 1 / AB))             </h4>             <b>Status:</b><br/><span style='color:#27ae60;'>✔️ Healthy Operating Baseline</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#27ae60;">9.0 / 100 (Low Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>Low</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 25.16 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>75.34482101794515 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>0.05 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>800.0mm | API 5L X52</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>4.8%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_f9c37d4a6b6e7a34c9d2ca9881380336.setContent(html_12975d393969ec850447884f653e46e3);
+            
+        
+
+        circle_marker_05a7f3d6ef436787b97a3871b8a4942d.bindPopup(popup_f9c37d4a6b6e7a34c9d2ca9881380336)
+        ;
+
+        
+    
+    
+            circle_marker_05a7f3d6ef436787b97a3871b8a4942d.bindTooltip(
+                `<div>
+                     Zone_1_Block_5_Pipe_1: Low Risk (Priority: Low)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_905acb5f325b824f8552470fe15c4545 = L.circleMarker(
+                [25.20729126163756, 55.27016354237134],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_bacf43115710adb075e99644e1354772 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2b484e38276cbba7067009f7049070c8 = $(`<div id="html_2b484e38276cbba7067009f7049070c8" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #c0392b; padding-bottom: 4px;">                 Zone_1_Block_5_Pipe_2 (Section_1 (Span 1 / AB))             </h4>             <b>Status:</b><br/><span style='color:#d35400; font-weight:bold;'>⚠️ Severity: High</span><br/><span style='color:#8e44ad; font-weight:bold;'>🚨 Priority: High</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#c0392b;">55.6 / 100 (High Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>High</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 26.09 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>39.14102122266662 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>1.4 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>150.0mm | API 5L X42</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>79.3%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_bacf43115710adb075e99644e1354772.setContent(html_2b484e38276cbba7067009f7049070c8);
+            
+        
+
+        circle_marker_905acb5f325b824f8552470fe15c4545.bindPopup(popup_bacf43115710adb075e99644e1354772)
+        ;
+
+        
+    
+    
+            circle_marker_905acb5f325b824f8552470fe15c4545.bindTooltip(
+                `<div>
+                     Zone_1_Block_5_Pipe_2: High Risk (Priority: High)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_300e9e227515bd63b6bdb72cd5f2bea7 = L.circleMarker(
+                [25.19429816822361, 55.27215048167602],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_677cc92f27799268c6934d27d39a4950 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a79576ff4a297ffb63318451c28c0d66 = $(`<div id="html_a79576ff4a297ffb63318451c28c0d66" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #e67e22; padding-bottom: 4px;">                 Zone_1_Block_5_Pipe_4 (Section_1 (Span 1 / AB))             </h4>             <b>Status:</b><br/><span style='color:#27ae60;'>✔️ Healthy Operating Baseline</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#e67e22;">34.1 / 100 (Medium Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>Medium</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 28.44 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>58.85197751240936 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>0.05 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>800.0mm | API 5L X65</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>22.9%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_677cc92f27799268c6934d27d39a4950.setContent(html_a79576ff4a297ffb63318451c28c0d66);
+            
+        
+
+        circle_marker_300e9e227515bd63b6bdb72cd5f2bea7.bindPopup(popup_677cc92f27799268c6934d27d39a4950)
+        ;
+
+        
+    
+    
+            circle_marker_300e9e227515bd63b6bdb72cd5f2bea7.bindTooltip(
+                `<div>
+                     Zone_1_Block_5_Pipe_4: Medium Risk (Priority: Medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3de6bd64a4122966abfe74bd96552985 = L.circleMarker(
+                [25.089163818965453, 55.17230059457402],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_2e6b86d517652dbea8e9c8b770cff951 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_05ed7514c0f0499a628ddd4ac91fc15c = $(`<div id="html_05ed7514c0f0499a628ddd4ac91fc15c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #e67e22; padding-bottom: 4px;">                 Zone_3_Block_1_Pipe_2 (Section_3 (Span 3 / CD))             </h4>             <b>Status:</b><br/><span style='color:#27ae60;'>✔️ Healthy Operating Baseline</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#e67e22;">36.3 / 100 (Medium Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>Medium</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 95.27 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>73.20414009783835 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>0.116 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>500.0mm | ASTM A333 Grade 6</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>30.5%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_2e6b86d517652dbea8e9c8b770cff951.setContent(html_05ed7514c0f0499a628ddd4ac91fc15c);
+            
+        
+
+        circle_marker_3de6bd64a4122966abfe74bd96552985.bindPopup(popup_2e6b86d517652dbea8e9c8b770cff951)
+        ;
+
+        
+    
+    
+            circle_marker_3de6bd64a4122966abfe74bd96552985.bindTooltip(
+                `<div>
+                     Zone_3_Block_1_Pipe_2: Medium Risk (Priority: Medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f0d17caceb9e39c74dc4a37f1825812b = L.circleMarker(
+                [25.08471383384376, 55.164741308282295],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_92eed484006343aac1dfb08be2132522 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c35c3bb5fafc4efda9fbb9ae3cfdf320 = $(`<div id="html_c35c3bb5fafc4efda9fbb9ae3cfdf320" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #27ae60; padding-bottom: 4px;">                 Zone_3_Block_1_Pipe_3 (Section_3 (Span 3 / CD))             </h4>             <b>Status:</b><br/><span style='color:#27ae60;'>✔️ Healthy Operating Baseline</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#27ae60;">19.7 / 100 (Low Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>Low</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 96.13 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>54.817473611387975 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>0.013 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>1500.0mm | API 5L X52</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>15.2%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_92eed484006343aac1dfb08be2132522.setContent(html_c35c3bb5fafc4efda9fbb9ae3cfdf320);
+            
+        
+
+        circle_marker_f0d17caceb9e39c74dc4a37f1825812b.bindPopup(popup_92eed484006343aac1dfb08be2132522)
+        ;
+
+        
+    
+    
+            circle_marker_f0d17caceb9e39c74dc4a37f1825812b.bindTooltip(
+                `<div>
+                     Zone_3_Block_1_Pipe_3: Low Risk (Priority: Low)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_879e5b82d762bc36a99de8de2e25263e = L.circleMarker(
+                [25.08805595046748, 55.16462484200389],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_3fb96014d780c0aab9e6611199d2c9da = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c082c864e8780c29b5e57c995e1cbd95 = $(`<div id="html_c082c864e8780c29b5e57c995e1cbd95" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #c0392b; padding-bottom: 4px;">                 Zone_3_Block_3_Pipe_1 (Section_3 (Span 3 / CD))             </h4>             <b>Status:</b><br/><span style='color:#d35400; font-weight:bold;'>⚠️ Severity: High</span><br/><span style='color:#8e44ad; font-weight:bold;'>🚨 Priority: High</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#c0392b;">56.2 / 100 (High Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>High</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 104.75 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>49.82235690923047 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>12.103 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>50.0mm | ASTM A106 Grade B</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>75.6%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_3fb96014d780c0aab9e6611199d2c9da.setContent(html_c082c864e8780c29b5e57c995e1cbd95);
+            
+        
+
+        circle_marker_879e5b82d762bc36a99de8de2e25263e.bindPopup(popup_3fb96014d780c0aab9e6611199d2c9da)
+        ;
+
+        
+    
+    
+            circle_marker_879e5b82d762bc36a99de8de2e25263e.bindTooltip(
+                `<div>
+                     Zone_3_Block_3_Pipe_1: High Risk (Priority: High)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d7e891bb6771a277009508e1b71f1615 = L.circleMarker(
+                [25.09665766850128, 55.17115139679802],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_ab3f1c538f26475189c87d217a94ff63 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1ea822cd7d747aa0a0d0793c61ebf670 = $(`<div id="html_1ea822cd7d747aa0a0d0793c61ebf670" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #c0392b; padding-bottom: 4px;">                 Zone_3_Block_5_Pipe_2 (Section_3 (Span 3 / CD))             </h4>             <b>Status:</b><br/><span style='color:#d35400; font-weight:bold;'>⚠️ Severity: High</span><br/><span style='color:#8e44ad; font-weight:bold;'>🚨 Priority: High</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#c0392b;">52.9 / 100 (High Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>High</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 118.1 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>53.44312280538556 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>3.672 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>100.0mm | ASTM A106 Grade B</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>78.8%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_ab3f1c538f26475189c87d217a94ff63.setContent(html_1ea822cd7d747aa0a0d0793c61ebf670);
+            
+        
+
+        circle_marker_d7e891bb6771a277009508e1b71f1615.bindPopup(popup_ab3f1c538f26475189c87d217a94ff63)
+        ;
+
+        
+    
+    
+            circle_marker_d7e891bb6771a277009508e1b71f1615.bindTooltip(
+                `<div>
+                     Zone_3_Block_5_Pipe_2: High Risk (Priority: High)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_15727615d79bdaf34926fa80a626930a = L.circleMarker(
+                [25.09763093257922, 55.16732889906488],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_d826136d6104eee2ca9e904feaf27ac7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e4842aeab511d09537cc1186d4fca97f = $(`<div id="html_e4842aeab511d09537cc1186d4fca97f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #c0392b; padding-bottom: 4px;">                 Zone_3_Block_5_Pipe_5 (Section_3 (Span 3 / CD))             </h4>             <b>Status:</b><br/><span style='color:#d35400; font-weight:bold;'>⚠️ Severity: High</span><br/><span style='color:#8e44ad; font-weight:bold;'>🚨 Priority: High</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#c0392b;">50.3 / 100 (High Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>High</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 120.6 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>66.44518491645292 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>1.486 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>150.0mm | API 5L X65</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>50.5%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_d826136d6104eee2ca9e904feaf27ac7.setContent(html_e4842aeab511d09537cc1186d4fca97f);
+            
+        
+
+        circle_marker_15727615d79bdaf34926fa80a626930a.bindPopup(popup_d826136d6104eee2ca9e904feaf27ac7)
+        ;
+
+        
+    
+    
+            circle_marker_15727615d79bdaf34926fa80a626930a.bindTooltip(
+                `<div>
+                     Zone_3_Block_5_Pipe_5: High Risk (Priority: High)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_081861191ab316e71ddfde4d8b60b5ec = L.circleMarker(
+                [25.14889660923455, 55.23098515307544],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_d35b1e74b1e5c03a50d5a499edb7aa44 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d0fc6805e20ad21cd72917f3f359db16 = $(`<div id="html_d0fc6805e20ad21cd72917f3f359db16" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #27ae60; padding-bottom: 4px;">                 Zone_4_Block_2_Pipe_3 (Section_4 (DE))             </h4>             <b>Status:</b><br/><span style='color:#27ae60;'>✔️ Healthy Operating Baseline</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#27ae60;">10.3 / 100 (Low Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>Low</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 143.94 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>71.66370545669253 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>2.601 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>100.0mm | ASTM A333 Grade 6</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>16.5%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_d35b1e74b1e5c03a50d5a499edb7aa44.setContent(html_d0fc6805e20ad21cd72917f3f359db16);
+            
+        
+
+        circle_marker_081861191ab316e71ddfde4d8b60b5ec.bindPopup(popup_d35b1e74b1e5c03a50d5a499edb7aa44)
+        ;
+
+        
+    
+    
+            circle_marker_081861191ab316e71ddfde4d8b60b5ec.bindTooltip(
+                `<div>
+                     Zone_4_Block_2_Pipe_3: Low Risk (Priority: Low)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_51fb7454292723f818024736c1edde3d = L.circleMarker(
+                [25.141774400035523, 55.22257911542176],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_4ff435bec03d8b2958cbeecc453cd9e1 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_cde2b9bf6c184d04f9f2b25f81e11373 = $(`<div id="html_cde2b9bf6c184d04f9f2b25f81e11373" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #e67e22; padding-bottom: 4px;">                 Zone_4_Block_3_Pipe_2 (Section_4 (DE))             </h4>             <b>Status:</b><br/><span style='color:#27ae60;'>✔️ Healthy Operating Baseline</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#e67e22;">31.8 / 100 (Medium Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>Medium</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 151.7 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>61.90916524143711 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>0.03 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>1000.0mm | ASTM A106 Grade B</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>24.9%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_4ff435bec03d8b2958cbeecc453cd9e1.setContent(html_cde2b9bf6c184d04f9f2b25f81e11373);
+            
+        
+
+        circle_marker_51fb7454292723f818024736c1edde3d.bindPopup(popup_4ff435bec03d8b2958cbeecc453cd9e1)
+        ;
+
+        
+    
+    
+            circle_marker_51fb7454292723f818024736c1edde3d.bindTooltip(
+                `<div>
+                     Zone_4_Block_3_Pipe_2: Medium Risk (Priority: Medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf9bb7b59c5df75c180652d0187da68c = L.circleMarker(
+                [25.152773998099565, 55.23414165500358],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_b4532a5716e6b6d88b103b180c36059a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_232836348abd97f2d5cce4bc2a0331d5 = $(`<div id="html_232836348abd97f2d5cce4bc2a0331d5" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #e67e22; padding-bottom: 4px;">                 Zone_4_Block_3_Pipe_3 (Section_4 (DE))             </h4>             <b>Status:</b><br/><span style='color:#27ae60;'>✔️ Healthy Operating Baseline</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#e67e22;">42.0 / 100 (Medium Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>Medium</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 153.36 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>52.28228042607125 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>0.028 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>1000.0mm | ASTM A106 Grade B</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>34.1%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_b4532a5716e6b6d88b103b180c36059a.setContent(html_232836348abd97f2d5cce4bc2a0331d5);
+            
+        
+
+        circle_marker_bf9bb7b59c5df75c180652d0187da68c.bindPopup(popup_b4532a5716e6b6d88b103b180c36059a)
+        ;
+
+        
+    
+    
+            circle_marker_bf9bb7b59c5df75c180652d0187da68c.bindTooltip(
+                `<div>
+                     Zone_4_Block_3_Pipe_3: Medium Risk (Priority: Medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2591d3958ca6dc3f24fe1c51ca40811b = L.circleMarker(
+                [25.152093685782148, 55.22530859008944],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_86ce8874dec7588e162088249e6d6292 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7fb69c718e5d0c11234899244fa757f6 = $(`<div id="html_7fb69c718e5d0c11234899244fa757f6" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #c0392b; padding-bottom: 4px;">                 Zone_4_Block_4_Pipe_3 (Section_4 (DE))             </h4>             <b>Status:</b><br/><span style='color:#c0392b; font-weight:bold;'>⚠️ LEAKAGE DETECTED (99.9%)</span><br/><span style='color:#d35400; font-weight:bold;'>⚠️ Severity: High</span><br/><span style='color:#8e44ad; font-weight:bold;'>🚨 Priority: High</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#c0392b;">56.4 / 100 (High Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>High</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 161.55 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>47.80715533477806 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>0.368 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>300.0mm | ASTM A106 Grade B</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>33.3%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 162.04 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_86ce8874dec7588e162088249e6d6292.setContent(html_7fb69c718e5d0c11234899244fa757f6);
+            
+        
+
+        circle_marker_2591d3958ca6dc3f24fe1c51ca40811b.bindPopup(popup_86ce8874dec7588e162088249e6d6292)
+        ;
+
+        
+    
+    
+            circle_marker_2591d3958ca6dc3f24fe1c51ca40811b.bindTooltip(
+                `<div>
+                     Zone_4_Block_4_Pipe_3: High Risk (Priority: High)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ca3cb344c7710dfe6f10ef61da1ea3e = L.circleMarker(
+                [25.153120101593355, 55.22802329150185],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_478be8e2a83ce016b33abc569e8b6b1c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7caf12a44975bdec76a930f14cbe1e35 = $(`<div id="html_7caf12a44975bdec76a930f14cbe1e35" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #c0392b; padding-bottom: 4px;">                 Zone_4_Block_5_Pipe_5 (Section_4 (DE))             </h4>             <b>Status:</b><br/><span style='color:#d35400; font-weight:bold;'>⚠️ Severity: High</span><br/><span style='color:#8e44ad; font-weight:bold;'>🚨 Priority: High</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#c0392b;">60.2 / 100 (High Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>High</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 167.66 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>74.37 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>1.918 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>100.0mm | API 5L X52</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>94.7%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_478be8e2a83ce016b33abc569e8b6b1c.setContent(html_7caf12a44975bdec76a930f14cbe1e35);
+            
+        
+
+        circle_marker_8ca3cb344c7710dfe6f10ef61da1ea3e.bindPopup(popup_478be8e2a83ce016b33abc569e8b6b1c)
+        ;
+
+        
+    
+    
+            circle_marker_8ca3cb344c7710dfe6f10ef61da1ea3e.bindTooltip(
+                `<div>
+                     Zone_4_Block_5_Pipe_5: High Risk (Priority: High)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0fe7912c6ce95d4ebd587681041b93a2 = L.circleMarker(
+                [25.19503566242127, 55.27769508099266],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_c949fcb65d1a4197b8a520717dd75910 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b54d7a1a06251171eeece6adc2be5138 = $(`<div id="html_b54d7a1a06251171eeece6adc2be5138" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #e67e22; padding-bottom: 4px;">                 Zone_5_Block_1_Pipe_3 (Section_5 (EF))             </h4>             <b>Status:</b><br/><span style='color:#27ae60;'>✔️ Healthy Operating Baseline</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#e67e22;">33.1 / 100 (Medium Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>Medium</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 177.28 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>76.35797806135815 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>0.041 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>800.0mm | API 5L X65</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>24.0%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_c949fcb65d1a4197b8a520717dd75910.setContent(html_b54d7a1a06251171eeece6adc2be5138);
+            
+        
+
+        circle_marker_0fe7912c6ce95d4ebd587681041b93a2.bindPopup(popup_c949fcb65d1a4197b8a520717dd75910)
+        ;
+
+        
+    
+    
+            circle_marker_0fe7912c6ce95d4ebd587681041b93a2.bindTooltip(
+                `<div>
+                     Zone_5_Block_1_Pipe_3: Medium Risk (Priority: Medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_db74daefd9907ed1ff12866b27ae6856 = L.circleMarker(
+                [25.190312297683622, 55.283555654834295],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_298cfe380e47bd351b5344eabf62b3d9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a5c1d3642bb17a67463810c5e77da1ba = $(`<div id="html_a5c1d3642bb17a67463810c5e77da1ba" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #27ae60; padding-bottom: 4px;">                 Zone_5_Block_1_Pipe_4 (Section_5 (EF))             </h4>             <b>Status:</b><br/><span style='color:#27ae60;'>✔️ Healthy Operating Baseline</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#27ae60;">6.0 / 100 (Low Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>Low</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 178.31 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>74.52755545126183 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>0.271 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>300.0mm | API 5L X52</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>22.1%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_298cfe380e47bd351b5344eabf62b3d9.setContent(html_a5c1d3642bb17a67463810c5e77da1ba);
+            
+        
+
+        circle_marker_db74daefd9907ed1ff12866b27ae6856.bindPopup(popup_298cfe380e47bd351b5344eabf62b3d9)
+        ;
+
+        
+    
+    
+            circle_marker_db74daefd9907ed1ff12866b27ae6856.bindTooltip(
+                `<div>
+                     Zone_5_Block_1_Pipe_4: Low Risk (Priority: Low)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1439d1587d201c5954a87d1dff451295 = L.circleMarker(
+                [25.18797838916625, 55.28409688379495],
+                {"bubblingMouseEvents": true, "color": "#27ae60", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#27ae60", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_a4306371815713fc8cd24f2da992b712 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_53e531ec7b57e27d1ad58637507ea684 = $(`<div id="html_53e531ec7b57e27d1ad58637507ea684" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #27ae60; padding-bottom: 4px;">                 Zone_5_Block_2_Pipe_2 (Section_5 (EF))             </h4>             <b>Status:</b><br/><span style='color:#27ae60;'>✔️ Healthy Operating Baseline</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#27ae60;">8.8 / 100 (Low Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>Low</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 181.8 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>76.63732832143474 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>0.01 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>1500.0mm | API 5L X52</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>6.4%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_a4306371815713fc8cd24f2da992b712.setContent(html_53e531ec7b57e27d1ad58637507ea684);
+            
+        
+
+        circle_marker_1439d1587d201c5954a87d1dff451295.bindPopup(popup_a4306371815713fc8cd24f2da992b712)
+        ;
+
+        
+    
+    
+            circle_marker_1439d1587d201c5954a87d1dff451295.bindTooltip(
+                `<div>
+                     Zone_5_Block_2_Pipe_2: Low Risk (Priority: Low)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba903db9f9606b894c1c0d6d4ca7bd98 = L.circleMarker(
+                [25.201690947737628, 55.28087641523369],
+                {"bubblingMouseEvents": true, "color": "#e67e22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_52774939be9670a1d4730a98f94bc8a9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ef888563a57723d4ba5e88b96de7bad7 = $(`<div id="html_ef888563a57723d4ba5e88b96de7bad7" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #e67e22; padding-bottom: 4px;">                 Zone_5_Block_3_Pipe_4 (Section_5 (EF))             </h4>             <b>Status:</b><br/><span style='color:#d35400; font-weight:bold;'>⚠️ Severity: High</span><br/><span style='color:#8e44ad; font-weight:bold;'>🚨 Priority: High</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#e67e22;">42.2 / 100 (Medium Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>High</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 190.9 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>65.30975661964091 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>0.3 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>300.0mm | API 5L X42</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>51.8%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_52774939be9670a1d4730a98f94bc8a9.setContent(html_ef888563a57723d4ba5e88b96de7bad7);
+            
+        
+
+        circle_marker_ba903db9f9606b894c1c0d6d4ca7bd98.bindPopup(popup_52774939be9670a1d4730a98f94bc8a9)
+        ;
+
+        
+    
+    
+            circle_marker_ba903db9f9606b894c1c0d6d4ca7bd98.bindTooltip(
+                `<div>
+                     Zone_5_Block_3_Pipe_4: Medium Risk (Priority: High)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e1ad8d9aa045b1a812cd80405ac34934 = L.circleMarker(
+                [25.185504188640127, 55.28691590073809],
+                {"bubblingMouseEvents": true, "color": "#c0392b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ecc98a5d40988781852e451cbe25731);
+        
+    
+        var popup_84500a927d3f3a0cbf047572a08246df = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_45908b20e3135792a47dbe97930c978f = $(`<div id="html_45908b20e3135792a47dbe97930c978f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; width: 300px; font-size: 13px;">             <h4 style="margin: 0 0 5px 0; color: #2c3e50; border-bottom: 2px solid #c0392b; padding-bottom: 4px;">                 Zone_5_Block_5_Pipe_5 (Section_5 (EF))             </h4>             <b>Status:</b><br/><span style='color:#d35400; font-weight:bold;'>⚠️ Severity: High</span><br/><span style='color:#8e44ad; font-weight:bold;'>🚨 Priority: High</span><br/><br/>             <table style="width: 100%; font-size: 12px; border-collapse: collapse;">                 <tr style="background:#f8f9fa;"><td><b>API 581 Risk Score:</b></td><td><b style="color:#c0392b;">55.8 / 100 (High Risk)</b></td></tr>                 <tr><td><b>Inspection Priority:</b></td><td><b>High</b></td></tr>                 <tr style="background:#f8f9fa;"><td><b>Chainage:</b></td><td>KP 202.62 km</td></tr>                 <tr><td><b>Line Pressure:</b></td><td>72.9127383901588 bar</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Flow Velocity:</b></td><td>11.238 m/s</td></tr>                 <tr><td><b>Pipe Metallurgy:</b></td><td>50.0mm | API 5L X42</td></tr>                 <tr style="background:#f8f9fa;"><td><b>Est. Wall Loss:</b></td><td>95.4%</td></tr>                 <tr><td><b>Est. Leak Pinpoint:</b></td><td>KP 0.0 km</td></tr>             </table>         </div>         </div>`)[0];
+                popup_84500a927d3f3a0cbf047572a08246df.setContent(html_45908b20e3135792a47dbe97930c978f);
+            
+        
+
+        circle_marker_e1ad8d9aa045b1a812cd80405ac34934.bindPopup(popup_84500a927d3f3a0cbf047572a08246df)
+        ;
+
+        
+    
+    
+            circle_marker_e1ad8d9aa045b1a812cd80405ac34934.bindTooltip(
+                `<div>
+                     Zone_5_Block_5_Pipe_5: High Risk (Priority: High)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

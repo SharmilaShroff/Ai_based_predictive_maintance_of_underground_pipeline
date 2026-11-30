@@ -1,0 +1,20 @@
+,importance
+wall_thickness,0.33405143
+flow_in,0.14846249
+vibration,0.122868426
+hour_cos,0.11795059
+diameter,0.110845506
+headloss_per_flow2,0.055120952
+pipe_material=pvc,0.040048912
+temperature,0.019647332
+dp,0.016319145
+pressure_in,0.0082548
+pressure_out,0.006059657
+flow_out,0.0058300993
+pipe_material=carbon steel,0.0056700627
+pipe_age,0.0026937106
+velocity_ms,0.0024401871
+night_flag,0.0019439821
+hour_sin,0.001145733
+pipe_material=ductile iron,0.00064700074
+pipe_material=hdpe,0.0

@@ -1,0 +1,16 @@
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+scikit-learn==1.4.2
+xgboost==2.0.3
+imbalanced-learn==0.12.2
+optuna==3.6.1
+shap==0.45.1
+matplotlib==3.8.4
+PyYAML==6.0.1
+openpyxl==3.1.2
+joblib==1.4.2
+pytest==8.2.0
+# PyTorch CPU build (install separately, see README):
+#   pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
+torch==2.2.2

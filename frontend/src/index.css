@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --bg-color: #FBFDFB;
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --text-light: #64748B;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-border: rgba(226, 232, 240, 0.9);
+  --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+  --card-shadow-hover: 0 20px 40px -10px rgba(0, 0, 0, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+  --radius-card: 26px;
+  --radius-inner: 16px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text-main);
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  background-image:
+    /* Dot Grid */
+    radial-gradient(circle, rgba(148, 163, 184, 0.28) 1.2px, transparent 1.2px),
+    /* Soft ambient color washes matching Figma */
+    radial-gradient(circle 850px at 92% 10%, rgba(220, 247, 235, 0.75) 0%, rgba(255, 247, 230, 0.45) 50%, transparent 80%),
+    radial-gradient(circle 700px at 5% 75%, rgba(255, 237, 213, 0.6) 0%, transparent 70%),
+    radial-gradient(circle 800px at 95% 85%, rgba(225, 247, 238, 0.65) 0%, transparent 75%),
+    radial-gradient(circle 600px at 0% 15%, rgba(224, 242, 254, 0.55) 0%, transparent 70%);
+  background-size: 28px 28px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Concentric decorative ring overlay matching Figma background */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Left concentric rings */
+body::before {
+  width: 600px;
+  height: 600px;
+  top: 180px;
+  left: -280px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow:
+    0 0 0 70px rgba(148, 163, 184, 0.12),
+    0 0 0 140px rgba(148, 163, 184, 0.08),
+    0 0 0 210px rgba(148, 163, 184, 0.04);
+}
+
+/* Right concentric rings */
+body::after {
+  width: 520px;
+  height: 520px;
+  bottom: 80px;
+  right: -240px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow:
+    0 0 0 60px rgba(148, 163, 184, 0.12),
+    0 0 0 120px rgba(148, 163, 184, 0.07),
+    0 0 0 180px rgba(148, 163, 184, 0.03);
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input, select {
+  font-family: var(--font);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "per_class": {
+    "leakage": {
+      "threshold": 0.9521924192162216,
+      "recall": 0.9591836734693877,
+      "precision": 1.0,
+      "false_positive_rate": 0.0,
+      "n_true": 49
+    },
+    "blockage": {
+      "threshold": 0.8770692680104543,
+      "recall": 1.0,
+      "precision": 1.0,
+      "false_positive_rate": 0.0,
+      "n_true": 29
+    },
+    "damage": {
+      "threshold": 0.740373644398229,
+      "recall": 0.9444444444444444,
+      "precision": 1.0,
+      "false_positive_rate": 0.0,
+      "n_true": 18
+    }
+  },
+  "false_alarm_rate_on_normal": 0.0,
+  "missed_fault_rate": 0.0
+}

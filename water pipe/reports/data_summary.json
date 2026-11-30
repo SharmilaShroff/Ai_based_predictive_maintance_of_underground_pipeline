@@ -1,0 +1,200 @@
+{
+  "shape": [
+    20895,
+    31
+  ],
+  "class_counts_label": {
+    "leakage": 14078,
+    "damage": 4776,
+    "normal": 1597,
+    "atmospheric_corrosion": 399,
+    "blockage": 45
+  },
+  "class_counts_section": {
+    "DMA_A": 10263,
+    "DMA_C": 4895,
+    "DMA_B": 4387,
+    "DMA_D": 1350
+  },
+  "label_by_section": {
+    "atmospheric_corrosion": {
+      "DMA_A": 137,
+      "DMA_B": 127,
+      "DMA_C": 135,
+      "DMA_D": 0
+    },
+    "blockage": {
+      "DMA_A": 16,
+      "DMA_B": 15,
+      "DMA_C": 14,
+      "DMA_D": 0
+    },
+    "damage": {
+      "DMA_A": 1378,
+      "DMA_B": 2922,
+      "DMA_C": 476,
+      "DMA_D": 0
+    },
+    "leakage": {
+      "DMA_A": 8219,
+      "DMA_B": 720,
+      "DMA_C": 3789,
+      "DMA_D": 1350
+    },
+    "normal": {
+      "DMA_A": 513,
+      "DMA_B": 603,
+      "DMA_C": 481,
+      "DMA_D": 0
+    }
+  },
+  "rows_per_source": {
+    "water_pipeline_condition_dataset": 20895
+  },
+  "label_by_source": {
+    "atmospheric_corrosion": {
+      "water_pipeline_condition_dataset": 399
+    },
+    "blockage": {
+      "water_pipeline_condition_dataset": 45
+    },
+    "damage": {
+      "water_pipeline_condition_dataset": 4776
+    },
+    "leakage": {
+      "water_pipeline_condition_dataset": 14078
+    },
+    "normal": {
+      "water_pipeline_condition_dataset": 1597
+    }
+  },
+  "missing_pct": {
+    "pressure_in": 0.0,
+    "pressure_out": 0.0,
+    "flow_in": 0.0,
+    "flow_out": 0.0,
+    "temperature": 0.0,
+    "vibration": 0.0,
+    "acoustic": 0.0,
+    "wall_thickness_loss": 0.0,
+    "pipe_age": 0.0,
+    "diameter": 0.0,
+    "wall_thickness": 0.0,
+    "pipe_material": 0.0
+  },
+  "exact_duplicate_rows": 0,
+  "classes_below_min_samples": {},
+  "sections_below_min_samples": {},
+  "timestamp_gaps": {
+    "('water_pipeline_condition_dataset', 'DMA_A')": {
+      "median_interval_s": 1800.0,
+      "gaps_over_max": 9731
+    },
+    "('water_pipeline_condition_dataset', 'DMA_B')": {
+      "median_interval_s": 1800.0,
+      "gaps_over_max": 3759
+    },
+    "('water_pipeline_condition_dataset', 'DMA_C')": {
+      "median_interval_s": 1800.0,
+      "gaps_over_max": 4557
+    },
+    "('water_pipeline_condition_dataset', 'DMA_D')": {
+      "median_interval_s": 0.0,
+      "gaps_over_max": 0
+    }
+  },
+  "load_report": {
+    "files": [
+      {
+        "name": "water_pipeline_condition_dataset.csv",
+        "rows": 20895,
+        "sha256": "8d344eb3595921162f0ce3e51ae9e14e555a2d91accfa14faefd6d7c5027720a",
+        "columns_found": [
+          "timestamp",
+          "section",
+          "label",
+          "pressure_in",
+          "pressure_out",
+          "flow_in",
+          "flow_out",
+          "temperature",
+          "vibration",
+          "acoustic",
+          "wall_thickness_loss",
+          "pipe_age",
+          "diameter",
+          "wall_thickness",
+          "pipe_material"
+        ],
+        "columns_missing": [
+          "pump_status",
+          "valve_status",
+          "turbidity",
+          "ph",
+          "chlorine_residual",
+          "conductivity_or_tds",
+          "dissolved_oxygen",
+          "iron_or_colour",
+          "soil_moisture",
+          "soil_resistivity",
+          "soil_ph",
+          "ambient_temperature",
+          "rainfall",
+          "groundwater_level",
+          "coating_condition",
+          "burial_depth"
+        ]
+      }
+    ],
+    "columns_found": [
+      "timestamp",
+      "section",
+      "label",
+      "pressure_in",
+      "pressure_out",
+      "flow_in",
+      "flow_out",
+      "temperature",
+      "vibration",
+      "acoustic",
+      "wall_thickness_loss",
+      "pipe_age",
+      "diameter",
+      "wall_thickness",
+      "pipe_material"
+    ],
+    "columns_missing": [
+      "pump_status",
+      "valve_status",
+      "turbidity",
+      "ph",
+      "chlorine_residual",
+      "conductivity_or_tds",
+      "dissolved_oxygen",
+      "iron_or_colour",
+      "soil_moisture",
+      "soil_resistivity",
+      "soil_ph",
+      "ambient_temperature",
+      "rainfall",
+      "groundwater_level",
+      "coating_condition",
+      "burial_depth"
+    ],
+    "column_types": {
+      "pressure_in": "numeric",
+      "pressure_out": "numeric",
+      "flow_in": "numeric",
+      "flow_out": "numeric",
+      "temperature": "numeric",
+      "vibration": "numeric",
+      "acoustic": "numeric",
+      "wall_thickness_loss": "numeric",
+      "pipe_age": "numeric",
+      "diameter": "numeric",
+      "wall_thickness": "numeric",
+      "pipe_material": "categorical"
+    },
+    "values_coerced_to_nan": {}
+  }
+}

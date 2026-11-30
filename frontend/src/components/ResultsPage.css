@@ -1,0 +1,546 @@
+/* ═════════════════════════════════════════════════════════════════════════
+   PIPEWISE AI – RESULTS PAGE (FIGMA UI/UX DESIGN SYSTEM)
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.results-page-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.8rem 1.8rem 5rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Hero / Header ── */
+.res-hero {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.res-hero-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.res-run-id-pill {
+  background: #F1F5F9;
+  color: #475569;
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+}
+
+.res-timestamp {
+  font-size: 0.8rem;
+  color: #64748B;
+  font-weight: 500;
+}
+
+.res-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.res-title {
+  font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.res-subtitle {
+  font-size: 0.95rem;
+  color: #475569;
+  max-width: 580px;
+}
+
+.res-overall-status-card {
+  border: 2px solid;
+  border-radius: 12px;
+  padding: 1rem 1.4rem;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.res-overall-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #64748B;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.res-overall-val {
+  font-size: 1.45rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.res-pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: pulse 1.8s infinite;
+}
+
+.res-overall-sub {
+  font-size: 0.76rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.res-location-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #F1F5F9;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+/* ── Section Blocks ── */
+.res-section-block {
+  margin-bottom: 2.5rem;
+}
+
+.res-block-header {
+  margin-bottom: 1.2rem;
+}
+
+.res-block-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.2rem;
+}
+
+.res-block-caption {
+  font-size: 0.84rem;
+  color: #64748B;
+}
+
+/* ── Diagnostic Cards Grid ── */
+.res-sections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.4rem;
+}
+
+.res-diag-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.res-diag-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+.res-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.res-sec-badge {
+  display: flex;
+  flex-direction: column;
+}
+
+.res-sec-num {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.res-sensor-id {
+  font-size: 0.74rem;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.res-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.res-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* ── Probabilities Bars ── */
+.res-prob-section {
+  background: #F8FAFC;
+  border-radius: 8px;
+  padding: 0.9rem;
+  border: 1px solid #E2E8F0;
+}
+
+.res-prob-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 0.65rem;
+}
+
+.res-conf-main {
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.res-prob-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.res-prob-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.prob-label-wrap {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.prob-bar-track {
+  width: 100%;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.prob-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* ── Deltas ── */
+.res-deltas-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.deltas-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.deltas-chips {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.delta-chip {
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* ── Recommendations ── */
+.res-recommendation-box {
+  background: #FFFBEB;
+  border-left: 3px solid #F59E0B;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0 6px 6px 0;
+}
+
+.rec-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #92400E;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.rec-text {
+  font-size: 0.78rem;
+  color: #78350F;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ── Telemetry Pills ── */
+.res-params-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.params-sum-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.params-pills {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+.p-pill {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  font-size: 0.68rem;
+  color: #475569;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+/* ── Previous Diagnostics Section ── */
+.res-history-section {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+}
+
+.res-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.6rem;
+  cursor: pointer;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  user-select: none;
+}
+
+.res-history-header:hover {
+  background: #F1F5F9;
+}
+
+.res-history-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.history-count-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #64748B;
+}
+
+.history-toggle-btn {
+  background: transparent;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+}
+
+.res-history-content {
+  padding: 1.2rem 1.6rem;
+}
+
+.res-history-table-wrap {
+  overflow-x: auto;
+}
+
+.res-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.res-history-table th {
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748B;
+  border-bottom: 2px solid #E2E8F0;
+}
+
+.res-history-table td {
+  padding: 0.8rem;
+  border-bottom: 1px solid #F1F5F9;
+  vertical-align: middle;
+}
+
+.history-tr:hover {
+  background: #F8FAFC;
+}
+
+.hist-td-time {
+  color: #475569;
+  white-space: nowrap;
+}
+
+.hist-td-id code {
+  background: #F1F5F9;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.76rem;
+  color: #0F172A;
+}
+
+.hist-td-loc {
+  font-weight: 600;
+  color: #1E293B;
+  max-width: 220px;
+}
+
+.hist-td-secs {
+  color: #64748B;
+  font-weight: 600;
+}
+
+.hist-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.hist-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.btn-view-hist-detail {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0284C7;
+  text-decoration: none;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  background: #E0F2FE;
+  transition: all 0.15s ease;
+}
+
+.btn-view-hist-detail:hover {
+  background: #0284C7;
+  color: #FFFFFF;
+}
+
+.no-history-msg, .history-loading-msg {
+  text-align: center;
+  padding: 2rem;
+  color: #64748B;
+  font-size: 0.85rem;
+}
+
+/* ── Empty State ── */
+.res-empty-container {
+  max-width: 600px;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+.res-empty-box {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.res-btn-primary {
+  margin-top: 1rem;
+  background: #0F172A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.res-btn-primary:hover {
+  background: #0284C7;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}

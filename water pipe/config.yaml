@@ -1,0 +1,95 @@
+paths:
+  data_dir: data
+  models_dir: models
+  reports_dir: reports
+
+seed: 42
+
+# canonical_name: your_column_name   (only list the ones that differ)
+column_mapping: {}
+#  pressure_in: "P_inlet_bar"
+#  label: "fault"
+
+# label spelling -> canonical label
+label_map: {}
+#  leak: leakage
+#  burst: damage
+normal_label: normal
+alert_classes: [leakage, blockage, damage]   # classes where missing a fault is costly
+
+# Optional: map a file name to a source name (default = file stem)
+source_map: {}
+
+# Units. Standard: bar, m3h, c, ntu, mm.
+# pressure: bar psi kpa mpa mh2o kgcm2 pa | flow: m3h ls lmin mld gpm m3s | temperature: c f k
+# turbidity: ntu fnu | length: mm cm m in
+units:
+  default: {}                    # e.g. {pressure_in: psi, pressure_out: psi, flow_in: gpm}
+  per_file: {}                   # e.g. {"network_A.csv": {pressure_in: kpa}}
+predict_input_units: {}          # units of rows passed to predict() if not standard
+
+data:
+  excel_sheet: 0
+  min_samples_per_class: 30
+
+cleaning:
+  remove_duplicates: true
+  outlier_method: robust_z       # robust_z | iqr
+  outlier_threshold: 5.0         # robust z / IQR multiplier
+  outlier_action: flag           # flag (default; water hammer!) | clip
+  drift_check: true
+  drift_threshold: 1.0           # total linear shift / std of normal data
+  drift_correct: false
+  drift_columns: [pressure_in, pressure_out, flow_in, flow_out, turbidity]
+
+windowing:
+  enabled: false                 # tabular mode for multi-source scenario data
+  window_size: 30
+  stride: 10
+  label_strategy: majority       # last | majority | any_fault
+  purity_threshold: 0.8
+  purity_action: flag            # flag | drop
+  max_gap_seconds: 600
+  time_of_day: true
+  night_hours: [0, 5]            # [start_hour, end_hour) night flow window
+
+features:
+  fft_bands: 3
+  exclude_features: [acoustic, wall_thickness_loss, flow_deficit, dq, dq_pct]
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  block_rows: 300                # long runs are cut in blocks, overlapping windows are purged
+  group_column: scenario_id      # tabular mode: scenario-based disjoint splitting (zero temporal/scenario leakage)
+  n_folds: 10
+
+imbalance:
+  use_class_weights: true
+  use_smote: true                # SMOTE for RF/XGB, random oversampling for the deep model (train only)
+
+tuning:
+  n_trials: {rf: 0, xgb: 0, deep: 0}   # 0 = use defaults
+  n_jobs: -1
+
+deep:
+  epochs: 20
+  batch_size: 128
+  threads: 4
+
+learning_curve:
+  enabled: false
+  fractions: [0.25, 0.5, 0.75, 1.0]
+  repeats: 2
+
+thresholds:
+  target_recall: 0.90
+
+predict:
+  confidence_threshold: 0.60
+  section_only_when_fault: true
+
+shap:
+  enabled: false
+  max_samples: 200

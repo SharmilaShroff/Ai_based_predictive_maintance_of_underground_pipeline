@@ -1,0 +1,226 @@
+{
+  "run_timestamp": "2026-11-05T16:05:09.421371+00:00",
+  "seeds": {
+    "python/numpy/torch/xgboost": 42
+  },
+  "config": {
+    "paths": {
+      "data_dir": "data",
+      "models_dir": "models",
+      "reports_dir": "reports"
+    },
+    "seed": 42,
+    "column_mapping": {},
+    "label_map": {},
+    "normal_label": "normal",
+    "alert_classes": [
+      "leakage",
+      "blockage",
+      "damage"
+    ],
+    "source_map": {},
+    "units": {
+      "default": {},
+      "per_file": {}
+    },
+    "predict_input_units": {},
+    "data": {
+      "excel_sheet": 0,
+      "min_samples_per_class": 30
+    },
+    "cleaning": {
+      "remove_duplicates": true,
+      "outlier_method": "robust_z",
+      "outlier_threshold": 5.0,
+      "outlier_action": "flag",
+      "drift_check": true,
+      "drift_threshold": 1.0,
+      "drift_correct": false,
+      "drift_columns": [
+        "pressure_in",
+        "pressure_out",
+        "flow_in",
+        "flow_out",
+        "turbidity"
+      ]
+    },
+    "windowing": {
+      "enabled": false,
+      "window_size": 30,
+      "stride": 10,
+      "label_strategy": "majority",
+      "purity_threshold": 0.8,
+      "purity_action": "flag",
+      "max_gap_seconds": 600,
+      "time_of_day": true,
+      "night_hours": [
+        0,
+        5
+      ]
+    },
+    "features": {
+      "fft_bands": 3,
+      "exclude_features": [
+        "acoustic",
+        "wall_thickness_loss",
+        "flow_deficit",
+        "dq",
+        "dq_pct"
+      ]
+    },
+    "split": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15,
+      "block_rows": 300,
+      "group_column": "scenario_id",
+      "n_folds": 10
+    },
+    "imbalance": {
+      "use_class_weights": true,
+      "use_smote": true
+    },
+    "tuning": {
+      "n_trials": {
+        "rf": 0,
+        "xgb": 0,
+        "deep": 0
+      },
+      "n_jobs": -1
+    },
+    "deep": {
+      "epochs": 20,
+      "batch_size": 128,
+      "threads": 4
+    },
+    "learning_curve": {
+      "enabled": false,
+      "fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "repeats": 2
+    },
+    "thresholds": {
+      "target_recall": 0.9
+    },
+    "predict": {
+      "confidence_threshold": 0.6,
+      "section_only_when_fault": true
+    },
+    "shap": {
+      "enabled": false,
+      "max_samples": 200
+    }
+  },
+  "libraries": {
+    "python": "3.11.0",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.2",
+    "sklearn": "1.8.0",
+    "xgboost": "3.2.0",
+    "torch": "2.9.1+cpu",
+    "imblearn": "0.14.2",
+    "optuna": "5.0.0",
+    "shap": "0.51.0",
+    "matplotlib": "3.10.7",
+    "yaml": "6.0.3",
+    "openpyxl": "3.1.5"
+  },
+  "data_files": [
+    {
+      "name": "water_pipeline_condition_dataset.csv",
+      "sha256": "8d344eb3595921162f0ce3e51ae9e14e555a2d91accfa14faefd6d7c5027720a",
+      "rows": 20895
+    }
+  ],
+  "rows_before_cleaning": 20895,
+  "rows_after_cleaning": 20895,
+  "windowing": {
+    "mode": "tabular"
+  },
+  "split_sizes": {
+    "train": 12529,
+    "val": 4274,
+    "test": 4092
+  },
+  "best_hyperparameters": {
+    "fault": {
+      "rf": {},
+      "xgb": {},
+      "deep": {}
+    },
+    "section": {
+      "rf": {},
+      "xgb": {},
+      "deep": {}
+    },
+    "joint": {
+      "rf": {},
+      "xgb": {},
+      "deep": {}
+    },
+    "severity": {
+      "rf": {},
+      "xgb": {},
+      "deep": {}
+    },
+    "priority": {
+      "rf": {},
+      "xgb": {},
+      "deep": {}
+    }
+  },
+  "chosen_models": {
+    "fault": {
+      "strategy": "separate",
+      "model_name": "rf",
+      "classes": [
+        "atmospheric_corrosion",
+        "blockage",
+        "damage",
+        "leakage",
+        "normal"
+      ]
+    },
+    "severity": {
+      "strategy": "separate",
+      "model_name": "xgb",
+      "classes": [
+        "critical",
+        "high",
+        "minor",
+        "moderate",
+        "none"
+      ]
+    },
+    "priority": {
+      "strategy": "separate",
+      "model_name": "deep",
+      "classes": [
+        "emergency",
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "section": {
+      "strategy": "separate",
+      "model_name": "deep",
+      "classes": [
+        "DMA_A",
+        "DMA_B",
+        "DMA_C",
+        "DMA_D"
+      ]
+    }
+  },
+  "final_metrics": {
+    "accuracy": 0.8822091886608016,
+    "macro_f1": 0.7982940872325994
+  },
+  "model_version": "20261105-160509"
+}
