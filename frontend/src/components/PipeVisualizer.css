@@ -1,166 +1,229 @@
 /* ═════════════════════════════════════════════════════════════════════════
-   PIPE VISUALISER COMPONENT STYLES
+   PIPE VISUALISER – Exact Reproduction of Target Design Reference (Image 2)
+   Wide Landscape Industrial Engineering Dashboard Aesthetics
    ═════════════════════════════════════════════════════════════════════════ */
 
-.pipe-visualizer-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(16px);
-  border: 1.5px solid rgba(226, 232, 240, 0.9);
-  border-radius: var(--radius-card);
-  padding: 1.4rem 1.8rem 1.2rem;
-  box-shadow: var(--card-shadow);
+.pv-target-ref-card {
+  width: 100%;
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  position: relative;
-}
-
-.pv-header {
-  display: flex;
   justify-content: space-between;
-  align-items: center;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  border: 1.5px solid rgba(226, 232, 240, 0.95);
+  padding: 1.2rem 1.6rem 1.0rem;
+  box-sizing: border-box;
+  background: #ffffff;
+  user-select: none;
 }
 
-.pv-title-row {
+/* ── 1. Top Header: Prominent Rounded Container with Light-Blue Border ── */
+.pv-target-header-wrap {
   display: flex;
   align-items: center;
+  z-index: 10;
+  margin-bottom: 0.4rem;
+}
+
+.pv-target-title-box {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(186, 230, 253, 0.95);
+  border-radius: 999px;
+  padding: 0.38rem 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   gap: 0.8rem;
   flex-wrap: wrap;
 }
 
-.pv-live-pill {
-  font-size: 0.82rem;
+.pv-target-main-title {
+  font-size: clamp(0.78rem, 1.25vw, 0.92rem);
   font-weight: 800;
   color: #0F172A;
-  background: #F1F5F9;
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid #E2E8F0;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
 }
 
-.pv-subtext {
-  font-size: 0.82rem;
-  color: #64748B;
+.pv-target-title-sep {
+  color: #94A3B8;
+  font-weight: 400;
+  opacity: 0.8;
 }
 
-/* ── Requirement 4: Flexible Non-Overlapping Labels Row ── */
-.pv-section-labels-row {
+.pv-target-subtitle {
+  font-size: clamp(0.72rem, 1.1vw, 0.82rem);
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* ── 2. Three Section Labels Aligned Directly Above Pipeline Sections ── */
+.pv-target-labels-row {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  gap: 0.8rem;
-  padding: 0.3rem 0.5rem;
-  margin: 0.2rem 0 0.5rem;
-  flex-wrap: wrap;
+  gap: 1.2rem;
+  padding: 0.2rem 0.5rem 0;
+  z-index: 10;
 }
 
-.pv-sec-badge-pill {
+.pv-target-sec-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.32rem 0.85rem;
+  gap: 0.5rem;
+  padding: 0.36rem 1.15rem;
   border-radius: 999px;
   border: 1.5px solid;
-  font-size: 0.74rem;
+  font-size: clamp(0.72rem, 1.1vw, 0.82rem);
   font-weight: 800;
-  letter-spacing: 0.04em;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  letter-spacing: 0.035em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   white-space: nowrap;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.pv-sec-badge-pill:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+.pv-target-sec-pill:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
-.pv-badge-dot {
-  width: 6.5px;
-  height: 6.5px;
+.pv-target-dot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
-.pv-badge-text {
+.pv-target-text {
   line-height: 1;
 }
 
-.pv-canvas-wrap {
-  width: 100%;
-  overflow-x: auto;
+/* ── 3. Central Stage: Large 3D Pipeline ── */
+.pv-target-stage {
   position: relative;
-  padding: 0.5rem 0;
-}
-
-.pv-svg {
   width: 100%;
-  height: auto;
-  min-width: 680px;
-  display: block;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.04));
+  height: clamp(280px, 34vw, 390px);
+  margin: 0.3rem 0;
 }
 
-/* ── Requirement 5: Smooth Flowing Fluid Animations (Matching Dashboard) ── */
-@keyframes water-flow {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-432px); }
+.pv-target-canvas-mount {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
 }
 
-.pv-fluid-wave-normal {
-  animation: water-flow 4.5s linear infinite;
+.pv-target-canvas-mount canvas {
+  pointer-events: none !important;
+  background: transparent !important;
 }
 
-.pv-fluid-wave-reduced {
-  animation: water-flow 7.5s linear infinite;
+/* Dynamic Interactive Telemetry Overlay */
+.pv-target-interactive-overlay {
+  position: absolute;
+  top: 8%;
+  left: 1.5%;
+  width: 97%;
+  height: 84%;
+  display: flex;
+  z-index: 15;
+  pointer-events: auto;
 }
 
-@keyframes bubble-rise {
-  0%   { transform: translateY(0); opacity: 0.75; }
-  50%  { opacity: 0.95; }
-  100% { transform: translateY(-18px); opacity: 0; }
+.pv-target-zone-slice {
+  flex: 1;
+  cursor: pointer;
+  border: 2px dashed transparent;
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+  margin: 0 6px;
+  position: relative;
 }
 
-.pv-bubble {
-  animation: bubble-rise 2.4s ease-in infinite;
-}
-.pb2 { animation-delay: 0.8s; }
-.pb3 { animation-delay: 1.6s; }
-
-/* Leaking dripping spray animation */
-@keyframes leak-drip {
-  0% {
-    transform: translateY(0) scale(0.9);
-    opacity: 0.85;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(12px) scale(1.15);
-    opacity: 0;
-  }
+.pv-target-zone-slice:hover {
+  backdrop-filter: brightness(1.02);
 }
 
-.leak-drop {
-  animation: leak-drip 1.2s ease-in infinite;
+.pv-target-zone-badge {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  pointer-events: none;
 }
-.ld2 { animation-delay: 0.35s; }
-.ld3 { animation-delay: 0.7s; }
 
-/* ── Tooltip ── */
-.pv-tooltip-card {
+/* ── 4. Wide Rounded Translucent Light-Blue Legend Container ── */
+.pv-target-legend-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.7rem, 1.5vw, 1.6rem);
+  flex-wrap: wrap;
+  padding: 0.58rem 1.6rem;
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(186, 230, 253, 0.95);
+  border-radius: 999px;
+  font-size: clamp(0.70rem, 1.05vw, 0.78rem);
+  color: #334155;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  z-index: 10;
+  margin: 0.2rem auto 0;
+}
+
+.pv-target-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.pv-target-leg-dot {
+  width: 9.5px;
+  height: 9.5px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.pv-target-leg-sep {
+  width: 1px;
+  height: 14px;
+  background: #CBD5E1;
+}
+
+/* ── 5. Hover Live Telemetry Tooltip ── */
+.pv-target-tooltip {
   position: fixed;
   transform: translate(-50%, -100%);
   background: #0F172A;
   color: #FFFFFF;
   border-radius: 8px;
-  padding: 0.7rem 0.9rem;
+  padding: 0.75rem 0.95rem;
   font-size: 0.78rem;
   pointer-events: none;
   z-index: 100;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   border: 1px solid #334155;
-  min-width: 170px;
+  min-width: 180px;
 }
 
 .pv-tt-header {
@@ -170,7 +233,7 @@
   gap: 0.6rem;
   margin-bottom: 0.4rem;
   border-bottom: 1px solid #1E293B;
-  padding-bottom: 0.3rem;
+  padding-bottom: 0.35rem;
 }
 
 .pv-tt-sec {
@@ -201,32 +264,3 @@
 .pv-tt-row strong {
   color: #F1F5F9;
 }
-
-/* ── Legend ── */
-.pv-legend {
-  display: flex;
-  gap: 1.2rem;
-  align-items: center;
-  flex-wrap: wrap;
-  padding-top: 0.6rem;
-  border-top: 1px solid #E2E8F0;
-  font-size: 0.76rem;
-  color: #475569;
-}
-
-.pv-legend-item {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.pv-legend-chip {
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-}
-
-.chip-normal { background: #10B981; }
-.chip-leakage { background: #EF4444; }
-.chip-blockage { background: #F59E0B; }
-.chip-corrosion { background: #B45309; }

@@ -1,59 +1,59 @@
-2026-11-05 21:35:09,724 | WARNING | 45 rows have unparseable timestamps (kept, but cannot be windowed)
-2026-11-05 21:35:09,760 | INFO | Loaded 20895 rows from 1 file(s). Columns found: ['timestamp', 'section', 'label', 'pressure_in', 'pressure_out', 'flow_in', 'flow_out', 'temperature', 'vibration', 'acoustic', 'wall_thickness_loss', 'pipe_age', 'diameter', 'wall_thickness', 'pipe_material']
-2026-11-05 21:35:09,760 | WARNING | Columns NOT found (ignored): ['pump_status', 'valve_status', 'turbidity', 'ph', 'chlorine_residual', 'conductivity_or_tds', 'dissolved_oxygen', 'iron_or_colour', 'soil_moisture', 'soil_resistivity', 'soil_ph', 'ambient_temperature', 'rainfall', 'groundwater_level', 'coating_condition', 'burial_depth']
-2026-11-05 21:35:09,988 | INFO | DATA SUMMARY: {'shape': [20895, 31], 'class_counts_label': {'leakage': 14078, 'damage': 4776, 'normal': 1597, 'atmospheric_corrosion': 399, 'blockage': 45}, 'class_counts_section': {'DMA_A': 10263, 'DMA_C': 4895, 'DMA_B': 4387, 'DMA_D': 1350}, 'label_by_section': {'atmospheric_corrosion': {'DMA_A': 137, 'DMA_B': 127, 'DMA_C': 135, 'DMA_D': 0}, 'blockage': {'DMA_A': 16, 'DMA_B': 15, 'DMA_C': 14, 'DMA_D': 0}, 'damage': {'DMA_A': 1378, 'DMA_B': 2922, 'DMA_C': 476, 'DMA_D': 0}, 'leakage': {'DMA_A': 8219, 'DMA_B': 720, 'DMA_C': 3789, 'DMA_D': 1350}, 'normal': {'DMA_A': 513, 'DMA_B': 603, 'DMA_C': 481, 'DMA_D': 0}}, 'rows_per_source': {'water_pipeline_condition_dataset': 20895}, 'label_by_source': {'atmospheric_corrosion': {'water_pipeline_condition_dataset': 399}, 'blockage': {'water_pipeline_condition_dataset': 45}, 'damage': {'water_pipeline_condition_dataset': 4776}, 'leakage': {'water_pipeline_condition_dataset': 14078}, 'normal': {'water_pipeline_condition_dataset': 1597}}, 'missing_pct': {'pressure_in': 0.0, 'pressure_out': 0.0, 'flow_in': 0.0, 'flow_out': 0.0, 'temperature': 0.0, 'vibration': 0.0, 'acoustic': 0.0, 'wall_thickness_loss': 0.0, 'pipe_age': 0.0, 'diameter': 0.0, 'wall_thickness': 0.0, 'pipe_material': 0.0}, 'exact_duplicate_rows': 0, 'classes_below_min_samples': {}, 'sections_below_min_samples': {}, 'timestamp_gaps': {"('water_pipeline_condition_dataset', 'DMA_A')": {'median_interval_s': 1800.0, 'gaps_over_max': 9731}, "('water_pipeline_condition_dataset', 'DMA_B')": {'median_interval_s': 1800.0, 'gaps_over_max': 3759}, "('water_pipeline_condition_dataset', 'DMA_C')": {'median_interval_s': 1800.0, 'gaps_over_max': 4557}, "('water_pipeline_condition_dataset', 'DMA_D')": {'median_interval_s': 0.0, 'gaps_over_max': 0}}}
-2026-11-05 21:35:09,989 | INFO | [clean] rows_before_cleaning | [] | affected=20895 | 20895 rows
-2026-11-05 21:35:10,035 | INFO | [clean] remove_exact_duplicates | [] | affected=0 | 0 exact duplicate rows removed (of 20895)
-2026-11-05 21:35:10,256 | INFO | [clean] outliers_flag | ['pressure_in'] | affected=3361 | robust_z threshold=5.0; values flagged only (kept unchanged)
-2026-11-05 21:35:10,272 | INFO | [clean] outliers_flag | ['pressure_out'] | affected=2296 | robust_z threshold=5.0; values flagged only (kept unchanged)
-2026-11-05 21:35:10,281 | INFO | [clean] outliers_flag | ['flow_in'] | affected=74 | robust_z threshold=5.0; values flagged only (kept unchanged)
-2026-11-05 21:35:10,292 | INFO | [clean] outliers_flag | ['flow_out'] | affected=148 | robust_z threshold=5.0; values flagged only (kept unchanged)
-2026-11-05 21:35:10,304 | INFO | [clean] outliers_flag | ['temperature'] | affected=379 | robust_z threshold=5.0; values flagged only (kept unchanged)
-2026-11-05 21:35:10,387 | INFO | [clean] sensor_drift_detected | ['pressure_in'] | affected=10247 | ('water_pipeline_condition_dataset', 'DMA_A'): linear shift -2.1 over the period = 2.08 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
-2026-11-05 21:35:10,396 | INFO | [clean] sensor_drift_detected | ['pressure_out'] | affected=10247 | ('water_pipeline_condition_dataset', 'DMA_A'): linear shift 0.627 over the period = 1.21 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
-2026-11-05 21:35:10,402 | INFO | [clean] sensor_drift_detected | ['pressure_in'] | affected=4372 | ('water_pipeline_condition_dataset', 'DMA_B'): linear shift -2.19 over the period = 2.20 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
-2026-11-05 21:35:10,411 | INFO | [clean] sensor_drift_detected | ['pressure_out'] | affected=4372 | ('water_pipeline_condition_dataset', 'DMA_B'): linear shift 0.569 over the period = 1.09 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
-2026-11-05 21:35:10,415 | INFO | [clean] sensor_drift_detected | ['flow_in'] | affected=4372 | ('water_pipeline_condition_dataset', 'DMA_B'): linear shift 216 over the period = 1.08 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
-2026-11-05 21:35:10,419 | INFO | [clean] sensor_drift_detected | ['flow_out'] | affected=4372 | ('water_pipeline_condition_dataset', 'DMA_B'): linear shift 216 over the period = 1.08 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
-2026-11-05 21:35:10,426 | INFO | [clean] sensor_drift_detected | ['pressure_in'] | affected=4881 | ('water_pipeline_condition_dataset', 'DMA_C'): linear shift -2.15 over the period = 2.07 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
-2026-11-05 21:35:10,428 | INFO | [clean] sensor_drift_detected | ['pressure_out'] | affected=4881 | ('water_pipeline_condition_dataset', 'DMA_C'): linear shift 0.513 over the period = 1.07 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
-2026-11-05 21:35:10,431 | INFO | [clean] sensor_drift_detected | ['flow_in'] | affected=4881 | ('water_pipeline_condition_dataset', 'DMA_C'): linear shift 235 over the period = 1.18 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
-2026-11-05 21:35:10,435 | INFO | [clean] sensor_drift_detected | ['flow_out'] | affected=4881 | ('water_pipeline_condition_dataset', 'DMA_C'): linear shift 235 over the period = 1.18 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
-2026-11-05 21:35:10,452 | INFO | [clean] missing_value_report | [] | affected=0 | missing %: . Imputation is fitted on the TRAIN split only.
-2026-11-05 21:35:10,460 | INFO | [clean] rows_after_cleaning | [] | affected=20895 | 20895 rows (no rows are ever dropped except duplicates)
-2026-11-05 21:35:10,526 | WARNING | No timestamp/windowing -> TABULAR mode: RF/XGB on rows, MLP (not CNN) as deep model.
-2026-11-05 21:35:11,071 | INFO | Split sizes: train=12529 val=4274 test=4092
-2026-11-05 21:35:11,114 | INFO | Feature matrix: (20895, 19) (tree) / (20895, 19) (deep)
-2026-11-05 21:35:11,134 | INFO | == fault / rf: tuning (val only) + training
-2026-11-05 21:35:19,962 | INFO |    val macro-F1=0.996 | test acc=0.977 macro-F1=0.970
-2026-11-05 21:35:19,964 | INFO | == fault / xgb: tuning (val only) + training
-2026-11-05 21:35:24,976 | INFO |    val macro-F1=0.994 | test acc=0.971 macro-F1=0.961
-2026-11-05 21:35:24,976 | INFO | == fault / deep: tuning (val only) + training
-2026-11-05 21:35:48,886 | INFO |    val macro-F1=0.994 | test acc=0.937 macro-F1=0.860
-2026-11-05 21:35:48,898 | INFO | == section / rf: tuning (val only) + training
-2026-11-05 21:35:54,699 | INFO |    val macro-F1=0.761 | test acc=0.732 macro-F1=0.773
-2026-11-05 21:35:54,699 | INFO | == section / xgb: tuning (val only) + training
-2026-11-05 21:35:58,093 | INFO |    val macro-F1=0.761 | test acc=0.717 macro-F1=0.757
-2026-11-05 21:35:58,093 | INFO | == section / deep: tuning (val only) + training
-2026-11-05 21:36:09,473 | INFO |    val macro-F1=0.797 | test acc=0.682 macro-F1=0.729
-2026-11-05 21:36:09,490 | INFO | == joint / rf: tuning (val only) + training
-2026-11-05 21:36:24,300 | INFO |    val macro-F1=0.558 | test acc=0.726 macro-F1=0.596
-2026-11-05 21:36:24,300 | INFO | == joint / xgb: tuning (val only) + training
-2026-11-05 21:36:48,993 | INFO |    val macro-F1=0.550 | test acc=0.707 macro-F1=0.579
-2026-11-05 21:36:48,993 | INFO | == joint / deep: tuning (val only) + training
-2026-11-05 21:37:30,218 | INFO |    val macro-F1=0.571 | test acc=0.590 macro-F1=0.505
-2026-11-05 21:37:30,230 | INFO | == severity / rf: tuning (val only) + training
-2026-11-05 21:37:36,415 | INFO |    val macro-F1=0.951 | test acc=0.906 macro-F1=0.843
-2026-11-05 21:37:36,415 | INFO | == severity / xgb: tuning (val only) + training
-2026-11-05 21:37:41,420 | INFO |    val macro-F1=0.956 | test acc=0.902 macro-F1=0.830
-2026-11-05 21:37:41,422 | INFO | == severity / deep: tuning (val only) + training
-2026-11-05 21:37:57,191 | INFO |    val macro-F1=0.772 | test acc=0.888 macro-F1=0.823
-2026-11-05 21:37:57,204 | INFO | == priority / rf: tuning (val only) + training
-2026-11-05 21:38:03,292 | INFO |    val macro-F1=0.951 | test acc=0.909 macro-F1=0.909
-2026-11-05 21:38:03,292 | INFO | == priority / xgb: tuning (val only) + training
-2026-11-05 21:38:07,935 | INFO |    val macro-F1=0.957 | test acc=0.870 macro-F1=0.841
-2026-11-05 21:38:07,937 | INFO | == priority / deep: tuning (val only) + training
-2026-11-05 21:38:22,340 | INFO |    val macro-F1=0.973 | test acc=0.931 macro-F1=0.934
-2026-11-05 21:38:23,043 | INFO | Separate val score 0.896 vs joint 0.867 -> using separate
-2026-11-05 21:38:23,074 | WARNING | Only 9 'blockage' validation samples: threshold is noisy.
-2026-11-05 21:38:40,297 | INFO | Done. See reports/final_report.md
+2026-11-18 01:28:18,784 | WARNING | 45 rows have unparseable timestamps (kept, but cannot be windowed)
+2026-11-18 01:28:18,833 | INFO | Loaded 20895 rows from 1 file(s). Columns found: ['timestamp', 'section', 'label', 'pressure_in', 'pressure_out', 'flow_in', 'flow_out', 'temperature', 'vibration', 'acoustic', 'wall_thickness_loss', 'pipe_age', 'diameter', 'wall_thickness', 'pipe_material']
+2026-11-18 01:28:18,833 | WARNING | Columns NOT found (ignored): ['pump_status', 'valve_status', 'turbidity', 'ph', 'chlorine_residual', 'conductivity_or_tds', 'dissolved_oxygen', 'iron_or_colour', 'soil_moisture', 'soil_resistivity', 'soil_ph', 'ambient_temperature', 'rainfall', 'groundwater_level', 'coating_condition', 'burial_depth']
+2026-11-18 01:28:19,163 | INFO | DATA SUMMARY: {'shape': [20895, 31], 'class_counts_label': {'leakage': 14078, 'damage': 4776, 'normal': 1597, 'atmospheric_corrosion': 399, 'blockage': 45}, 'class_counts_section': {'DMA_A': 10263, 'DMA_C': 4895, 'DMA_B': 4387, 'DMA_D': 1350}, 'label_by_section': {'atmospheric_corrosion': {'DMA_A': 137, 'DMA_B': 127, 'DMA_C': 135, 'DMA_D': 0}, 'blockage': {'DMA_A': 16, 'DMA_B': 15, 'DMA_C': 14, 'DMA_D': 0}, 'damage': {'DMA_A': 1378, 'DMA_B': 2922, 'DMA_C': 476, 'DMA_D': 0}, 'leakage': {'DMA_A': 8219, 'DMA_B': 720, 'DMA_C': 3789, 'DMA_D': 1350}, 'normal': {'DMA_A': 513, 'DMA_B': 603, 'DMA_C': 481, 'DMA_D': 0}}, 'rows_per_source': {'water_pipeline_condition_dataset': 20895}, 'label_by_source': {'atmospheric_corrosion': {'water_pipeline_condition_dataset': 399}, 'blockage': {'water_pipeline_condition_dataset': 45}, 'damage': {'water_pipeline_condition_dataset': 4776}, 'leakage': {'water_pipeline_condition_dataset': 14078}, 'normal': {'water_pipeline_condition_dataset': 1597}}, 'missing_pct': {'pressure_in': 0.0, 'pressure_out': 0.0, 'flow_in': 0.0, 'flow_out': 0.0, 'temperature': 0.0, 'vibration': 0.0, 'acoustic': 0.0, 'wall_thickness_loss': 0.0, 'pipe_age': 0.0, 'diameter': 0.0, 'wall_thickness': 0.0, 'pipe_material': 0.0}, 'exact_duplicate_rows': 0, 'classes_below_min_samples': {}, 'sections_below_min_samples': {}, 'timestamp_gaps': {"('water_pipeline_condition_dataset', 'DMA_A')": {'median_interval_s': 1800.0, 'gaps_over_max': 9731}, "('water_pipeline_condition_dataset', 'DMA_B')": {'median_interval_s': 1800.0, 'gaps_over_max': 3759}, "('water_pipeline_condition_dataset', 'DMA_C')": {'median_interval_s': 1800.0, 'gaps_over_max': 4557}, "('water_pipeline_condition_dataset', 'DMA_D')": {'median_interval_s': 0.0, 'gaps_over_max': 0}}}
+2026-11-18 01:28:19,165 | INFO | [clean] rows_before_cleaning | [] | affected=20895 | 20895 rows
+2026-11-18 01:28:19,255 | INFO | [clean] remove_exact_duplicates | [] | affected=0 | 0 exact duplicate rows removed (of 20895)
+2026-11-18 01:28:19,636 | INFO | [clean] outliers_flag | ['pressure_in'] | affected=3361 | robust_z threshold=5.0; values flagged only (kept unchanged)
+2026-11-18 01:28:19,653 | INFO | [clean] outliers_flag | ['pressure_out'] | affected=2296 | robust_z threshold=5.0; values flagged only (kept unchanged)
+2026-11-18 01:28:19,669 | INFO | [clean] outliers_flag | ['flow_in'] | affected=74 | robust_z threshold=5.0; values flagged only (kept unchanged)
+2026-11-18 01:28:19,685 | INFO | [clean] outliers_flag | ['flow_out'] | affected=148 | robust_z threshold=5.0; values flagged only (kept unchanged)
+2026-11-18 01:28:19,702 | INFO | [clean] outliers_flag | ['temperature'] | affected=379 | robust_z threshold=5.0; values flagged only (kept unchanged)
+2026-11-18 01:28:19,831 | INFO | [clean] sensor_drift_detected | ['pressure_in'] | affected=10247 | ('water_pipeline_condition_dataset', 'DMA_A'): linear shift -2.1 over the period = 2.08 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+2026-11-18 01:28:19,838 | INFO | [clean] sensor_drift_detected | ['pressure_out'] | affected=10247 | ('water_pipeline_condition_dataset', 'DMA_A'): linear shift 0.627 over the period = 1.21 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+2026-11-18 01:28:19,854 | INFO | [clean] sensor_drift_detected | ['pressure_in'] | affected=4372 | ('water_pipeline_condition_dataset', 'DMA_B'): linear shift -2.19 over the period = 2.20 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+2026-11-18 01:28:19,864 | INFO | [clean] sensor_drift_detected | ['pressure_out'] | affected=4372 | ('water_pipeline_condition_dataset', 'DMA_B'): linear shift 0.569 over the period = 1.09 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+2026-11-18 01:28:19,872 | INFO | [clean] sensor_drift_detected | ['flow_in'] | affected=4372 | ('water_pipeline_condition_dataset', 'DMA_B'): linear shift 216 over the period = 1.08 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+2026-11-18 01:28:19,878 | INFO | [clean] sensor_drift_detected | ['flow_out'] | affected=4372 | ('water_pipeline_condition_dataset', 'DMA_B'): linear shift 216 over the period = 1.08 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+2026-11-18 01:28:19,890 | INFO | [clean] sensor_drift_detected | ['pressure_in'] | affected=4881 | ('water_pipeline_condition_dataset', 'DMA_C'): linear shift -2.15 over the period = 2.07 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+2026-11-18 01:28:19,896 | INFO | [clean] sensor_drift_detected | ['pressure_out'] | affected=4881 | ('water_pipeline_condition_dataset', 'DMA_C'): linear shift 0.513 over the period = 1.07 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+2026-11-18 01:28:19,901 | INFO | [clean] sensor_drift_detected | ['flow_in'] | affected=4881 | ('water_pipeline_condition_dataset', 'DMA_C'): linear shift 235 over the period = 1.18 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+2026-11-18 01:28:19,906 | INFO | [clean] sensor_drift_detected | ['flow_out'] | affected=4881 | ('water_pipeline_condition_dataset', 'DMA_C'): linear shift 235 over the period = 1.18 x std of normal data (NOT corrected; set cleaning.drift_correct: true)
+2026-11-18 01:28:19,948 | INFO | [clean] missing_value_report | [] | affected=0 | missing %: . Imputation is fitted on the TRAIN split only.
+2026-11-18 01:28:19,956 | INFO | [clean] rows_after_cleaning | [] | affected=20895 | 20895 rows (no rows are ever dropped except duplicates)
+2026-11-18 01:28:20,040 | WARNING | No timestamp/windowing -> TABULAR mode: RF/XGB on rows, MLP (not CNN) as deep model.
+2026-11-18 01:28:20,067 | INFO | Split sizes: train=12529 val=4274 test=4092
+2026-11-18 01:28:20,124 | INFO | Feature matrix: (20895, 19) (tree) / (20895, 19) (deep)
+2026-11-18 01:28:20,185 | INFO | == fault / rf: tuning (val only) + training
+2026-11-18 01:28:33,141 | INFO |    val macro-F1=0.996 | test acc=0.977 macro-F1=0.970
+2026-11-18 01:28:33,148 | INFO | == fault / xgb: tuning (val only) + training
+2026-11-18 01:28:39,198 | INFO |    val macro-F1=0.994 | test acc=0.971 macro-F1=0.961
+2026-11-18 01:28:39,201 | INFO | == fault / deep: tuning (val only) + training
+2026-11-18 01:29:11,118 | INFO |    val macro-F1=0.949 | test acc=0.912 macro-F1=0.821
+2026-11-18 01:29:11,131 | INFO | == section / rf: tuning (val only) + training
+2026-11-18 01:29:17,466 | INFO |    val macro-F1=0.761 | test acc=0.732 macro-F1=0.773
+2026-11-18 01:29:17,475 | INFO | == section / xgb: tuning (val only) + training
+2026-11-18 01:29:21,496 | INFO |    val macro-F1=0.761 | test acc=0.717 macro-F1=0.757
+2026-11-18 01:29:21,496 | INFO | == section / deep: tuning (val only) + training
+2026-11-18 01:29:38,068 | INFO |    val macro-F1=0.785 | test acc=0.676 macro-F1=0.728
+2026-11-18 01:29:38,081 | INFO | == joint / rf: tuning (val only) + training
+2026-11-18 01:29:55,696 | INFO |    val macro-F1=0.558 | test acc=0.726 macro-F1=0.596
+2026-11-18 01:29:55,702 | INFO | == joint / xgb: tuning (val only) + training
+2026-11-18 01:30:22,743 | INFO |    val macro-F1=0.550 | test acc=0.707 macro-F1=0.579
+2026-11-18 01:30:22,743 | INFO | == joint / deep: tuning (val only) + training
+2026-11-18 01:31:12,785 | INFO |    val macro-F1=0.456 | test acc=0.386 macro-F1=0.425
+2026-11-18 01:31:12,794 | INFO | == severity / rf: tuning (val only) + training
+2026-11-18 01:31:20,506 | INFO |    val macro-F1=0.951 | test acc=0.906 macro-F1=0.843
+2026-11-18 01:31:20,506 | INFO | == severity / xgb: tuning (val only) + training
+2026-11-18 01:31:26,110 | INFO |    val macro-F1=0.956 | test acc=0.902 macro-F1=0.830
+2026-11-18 01:31:26,118 | INFO | == severity / deep: tuning (val only) + training
+2026-11-18 01:31:47,299 | INFO |    val macro-F1=0.740 | test acc=0.862 macro-F1=0.781
+2026-11-18 01:31:47,310 | INFO | == priority / rf: tuning (val only) + training
+2026-11-18 01:31:54,068 | INFO |    val macro-F1=0.951 | test acc=0.909 macro-F1=0.909
+2026-11-18 01:31:54,068 | INFO | == priority / xgb: tuning (val only) + training
+2026-11-18 01:31:58,515 | INFO |    val macro-F1=0.957 | test acc=0.870 macro-F1=0.841
+2026-11-18 01:31:58,516 | INFO | == priority / deep: tuning (val only) + training
+2026-11-18 01:32:15,929 | INFO |    val macro-F1=0.972 | test acc=0.924 macro-F1=0.918
+2026-11-18 01:32:16,725 | INFO | Separate val score 0.890 vs joint 0.867 -> using separate
+2026-11-18 01:32:16,728 | WARNING | Only 9 'blockage' validation samples: threshold is noisy.
+2026-11-18 01:32:41,030 | INFO | Done. See reports/final_report.md

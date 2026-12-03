@@ -3,8 +3,8 @@
     "mode": "tabular"
   },
   "clean": {
-    "rows_before": 20450,
-    "rows_after": 20448,
+    "rows_before": 20895,
+    "rows_after": 20895,
     "missing_pct": {
       "pressure_in": 0.0,
       "pressure_out": 0.0,

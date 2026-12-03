@@ -89,7 +89,19 @@ export default function ResultsPage() {
     );
   }
 
-  const { sections = [], location: loc, pipe_run_id, timestamp } = runData;
+  // Merge results with sections so faults, probabilities and parameters are all available
+  const rawResults = runData.results || [];
+  const rawSections = runData.sections || [];
+  const sections = (rawResults.length > 0 ? rawResults : rawSections).map((item, idx) => {
+    const secParams = rawSections[idx]?.parameters || {};
+    const resParams = rawResults[idx]?.parameters || {};
+    return {
+      ...(rawSections[idx] || {}),
+      ...(rawResults[idx] || {}),
+      parameters: { ...secParams, ...resParams }
+    };
+  });
+  const { location: loc, pipe_run_id, timestamp } = runData;
 
   // Compute overall status & intervention count
   // Requirement 3: Counts only sections with an active fault above its action threshold

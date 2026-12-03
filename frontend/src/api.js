@@ -40,3 +40,14 @@ export async function fetchHistoryDetail(runId) {
   if (!res.ok) throw new Error(`Failed to fetch diagnostic run #${runId}`);
   return res.json();
 }
+
+export async function deleteHistory(pipelineType = null) {
+  const params = new URLSearchParams();
+  if (pipelineType) params.set('pipeline_type', pipelineType);
+  const res = await fetch(`${API_BASE}/api/history?${params}`, {
+    method: 'DELETE',
+  });
+  if (!res.ok) throw new Error('Failed to delete pipeline history');
+  return res.json();
+}
+

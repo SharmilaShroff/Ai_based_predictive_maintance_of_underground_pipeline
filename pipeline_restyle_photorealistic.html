@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_THREEJS_START:ANIMATION_10 class="fixed inset-0 w-full h-full bg-transparent" -->
+<div class="fixed inset-0 w-full h-full bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_10" style="width:100%;height:100%;pointer-events:none;"></div>
+<script>
+(function() {
+  const container = document.getElementById('pipeline-canvas-container') || 
+                    document.getElementById('threejs-container-ANIMATION_10') || 
+                    document.getElementById('threejs-container-ANIMATION_1') || 
+                    document.body;
+
+  let width = container.clientWidth || window.innerWidth;
+  let height = container.clientHeight || (window.innerHeight > 0 ? window.innerHeight : 650);
+
+  // Scene setup: fully transparent background, no fog, blends seamlessly as a sticker
+  const scene = new THREE.Scene();
+  scene.background = null;
+
+  const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
+  camera.position.set(0, 3.4, 15.2);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0); // 100% transparent background
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.3;
+  renderer.domElement.style.pointerEvents = 'none';
+  container.appendChild(renderer.domElement);
+
+  // Procedural Studio Environment Map for photorealistic specular streaks and reflections
+  const pmremGenerator = new THREE.PMREMGenerator(renderer);
+  pmremGenerator.compileEquirectangularShader();
+
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x0c1322);
+
+  const topStrip = new THREE.Mesh(
+    new THREE.PlaneGeometry(35, 6),
+    new THREE.MeshBasicMaterial({ color: 0xffffff })
+  );
+  topStrip.position.set(0, 8, 5);
+  topStrip.rotation.x = Math.PI * 0.35;
+  envScene.add(topStrip);
+
+  const frontStrip = new THREE.Mesh(
+    new THREE.PlaneGeometry(35, 4),
+    new THREE.MeshBasicMaterial({ color: 0x7dd3fc })
+  );
+  frontStrip.position.set(0, 1, 8);
+  envScene.add(frontStrip);
+
+  const bottomStrip = new THREE.Mesh(
+    new THREE.PlaneGeometry(35, 5),
+    new THREE.MeshBasicMaterial({ color: 0x0369a1 })
+  );
+  bottomStrip.position.set(0, -6, 4);
+  bottomStrip.rotation.x = -Math.PI * 0.35;
+  envScene.add(bottomStrip);
+
+  const envRenderTarget = pmremGenerator.fromScene(envScene);
+  const envMap = envRenderTarget.texture;
+  pmremGenerator.dispose();
+
+  scene.environment = envMap;
+
+  // Lighting Suite
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+  scene.add(ambientLight);
+
+  const keySunLight = new THREE.DirectionalLight(0xffffff, 2.4);
+  keySunLight.position.set(12, 18, 14);
+  keySunLight.castShadow = true;
+  keySunLight.shadow.mapSize.width = 2048;
+  keySunLight.shadow.mapSize.height = 2048;
+  keySunLight.shadow.bias = -0.0003;
+  scene.add(keySunLight);
+
+  const coolRimLight = new THREE.DirectionalLight(0x38bdf8, 1.8);
+  coolRimLight.position.set(-14, 8, -10);
+  scene.add(coolRimLight);
+
+  const underLight = new THREE.PointLight(0x0284c7, 3.2, 35);
+  underLight.position.set(0, -3.2, 6);
+  scene.add(underLight);
+
+  const softFillLight = new THREE.DirectionalLight(0xa5f3fc, 0.6);
+  softFillLight.position.set(0, 12, 5);
+  scene.add(softFillLight);
+
+  // Soft Contact Shadow Plane: ShadowMaterial only (opacity 0.25, no color of its own)
+  const shadowPlaneGeo = new THREE.PlaneGeometry(28, 8);
+  const shadowPlaneMat = new THREE.ShadowMaterial({ opacity: 0.25 });
+  const shadowPlane = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat);
+  shadowPlane.rotation.x = -Math.PI / 2;
+  shadowPlane.position.set(0, -1.35, 0);
+  shadowPlane.receiveShadow = true;
+  scene.add(shadowPlane);
+
+  // Pipeline Master Group: Locked at fixed 3/4 pose (Y: 0.14, X: 0.07), NO mouse rotation
+  const pipelineGroup = new THREE.Group();
+  pipelineGroup.rotation.y = 0.14;
+  pipelineGroup.rotation.x = 0.07;
+  scene.add(pipelineGroup);
+
+  // Materials: High-Grade Optical Pyrex Glass (100% transparent along entire length)
+  const transparentGlassMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.35,
+    roughness: 0.03,
+    metalness: 0.05,
+    transmission: 0.94,
+    ior: 1.52,
+    reflectivity: 0.9,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.03,
+    envMap: envMap,
+    envMapIntensity: 1.8,
+    depthWrite: false,
+    depthTest: true,
+    side: THREE.DoubleSide
+  });
+
+  // Heavy Dark Steel-Blue Full Flange Material
+  const industrialSteelFlangeMat = new THREE.MeshStandardMaterial({
+    color: 0x223c50,
+    metalness: 0.92,
+    roughness: 0.22,
+    envMap: envMap,
+    envMapIntensity: 1.6
+  });
+
+  // Round Glossy Chrome Bolt Heads
+  const chromeBoltMat = new THREE.MeshStandardMaterial({
+    color: 0xe2e8f0,
+    metalness: 0.98,
+    roughness: 0.1,
+    envMap: envMap,
+    envMapIntensity: 2.0
+  });
+
+  // Custom GLSL Fluid Shader for continuous dynamic flow with lower 2/3 fill and meniscus line
+  const fluidVertexShader = `
+    varying vec2 vUv;
+    varying vec3 vNormal;
+    varying vec3 vViewPosition;
+    varying vec3 vWorldPosition;
+    varying vec3 vLocalPosition;
+    void main() {
+      vUv = uv;
+      vNormal = normalize(normalMatrix * normal);
+      vec4 worldPos = modelMatrix * vec4(position, 1.0);
+      vWorldPosition = worldPos.xyz;
+      vLocalPosition = position;
+      vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+      vViewPosition = -mvPosition.xyz;
+      gl_Position = projectionMatrix * mvPosition;
+    }
+  `;
+
+  const fluidFragmentShader = `
+    uniform float uTime;
+    uniform vec3 uColorDeep;
+    uniform vec3 uColorCrest;
+    uniform vec3 uColorHighlight;
+    uniform float uFlowSpeed;
+    uniform float uViscosity;
+    uniform float uTurbulence;
+    uniform float uGasMode;
+    varying vec2 vUv;
+    varying vec3 vNormal;
+    varying vec3 vViewPosition;
+    varying vec3 vWorldPosition;
+    varying vec3 vLocalPosition;
+
+    vec3 hash3(vec3 p) {
+      p = vec3(dot(p, vec3(127.1, 311.7, 74.7)),
+               dot(p, vec3(269.5, 183.3, 246.1)),
+               dot(p, vec3(113.5, 271.9, 124.6)));
+      return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+    }
+
+    float noise3D(vec3 p) {
+      vec3 i = floor(p);
+      vec3 f = fract(p);
+      vec3 u = f * f * (3.0 - 2.0 * f);
+      return mix(mix(mix(dot(hash3(i + vec3(0,0,0)), f - vec3(0,0,0)),
+                         dot(hash3(i + vec3(1,0,0)), f - vec3(1,0,0)), u.x),
+                     mix(dot(hash3(i + vec3(0,1,0)), f - vec3(0,1,0)),
+                         dot(hash3(i + vec3(1,1,0)), f - vec3(1,1,0)), u.x), u.y),
+                 mix(mix(dot(hash3(i + vec3(0,0,1)), f - vec3(0,0,1)),
+                         dot(hash3(i + vec3(1,0,1)), f - vec3(1,0,1)), u.x),
+                     mix(dot(hash3(i + vec3(0,1,1)), f - vec3(0,1,1)),
+                         dot(hash3(i + vec3(1,1,1)), f - vec3(1,1,1)), u.x), u.y), u.z);
+    }
+
+    void main() {
+      vec2 uv = vUv;
+      float time = uTime * uFlowSpeed * 1.5;
+
+      // Fills 100% of the pipe completely with realistic flowing fluid
+      vec3 p = vec3(uv.x * 12.0 - time * 2.2, uv.y * 6.0, time * 0.35);
+      float n1 = noise3D(p * uTurbulence);
+      float n2 = noise3D(p * 2.2 + vec3(1.7, 2.3, 0.9));
+      
+      float wave = sin((uv.x * 18.0 - time * 3.8) + n1 * 2.5);
+      float microWave = cos((uv.x * 36.0 - time * 5.2) + n2 * 3.2);
+      float fluidPattern = (wave * 0.6 + microWave * 0.4) * 0.5 + 0.5;
+
+      vec3 baseCol = mix(uColorDeep, uColorCrest, fluidPattern * 0.65);
+
+      vec3 viewDir = normalize(vViewPosition);
+      float fresnel = pow(1.0 - max(dot(viewDir, vNormal), 0.0), 2.2);
+      vec3 lightDir = normalize(vec3(0.4, 0.9, 0.8));
+      vec3 halfVec = normalize(lightDir + viewDir);
+      float spec = pow(max(dot(vNormal, halfVec), 0.0), 24.0) * 0.28;
+
+      vec3 finalCol = baseCol + vec3(1.0) * spec + uColorCrest * fresnel * 0.35;
+
+      gl_FragColor = vec4(finalCol, 0.90);
+    }
+  `;
+
+  const fluidUniforms = {
+    uTime: { value: 0 },
+    uFlowSpeed: { value: 0.75 },
+    uViscosity: { value: 0.4 },
+    uTurbulence: { value: 1.1 },
+    uGasMode: { value: 0.0 },
+    uColorDeep: { value: new THREE.Color(0x0284c7) },
+    uColorCrest: { value: new THREE.Color(0x38bdf8) },
+    uColorHighlight: { value: new THREE.Color(0xffffff) }
+  };
+
+  const fluidShaderMat = new THREE.ShaderMaterial({
+    vertexShader: fluidVertexShader,
+    fragmentShader: fluidFragmentShader,
+    uniforms: fluidUniforms,
+    transparent: true,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  });
+
+  const sectionLength = 5.2;
+  const outerGlassRadius = 1.25;
+  const innerGlassRadius = 1.16;
+  const innerFluidRadius = 1.08;
+  const sectionCoords = [-5.5, 0.0, 5.5];
+  const sections = [];
+
+  // Procedural Corrosion Noise Texture Generator (random noise blobs in 0x5a2d0c - 0x9a3412)
+  function createCorrosionTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, 512, 256);
+
+    for (let i = 0; i < 420; i++) {
+      const x = Math.random() * 512;
+      const y = Math.random() * 256;
+      const r = Math.random() * 16 + 3;
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
+      const alpha = Math.random() * 0.85 + 0.15;
+      const isDark = Math.random() > 0.45;
+      const col = isDark ? 'rgba(90, 45, 12,' : 'rgba(154, 52, 18,';
+      grad.addColorStop(0, col + alpha + ')');
+      grad.addColorStop(0.5, col + (alpha * 0.6) + ')');
+      grad.addColorStop(1, col + '0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.ClampToEdgeWrapping;
+    return texture;
+  }
+  const sharedCorrosionTexture = createCorrosionTexture();
+
+  // Full, complete annular disc flange (perpendicular to pipe axis, centered on pipe)
+  const outerRadius = 1.66;
+  const innerRadius = 1.255;
+  const flangeShape = new THREE.Shape();
+  flangeShape.absarc(0, 0, outerRadius, 0, Math.PI * 2, false);
+  const holePath = new THREE.Path();
+  holePath.absarc(0, 0, innerRadius, 0, Math.PI * 2, true);
+  flangeShape.holes.push(holePath);
+
+  const extrudeSettings = {
+    depth: 0.14,
+    bevelEnabled: true,
+    bevelSegments: 2,
+    steps: 1,
+    bevelSize: 0.02,
+    bevelThickness: 0.02,
+    curveSegments: 48
+  };
+  const flangeRingGeo = new THREE.ExtrudeGeometry(flangeShape, extrudeSettings);
+  flangeRingGeo.rotateY(Math.PI / 2); // Perfectly perpendicular to pipe X-axis
+
+  const boltGeo = new THREE.CylinderGeometry(0.065, 0.065, 0.07, 16);
+  boltGeo.rotateZ(Math.PI / 2);
+
+  function createFlangeJoint(xPos, isEnd = false) {
+    const flangeGroup = new THREE.Group();
+
+    if (isEnd) {
+      const ring = new THREE.Mesh(flangeRingGeo, industrialSteelFlangeMat);
+      ring.position.x = -0.07;
+      ring.castShadow = true;
+      ring.receiveShadow = true;
+      flangeGroup.add(ring);
+
+      for (let i = 0; i < 14; i++) {
+        const angle = (i / 14) * Math.PI * 2;
+        const bRad = 1.46;
+        const bolt = new THREE.Mesh(boltGeo, chromeBoltMat);
+        bolt.position.set(0.02, Math.cos(angle) * bRad, Math.sin(angle) * bRad);
+        bolt.castShadow = true;
+        flangeGroup.add(bolt);
+      }
+    } else {
+      const ring1 = new THREE.Mesh(flangeRingGeo, industrialSteelFlangeMat);
+      ring1.position.x = -0.16;
+      ring1.castShadow = true;
+      ring1.receiveShadow = true;
+      flangeGroup.add(ring1);
+
+      const ring2 = new THREE.Mesh(flangeRingGeo, industrialSteelFlangeMat);
+      ring2.position.x = 0.02;
+      ring2.castShadow = true;
+      ring2.receiveShadow = true;
+      flangeGroup.add(ring2);
+
+      for (let i = 0; i < 14; i++) {
+        const angle = (i / 14) * Math.PI * 2;
+        const bRad = 1.46;
+        const boltLeft = new THREE.Mesh(boltGeo, chromeBoltMat);
+        boltLeft.position.set(-0.19, Math.cos(angle) * bRad, Math.sin(angle) * bRad);
+        boltLeft.castShadow = true;
+        flangeGroup.add(boltLeft);
+
+        const boltRight = new THREE.Mesh(boltGeo, chromeBoltMat);
+        boltRight.position.set(0.18, Math.cos(angle) * bRad, Math.sin(angle) * bRad);
+        boltRight.castShadow = true;
+        flangeGroup.add(boltRight);
+      }
+    }
+
+    flangeGroup.position.x = xPos;
+    pipelineGroup.add(flangeGroup);
+  }
+
+  // Per-section dynamic fault tracking
+  const sectionFaults = [];
+  const sprayCount = 450;
+
+  // Construct 3 transparent sections
+  sectionCoords.forEach((xCenter, idx) => {
+    const secGroup = new THREE.Group();
+    secGroup.position.x = xCenter;
+    secGroup.userData = { sectionIndex: idx + 1 };
+
+    // 1. Transparent Pyrex Glass Outer Pipeline (100% see-through along whole length)
+    const glassGeo = new THREE.CylinderGeometry(outerGlassRadius, outerGlassRadius, sectionLength, 48, 1, true);
+    glassGeo.rotateZ(Math.PI / 2);
+    const glassMesh = new THREE.Mesh(glassGeo, transparentGlassMat);
+    glassMesh.castShadow = true;
+    glassMesh.renderOrder = 10;
+    secGroup.add(glassMesh);
+
+    // Inner glass shell for visible wall thickness
+    const innerGlassGeo = new THREE.CylinderGeometry(innerGlassRadius, innerGlassRadius, sectionLength, 48, 1, true);
+    innerGlassGeo.rotateZ(Math.PI / 2);
+    const innerGlassMesh = new THREE.Mesh(innerGlassGeo, transparentGlassMat);
+    innerGlassMesh.renderOrder = 9;
+    secGroup.add(innerGlassMesh);
+
+    // Glass end rim rings revealing wall thickness
+    [-sectionLength / 2, sectionLength / 2].forEach(endX => {
+      const rimGeo = new THREE.RingGeometry(innerGlassRadius, outerGlassRadius, 48);
+      rimGeo.rotateY(Math.PI / 2);
+      const rimMesh = new THREE.Mesh(rimGeo, transparentGlassMat);
+      rimMesh.position.x = endX;
+      rimMesh.renderOrder = 10;
+      secGroup.add(rimMesh);
+    });
+
+    // 2. Inner Flowing Dynamic Fluid Mesh (lower 2/3 curved bed)
+    const fluidGeo = new THREE.CylinderGeometry(innerFluidRadius, innerFluidRadius, sectionLength, 48, 1, true);
+    fluidGeo.rotateZ(Math.PI / 2);
+    const fluidMesh = new THREE.Mesh(fluidGeo, fluidShaderMat);
+    fluidMesh.renderOrder = 1;
+    secGroup.add(fluidMesh);
+
+    // Flat horizontal water surface at y = 0.36
+    const surfaceGeo = new THREE.PlaneGeometry(sectionLength, 2.036, 40, 16);
+    surfaceGeo.rotateX(-Math.PI / 2);
+    const surfaceMesh = new THREE.Mesh(surfaceGeo, fluidShaderMat);
+    surfaceMesh.position.y = 0.36;
+    surfaceMesh.renderOrder = 2;
+    secGroup.add(surfaceMesh);
+    secGroup.userData.surfaceMesh = surfaceMesh;
+    secGroup.userData.fluidMesh = fluidMesh;
+
+    // ── DATA-DRIVEN FAULT OBJECTS (Per Section) ──
+
+    // A. BLOCKAGE: Semi-transparent rounded lumpy sediment/scale mass on bottom
+    const blockageGroup = new THREE.Group();
+    blockageGroup.position.set(0.15, -0.45, 0.08);
+
+    const blobGeo = new THREE.SphereGeometry(0.56, 32, 24);
+    const pos = blobGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const vx = pos.getX(i);
+      const vy = pos.getY(i);
+      const vz = pos.getZ(i);
+      const bump = 1.0 + 0.12 * Math.sin(vx * 4.0 + vy * 3.5) + 0.08 * Math.cos(vz * 5.0);
+      pos.setXYZ(i, vx * bump, vy * bump, vz * bump);
+    }
+    blobGeo.computeVertexNormals();
+
+    const blobMat = new THREE.MeshStandardMaterial({
+      color: 0x1e2328, // Grayish black / charcoal slate stone
+      roughness: 0.92,
+      metalness: 0.12,
+      envMap: envMap,
+      envMapIntensity: 0.5,
+    });
+    const blobMesh = new THREE.Mesh(blobGeo, blobMat);
+    blobMesh.scale.set(1.65, 0.72, 1.25);
+    blobMesh.castShadow = true;
+    blobMesh.renderOrder = 3;
+    blockageGroup.add(blobMesh);
+
+    const noduleGeo = new THREE.SphereGeometry(0.26, 20, 16);
+    const nodule1 = new THREE.Mesh(noduleGeo, blobMat);
+    nodule1.scale.set(1.2, 0.65, 1.1);
+    nodule1.position.set(-0.42, -0.1, 0.12);
+    nodule1.castShadow = true;
+    nodule1.renderOrder = 3;
+    blockageGroup.add(nodule1);
+
+    const nodule2 = new THREE.Mesh(noduleGeo, blobMat);
+    nodule2.scale.set(1.2, 0.65, 1.1);
+    nodule2.position.set(0.42, -0.1, -0.1);
+    nodule2.castShadow = true;
+    nodule2.renderOrder = 3;
+    blockageGroup.add(nodule2);
+
+    blockageGroup.visible = false;
+    secGroup.add(blockageGroup);
+
+    // B. LEAKAGE: Smooth curved laminar fluid stream arcing down into reflective pool
+    const fractureX = -0.15;
+    const fractureY = -0.62;
+    const fractureZ = outerGlassRadius - 0.02;
+
+    const crackGeo = new THREE.TorusGeometry(0.24, 0.05, 12, 18, Math.PI * 1.6);
+    const crackMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3 });
+    const crackMesh = new THREE.Mesh(crackGeo, crackMat);
+    crackMesh.position.set(fractureX, fractureY, fractureZ);
+    crackMesh.rotation.x = Math.PI * 0.25;
+    crackMesh.visible = false;
+    secGroup.add(crackMesh);
+
+    // Smooth Curved Laminar Stream
+    const pStart = new THREE.Vector3(fractureX, fractureY, fractureZ);
+    const pMid = new THREE.Vector3(fractureX + 0.08, -1.25, fractureZ + 0.32);
+    const pEnd = new THREE.Vector3(fractureX + 0.12, -2.08, fractureZ + 0.42);
+    const leakCurve = new THREE.QuadraticBezierCurve3(pStart, pMid, pEnd);
+    const leakTubeGeo = new THREE.TubeGeometry(leakCurve, 28, 0.12, 16, false);
+    const leakTubeMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      roughness: 0.08,
+      metalness: 0.18,
+      transparent: true,
+      opacity: 0.92,
+      envMap: envMap,
+      envMapIntensity: 2.2,
+    });
+    const leakTubeMesh = new THREE.Mesh(leakTubeGeo, leakTubeMat);
+    leakTubeMesh.visible = false;
+    secGroup.add(leakTubeMesh);
+
+    const puddleGeo = new THREE.CircleGeometry(1.8, 36);
+    const puddleMat = new THREE.MeshStandardMaterial({
+      color: 0x0284c7,
+      roughness: 0.04,
+      metalness: 0.65,
+      transparent: true,
+      opacity: 0.82,
+      envMap: envMap,
+      envMapIntensity: 2.4,
+    });
+    const puddleMesh = new THREE.Mesh(puddleGeo, puddleMat);
+    puddleMesh.rotation.x = -Math.PI / 2;
+    puddleMesh.position.set(fractureX + 0.12, -2.09, fractureZ + 0.42);
+    puddleMesh.visible = false;
+    secGroup.add(puddleMesh);
+    puddleMesh.rotation.x = -Math.PI / 2;
+    puddleMesh.position.set(0.3, -1.33, 0.6); // Lies right on contact shadow level
+    puddleMesh.visible = false;
+    secGroup.add(puddleMesh);
+
+    // C. CORROSION: Procedural rust spots & patches on transparent cylinder around glass
+    const corrCylGeo = new THREE.CylinderGeometry(outerGlassRadius + 0.012, outerGlassRadius + 0.012, sectionLength * 0.94, 48, 1, true);
+    corrCylGeo.rotateZ(Math.PI / 2);
+    const corrMat = new THREE.MeshStandardMaterial({
+      map: sharedCorrosionTexture,
+      transparent: true,
+      opacity: 0.0,
+      roughness: 0.88,
+      metalness: 0.15,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const corrMesh = new THREE.Mesh(corrCylGeo, corrMat);
+    corrMesh.visible = false;
+    secGroup.add(corrMesh);
+
+    // Store references for dynamic percentage updates
+    sectionFaults.push({
+      blockageGroup,
+      blobMesh,
+      fluidMesh,
+      crackMesh,
+      sprayMesh,
+      sprayGeo,
+      sprayMat,
+      sprayVelocities,
+      puddleMesh,
+      puddleMat,
+      corrMesh,
+      corrMat,
+      target: { leakage: 0, blockage: 0, corrosion: 0 },
+      current: { leakage: 0, blockage: 0, corrosion: 0 }
+    });
+
+    pipelineGroup.add(secGroup);
+    sections.push(secGroup);
+
+    // Full Annular Flange joints at intersections
+    if (idx < 2) {
+      createFlangeJoint(xCenter + (sectionLength / 2), false);
+    }
+  });
+
+  // End Terminal Flanges
+  createFlangeJoint(-5.5 - (sectionLength / 2), true);
+  createFlangeJoint(5.5 + (sectionLength / 2), true);
+
+  // Gas Vapor Dispersion Particle Swarm (for Gas mode)
+  const gasCount = 380;
+  const gasGeo = new THREE.BufferGeometry();
+  const gasPositions = new Float32Array(gasCount * 3);
+  const gasVels = [];
+  for (let i = 0; i < gasCount; i++) {
+    gasPositions[i * 3] = (Math.random() - 0.5) * 16.5;
+    gasPositions[i * 3 + 1] = (Math.random() - 0.5) * 1.8;
+    gasPositions[i * 3 + 2] = (Math.random() - 0.5) * 1.8;
+    gasVels.push(Math.random() * 0.065 + 0.035);
+  }
+  gasGeo.setAttribute('position', new THREE.BufferAttribute(gasPositions, 3));
+  const gasMat = new THREE.PointsMaterial({
+    color: 0x6ee7b7,
+    size: 0.18,
+    transparent: true,
+    opacity: 0.5,
+    blending: THREE.AdditiveBlending
+  });
+  const gasParticles = new THREE.Points(gasGeo, gasMat);
+  gasParticles.visible = false;
+  pipelineGroup.add(gasParticles);
+
+  // ── DATA-DRIVEN FAULT API: window.updatePipelineFaults ──
+  window.updatePipelineFaults = function(faultList) {
+    if (!Array.isArray(faultList)) return;
+    faultList.forEach((f, idx) => {
+      if (idx < sectionFaults.length && f) {
+        sectionFaults[idx].target.leakage = Math.max(0, Math.min(100, Number(f.leakage) || 0));
+        sectionFaults[idx].target.blockage = Math.max(0, Math.min(100, Number(f.blockage) || 0));
+        sectionFaults[idx].target.corrosion = Math.max(0, Math.min(100, Number(f.corrosion) || 0));
+      }
+    });
+  };
+
+  // Global Pipeline Mode Switcher API
+  window.updatePipelineEnvironment = function(mode, activeFaultSection) {
+    if (mode === 'water') {
+      fluidUniforms.uColorDeep.value.setHex(0x0284c7);
+      fluidUniforms.uColorCrest.value.setHex(0x38bdf8);
+      fluidUniforms.uColorHighlight.value.setHex(0xffffff);
+      fluidUniforms.uFlowSpeed.value = 0.75;
+      fluidUniforms.uViscosity.value = 0.35;
+      fluidUniforms.uTurbulence.value = 1.2;
+      fluidUniforms.uGasMode.value = 0.0;
+
+      sectionFaults.forEach(sf => {
+        sf.sprayMat.color.setHex(0xe0f2fe);
+        sf.puddleMat.color.setHex(0x5eead4);
+      });
+      gasParticles.visible = false;
+      underLight.color.setHex(0x0284c7);
+      sections.forEach(sec => { if (sec.userData.surfaceMesh) sec.userData.surfaceMesh.visible = true; });
+    } else if (mode === 'oil') {
+      fluidUniforms.uColorDeep.value.setHex(0x271302);
+      fluidUniforms.uColorCrest.value.setHex(0xd97706);
+      fluidUniforms.uColorHighlight.value.setHex(0xfef08a);
+      fluidUniforms.uFlowSpeed.value = 0.32;
+      fluidUniforms.uViscosity.value = 1.4;
+      fluidUniforms.uTurbulence.value = 0.7;
+      fluidUniforms.uGasMode.value = 0.0;
+
+      sectionFaults.forEach(sf => {
+        sf.sprayMat.color.setHex(0xb45309);
+        sf.puddleMat.color.setHex(0x271302);
+      });
+      gasParticles.visible = false;
+      underLight.color.setHex(0xd97706);
+      sections.forEach(sec => { if (sec.userData.surfaceMesh) sec.userData.surfaceMesh.visible = true; });
+    } else if (mode === 'gas') {
+      fluidUniforms.uColorDeep.value.setHex(0x064e3b);
+      fluidUniforms.uColorCrest.value.setHex(0x6ee7b7);
+      fluidUniforms.uColorHighlight.value.setHex(0xe0f2fe);
+      fluidUniforms.uFlowSpeed.value = 1.1;
+      fluidUniforms.uViscosity.value = 0.2;
+      fluidUniforms.uTurbulence.value = 1.8;
+      fluidUniforms.uGasMode.value = 1.0;
+
+      sectionFaults.forEach(sf => {
+        sf.sprayMat.color.setHex(0xa7f3d0);
+        sf.puddleMesh.visible = false;
+      });
+      gasParticles.visible = true;
+      underLight.color.setHex(0x34d399);
+      sections.forEach(sec => { if (sec.userData.surfaceMesh) sec.userData.surfaceMesh.visible = false; });
+    }
+
+    sections.forEach((sec, idx) => {
+      sec.position.y = (idx + 1 === (activeFaultSection || 2)) ? 0.12 : 0.0;
+    });
+  };
+
+  // Render Loop
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const delta = clock.getDelta();
+    const elapsedTime = clock.getElapsedTime();
+
+    fluidUniforms.uTime.value = elapsedTime;
+
+    // Smoothly ease current fault intensities toward targets and update visuals
+    sectionFaults.forEach((sf) => {
+      sf.current.leakage += (sf.target.leakage - sf.current.leakage) * 0.08;
+      sf.current.blockage += (sf.target.blockage - sf.current.blockage) * 0.08;
+      sf.current.corrosion += (sf.target.corrosion - sf.current.corrosion) * 0.08;
+
+      const lk = sf.current.leakage;
+      const bk = sf.current.blockage;
+      const cr = sf.current.corrosion;
+
+      // Update Leakage visuals
+      if (lk > 0.5) {
+        sf.sprayMesh.visible = true;
+        sf.puddleMesh.visible = fluidUniforms.uGasMode.value < 0.5;
+        sf.crackMesh.visible = true;
+
+        const pScale = lk / 100;
+        sf.puddleMesh.scale.set(1.45 * pScale, 0.95 * pScale, 1.0);
+        sf.puddleMat.opacity = 0.65 * pScale;
+        sf.crackMesh.scale.setScalar(0.4 + 0.6 * pScale);
+        sf.sprayMat.size = 0.04 + 0.045 * pScale;
+        sf.sprayMat.opacity = 0.4 + 0.5 * pScale;
+
+        // Animate particles
+        const activeCount = Math.floor(sprayCount * (0.15 + 0.85 * pScale));
+        const pPositions = sf.sprayGeo.attributes.position.array;
+        for (let i = 0; i < activeCount; i++) {
+          const vel = sf.sprayVelocities[i];
+          pPositions[i * 3] += vel.x * delta * (0.5 + 0.5 * pScale);
+          pPositions[i * 3 + 1] += vel.y * delta * (0.4 + 0.6 * pScale);
+          pPositions[i * 3 + 2] += vel.z * delta * (0.5 + 0.5 * pScale);
+          vel.y -= (3.8 + 1.2 * pScale) * delta;
+
+          if (pPositions[i * 3 + 1] < -0.65) {
+            pPositions[i * 3] = 0.3;
+            pPositions[i * 3 + 1] = outerGlassRadius;
+            pPositions[i * 3 + 2] = 0.2;
+            vel.y = (Math.random() * 4.4 + 2.0) * (0.35 + 0.65 * pScale);
+            vel.x = (Math.random() - 0.5) * (0.6 + 0.5 * pScale);
+            vel.z = (Math.random() * 2.4 + 0.8) * (0.5 + 0.5 * pScale);
+          }
+        }
+        sf.sprayGeo.attributes.position.needsUpdate = true;
+      } else {
+        sf.sprayMesh.visible = false;
+        sf.puddleMesh.visible = false;
+        sf.crackMesh.visible = false;
+      }
+
+      // Update Blockage visuals
+      if (bk > 0.5) {
+        sf.blockageGroup.visible = true;
+        const bScale = bk / 100;
+        // Fills from ~15% cross-section up to nearly full bore at 100%
+        sf.blobMesh.scale.set(0.9 + 0.75 * bScale, 0.2 + 0.85 * bScale, 0.7 + 0.55 * bScale);
+        // Water flow visibly narrows around blockage
+        sf.fluidMesh.scale.y = 1.0 - 0.28 * bScale;
+      } else {
+        sf.blockageGroup.visible = false;
+        sf.fluidMesh.scale.y = 1.0;
+      }
+
+      // Update Corrosion visuals
+      if (cr > 0.5) {
+        sf.corrMesh.visible = true;
+        const cScale = cr / 100;
+        // Covered area, opacity and darkness scaled by percentage
+        sf.corrMat.opacity = cScale * 0.92;
+      } else {
+        sf.corrMesh.visible = false;
+        sf.corrMat.opacity = 0.0;
+      }
+    });
+
+    // Animate Gas Dispersion Particles
+    if (gasParticles.visible) {
+      const gPos = gasGeo.attributes.position.array;
+      for (let i = 0; i < gasCount; i++) {
+        gPos[i * 3] += gasVels[i];
+        if (gPos[i * 3] > 8.5) {
+          gPos[i * 3] = -8.5;
+        }
+      }
+      gasGeo.attributes.position.needsUpdate = true;
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  window.addEventListener('resize', () => {
+    width = container.clientWidth || window.innerWidth;
+    height = container.clientHeight || (window.innerHeight > 0 ? window.innerHeight : 650);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  });
+
+  // Default initial configuration: Water mode, sample test faults
+  window.updatePipelineEnvironment('water', 2);
+  window.updatePipelineFaults([
+    { leakage: 0, blockage: 45, corrosion: 0 },
+    { leakage: 75, blockage: 0, corrosion: 0 },
+    { leakage: 0, blockage: 0, corrosion: 60 }
+  ]);
+})();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_10 -->
+</body></html>

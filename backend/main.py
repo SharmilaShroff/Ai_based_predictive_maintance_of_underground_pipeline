@@ -202,6 +202,18 @@ def get_history_detail(run_id: str):
     return run
 
 
+@app.delete("/api/history")
+def delete_history(pipeline_type: str | None = None):
+    """Delete diagnostic run history, optionally filtered by pipeline_type (gas, oil, water)."""
+    deleted = db.delete_pipe_runs(pipeline_type)
+    return {
+        "success": True,
+        "message": f"Deleted {deleted} history record(s)" + (f" for pipeline type '{pipeline_type}'" if pipeline_type else ""),
+        "deleted_count": deleted,
+    }
+
+
+
 # ── Health ────────────────────────────────────────────────────────────────────
 @app.get("/api/health")
 def health():

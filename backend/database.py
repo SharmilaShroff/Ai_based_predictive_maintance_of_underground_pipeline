@@ -139,6 +139,34 @@ def get_pipe_run_by_id(run_id_or_num: str) -> dict | None:
         return None
 
     d = dict(row)
-    d["sections"] = json.loads(d["sections_json"])
-    d["results"] = json.loads(d["results_json"])
+    secs = json.loads(d["sections_json"]) if d.get("sections_json") else []
+    res = json.loads(d["results_json"]) if d.get("results_json") else []
+    merged = []
+    for i in range(max(len(secs), len(res))):
+        s_item = secs[i] if i < len(secs) else {}
+        r_item = res[i] if i < len(res) else {}
+        m = {**s_item, **r_item}
+        m["parameters"] = {**(s_item.get("parameters") or {}), **(r_item.get("parameters") or {})}
+        merged.append(m)
+    d["sections"] = merged
+    d["results"] = res
     return d
+
+
+def delete_pipe_runs(pipeline_type: str | None = None) -> int:
+    """Delete diagnostic run history. If pipeline_type is specified, delete only for that pipeline."""
+    c = _conn()
+    if pipeline_type:
+        clean_type = pipeline_type.strip().lower()
+        cur = c.execute("DELETE FROM pipe_runs WHERE lower(pipeline_type) = ?", (clean_type,))
+        deleted = cur.rowcount
+        c.execute("DELETE FROM predictions WHERE lower(pipeline) = ?", (clean_type,))
+    else:
+        cur = c.execute("DELETE FROM pipe_runs")
+        deleted = cur.rowcount
+        c.execute("DELETE FROM predictions")
+    c.commit()
+    c.close()
+    return deleted
+
+

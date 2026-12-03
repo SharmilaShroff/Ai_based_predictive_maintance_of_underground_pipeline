@@ -79,7 +79,20 @@ export default function HistoryDetailPage() {
 
   const pipelineType = runData.pipeline_type || 'water';
   const cfg = PIPELINES[pipelineType] || PIPELINES.water;
-  const { sections = [], location: loc, pipe_run_id, timestamp } = runData;
+
+  // Merge results with sections so faults, probabilities and parameters are all available
+  const rawResults = runData.results || [];
+  const rawSections = runData.sections || [];
+  const sections = (rawResults.length > 0 ? rawResults : rawSections).map((item, idx) => {
+    const secParams = rawSections[idx]?.parameters || {};
+    const resParams = rawResults[idx]?.parameters || {};
+    return {
+      ...(rawSections[idx] || {}),
+      ...(rawResults[idx] || {}),
+      parameters: { ...secParams, ...resParams }
+    };
+  });
+  const { location: loc, pipe_run_id, timestamp } = runData;
 
   const abnormalSections = sections.filter((s) => {
     if (s.requires_intervention !== undefined) return s.requires_intervention;

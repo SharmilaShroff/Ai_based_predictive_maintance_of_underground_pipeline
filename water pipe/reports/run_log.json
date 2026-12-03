@@ -1,5 +1,5 @@
 {
-  "run_timestamp": "2026-11-05T16:05:09.421371+00:00",
+  "run_timestamp": "2026-11-17T19:58:18.355518+00:00",
   "seeds": {
     "python/numpy/torch/xgboost": 42
   },
@@ -219,8 +219,8 @@
     }
   },
   "final_metrics": {
-    "accuracy": 0.8822091886608016,
-    "macro_f1": 0.7982940872325994
+    "accuracy": 0.9579667644183774,
+    "macro_f1": 0.8741277074729557
   },
-  "model_version": "20261105-160509"
+  "model_version": "20261117-195818"
 }

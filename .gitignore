@@ -40,6 +40,10 @@ lerna-debug.log*
 *.crdownload
 *.tmp
 
+# Backup and scratch files
+*.bak
+scratch/
+
 # Operating System and Editor files
 .DS_Store
 Thumbs.db
